@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visual Assistant proof of concept: on-device object detection with spoken feedback for blind and partially sighted users.">
+  <meta name="theme-color" content="#111111">
+  <title>Visual Assistant PoC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to controls</a>
+
+  <header>
+    <h1>Visual Assistant</h1>
+    <p class="sub">Proof of concept: on-device object detection with spoken feedback</p>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="Camera view">
+      <video id="video" playsinline muted autoplay aria-hidden="true"></video>
+      <img id="photo" alt="" hidden>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <p id="placeholder" class="placeholder">Press <strong>Start camera</strong> or <strong>Test with a photo</strong>.</p>
+    </section>
+
+    <section id="controls" class="controls" aria-label="Controls">
+      <button id="startBtn" class="primary" type="button" disabled>Loading model…</button>
+      <button id="describeBtn" type="button" disabled>Describe now</button>
+      <button id="voiceBtn" type="button" aria-pressed="true">Voice: on</button>
+      <label class="file">
+        <input id="photoInput" type="file" accept="image/*" capture="environment">
+        <span>Test with a photo</span>
+      </label>
+
+      <div class="field">
+        <label for="scopeSel">Objects to detect</label>
+        <select id="scopeSel">
+          <option value="navigation" selected>Navigation set (14 classes)</option>
+          <option value="all">All COCO classes (80)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="modelSel">Model</label>
+        <select id="modelSel">
+          <option value="lite_mobilenet_v2" selected>SSDLite MobileNetV2 (fast)</option>
+          <option value="mobilenet_v2">SSD MobileNetV2 (accurate)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Performance">
+      <h2>Live performance</h2>
+      <dl>
+        <div><dt>Backend</dt><dd id="statBackend">–</dd></div>
+        <div><dt>Model load</dt><dd id="statLoad">–</dd></div>
+        <div><dt>Latency (avg 30)</dt><dd id="statLatency">–</dd></div>
+        <div><dt>Frames / sec</dt><dd id="statFps">–</dd></div>
+        <div><dt>Objects (scoped / raw)</dt><dd id="statCount">–</dd></div>
+      </dl>
+      <p id="status" class="status" role="status">Loading TensorFlow.js…</p>
+    </section>
+
+    <section class="bench" aria-label="Benchmark">
+      <h2>Benchmark</h2>
+      <p>Runs the detector on the current camera view or photo and records the time each frame takes. The first 5 frames are warm-up and are not counted.</p>
+      <div class="row">
+        <label for="benchN">Frames</label>
+        <input id="benchN" type="number" min="10" max="500" step="10" value="100">
+        <button id="benchBtn" type="button" disabled>Run benchmark</button>
+        <button id="csvBtn" type="button" disabled>Download CSV</button>
+      </div>
+      <table id="benchTable" hidden>
+        <thead><tr><th>Model</th><th>Backend</th><th>Frames</th><th>Mean ms</th><th>Median ms</th><th>p95 ms</th><th>FPS</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="log" aria-label="Announcements">
+      <h2>Announcements</h2>
+      <ol id="log"></ol>
+      <!-- Used instead of app speech when voice is off, so screen readers
+           (VoiceOver / TalkBack) announce detections without double speech. -->
+      <div id="live" class="sr-only" aria-live="off"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>All image processing happens on this device. Camera frames are never uploaded. The only network requests are for the app code and model weights.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
