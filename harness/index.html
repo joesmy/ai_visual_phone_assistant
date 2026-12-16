@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Assistant: feasibility test harness</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="harness.css">
+</head>
+<body>
+  <main class="harness">
+    <h1>Feasibility test harness</h1>
+    <p>Runs the app's own pipeline (the same code, on this device) over a synthetic test set of food labels, signs and
+      coloured T-shirts. Each item is tested in clear conditions, then with one problem at a time (blur, darkness,
+      glare, tilt, or text partly out of frame) at three strengths. These are the "planned feasibility tests" from the
+      001 pitch.</p>
+    <p><strong>What counts as success:</strong> a <em>correct</em> answer, or a safe <em>decline</em> (the app asks for a
+      better view instead of guessing). A <em>wrong</em> answer is the failure that matters most.</p>
+
+    <fieldset class="opts">
+      <legend>Options</legend>
+      <label>Test set
+        <select id="subset">
+          <option value="quick">Quick: clear + medium strength (124 images)</option>
+          <option value="full">Full: all strengths (324 images)</option>
+        </select>
+      </label>
+      <label>Tasks
+        <select id="tasks">
+          <option value="all">Dates, signs and colours</option>
+          <option value="date">Dates only</option>
+          <option value="sign">Signs only</option>
+          <option value="colour">Colours only</option>
+        </select>
+      </label>
+      <label>OCR page mode
+        <select id="psm">
+          <option value="auto">Per task (app default: signs 6, labels 11)</option>
+          <option value="11">11: sparse text</option>
+          <option value="3">3: automatic layout</option>
+          <option value="6">6: single block</option>
+        </select>
+      </label>
+      <label>OCR image width
+        <select id="ocrWidth">
+          <option value="1280">1280 px (app default)</option>
+          <option value="960">960 px (faster)</option>
+          <option value="640">640 px (fastest)</option>
+        </select>
+      </label>
+    </fieldset>
+    <div class="buttons">
+      <button id="run" class="primary" type="button" disabled>Loading OCR…</button>
+      <button id="csv" class="secondary" type="button" disabled>Download results (CSV)</button>
+      <button id="json" class="secondary" type="button" disabled>Download summary (JSON)</button>
+    </div>
+    <p id="status" role="status" class="status"></p>
+    <progress id="progress" value="0" max="1" hidden></progress>
+
+    <section id="results" hidden>
+      <h2>Summary</h2>
+      <div id="device" class="device"></div>
+      <table id="summary">
+        <caption>Outcome by task</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Images</th><th scope="col">Correct</th><th scope="col">Declined (safe)</th><th scope="col">Wrong</th><th scope="col">Mean time</th><th scope="col">p95 time</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h2>By condition and strength</h2>
+      <p>Bars: <span class="key ok">correct</span> <span class="key dec">declined</span> <span class="key bad">wrong</span></p>
+      <div id="bars"></div>
+      <h2>Wrong answers</h2>
+      <p>Every wrong answer, so each one can be examined.</p>
+      <table id="wrong"><thead><tr><th scope="col">Image</th><th scope="col">Expected</th><th scope="col">Answered</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+
+  <script src="../vendor/tesseract/tesseract.min.js"></script>
+  <script src="../src/intent.js"></script>
+  <script src="../src/dates.js"></script>
+  <script src="../src/quality.js"></script>
+  <script src="../src/colour.js"></script>
+  <script src="../src/objects.js"></script>
+  <script src="../src/answer.js"></script>
+  <script src="../src/pipeline.js"></script>
+  <script src="harness.js"></script>
+</body>
+</html>

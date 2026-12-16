@@ -1,0 +1,18 @@
+.harness { max-width: 60rem; }
+.harness p { color: var(--muted); }
+.opts { border: 2px solid #3b6680; border-radius: 12px; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.opts label { display: block; }
+.opts select { display: block; width: 100%; min-height: 44px; margin-top: .3rem; background: #0b1b27; color: #fff; border: 2px solid #3b6680; border-radius: 10px; }
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.status { font-weight: 600; }
+progress { width: 100%; height: 1rem; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0 1.5rem; font-size: .95rem; }
+th, td { border-bottom: 1px solid #3b6680; padding: .4rem .5rem; text-align: left; }
+caption { text-align: left; color: var(--muted); padding: .3rem 0; }
+.device { color: var(--muted); font-size: .9rem; margin-bottom: .5rem; }
+.group h3 { margin: 1rem 0 .3rem; }
+.barrow { display: grid; grid-template-columns: 9rem 1fr 7rem; align-items: center; gap: .5rem; margin: .2rem 0; font-size: .9rem; }
+.bar { display: flex; height: 1.2rem; border-radius: 4px; overflow: hidden; background: #0b1b27; }
+.bar span { display: block; height: 100%; }
+.ok { background: #22a05a; } .dec { background: #c9a227; } .bad { background: #e04848; }
+.key { display: inline-block; padding: 0 .5rem; border-radius: 4px; color: #000; font-weight: 600; }
