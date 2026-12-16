@@ -57,7 +57,8 @@ not need to change anything.
         │ problem ──► spoken guidance: "Move slightly closer and hold still."
         ▼ OK
  Task-specific AI (src/pipeline.js)
-        ├─ OCR: Tesseract.js (WebAssembly), focused on the middle of the view:
+        ├─ OCR: PaddleOCR PP-OCRv5 (ONNX Runtime, WebAssembly; Tesseract.js as
+        │    fallback), focused on the middle of the view:
         │    pass 1 reads the view; if no answer, pass 2 zooms into the
         │    "BEST BEFORE / USE BY" line at full camera resolution (src/ocr.js)
         │    ──► date parsing (src/dates.js)
@@ -86,13 +87,14 @@ harness measures exactly the code users run.
 | `src/objects.js` | Find and identify, limited to a household object set |
 | `src/answer.js` | Multi-frame agreement, answer wording, honest decline messages |
 | `src/pipeline.js` | One pass of the pipeline on one frame (shared with the harness): centre focus, zoom pass, safety checks |
-| `src/ocr.js` | OCR adapter: crops and enlarges any part of the full-resolution frame, greyscale, light-on-dark inversion |
+| `src/ocr.js` | OCR adapters (PaddleOCR default, Tesseract fallback): crop and enlarge any part of the full-resolution frame |
+| `tools/paddle-bundle/` | Reproducible build of the self-hosted PaddleOCR bundle |
 | `src/csp-shim.js` | Lets TensorFlow.js run under the strict security policy without `eval` |
 | `harness/` | Feasibility test harness and the synthetic test set |
 | `tools/make_testset.py` | Generates the controlled test set (labels, signs, T-shirts; blur, dark, glare, angle, cropped) |
 | `tools/make_realistic.py` | Generates the realistic set: real-size print, clutter, phone frame and photo sizes |
 | `tools/update_sri.js` | Writes integrity hashes for every script |
-| `tests/*.test.js` | 88 unit tests (Node's built-in test runner) |
+| `tests/*.test.js` | 91 unit tests (Node's built-in test runner) |
 | `tests/browser/e2e.py` | Browser tests: real app, fake camera, privacy, security policy, accessibility |
 | `vendor/` | Self-hosted, pinned third-party libraries |
 | `docs/` | Results, privacy and security evidence, checklists, investigations |
@@ -103,7 +105,7 @@ harness measures exactly the code users run.
 |---|---|---|
 | Web app (HTML/JS) running in the phone browser | Native Android/iOS app; Python server | One codebase for Android and iPhone, nothing to install, and on-device processing. A server would mean uploading camera frames. |
 | Pipeline of small specialised models plus rules | One vision language model (VLM) | A VLM large enough to be reliable runs in the cloud (privacy), costs money per question, and can invent plausible answers. The pipeline runs on the phone and can refuse to answer when unsure. A VLM is future work, as an opt-in feature with a clear warning. |
-| Tesseract.js for OCR, self-hosted | Cloud OCR APIs; ML Kit (native only) | Runs fully in the browser via WebAssembly, open source (Apache 2.0) |
+| PaddleOCR PP-OCRv5 for OCR, self-hosted (Tesseract.js fallback) | Tesseract alone; dot-joining image processing; a dot-matrix Tesseract model; cloud OCR APIs; ML Kit (native only) | On the author's real photos, only PaddleOCR read the dot-matrix dates (2/2 vs 0/2) and whole lines of text. The dot-matrix Tesseract model is "all rights reserved". Runs in the browser via WebAssembly; Apache 2.0 / MIT. Costs: about 28 MB on first use and slower reading (`docs/harness-results.md`, iteration 6). |
 | Greyscale image and page mode per task | One setting for everything | Measured with the harness: signs went from 33% to 100% correct in clear conditions (`docs/harness-results.md`) |
 | Cheap quality checks before OCR | Run OCR on every frame | Dark or blurred frames are rejected in about 2 ms instead of spending about 0.2 s (desktop) on OCR that will fail |
 | 2-of-3 frame agreement for dates | Answer from the first reading | A wrong date is a food-safety risk; agreement filters out one-off misreads. Signs and text answer on one confident read. |
@@ -115,17 +117,19 @@ harness measures exactly the code users run.
 
 | What | How to run | Where results go |
 |---|---|---|
-| 88 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
-| 20 browser tests (answers incl. small print and 12 MP photos, no uploads, Close camera, Settings on a small screen, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
+| 91 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
+| 21 browser tests (answers incl. small print and 12 MP photos, no uploads, Close camera, Settings on a small screen, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
 | Feasibility harness (324 controlled + 40 realistic images) | Open `/harness/` (works on a phone), pick a set, press **Run tests** | On screen, plus CSV and JSON downloads |
 | Screen reader check | `docs/screen-reader-checklist.md` | Your notes and recordings |
 
 **Desktop baseline results** (`docs/harness-results.md`):
-- **Realistic phone-style images:** 87.5% of dates read correctly (100% from photos) and
-  **no wrong dates**. Before the phone-testing fixes it was 46.9% with 3.1% wrong.
-- **Controlled set:** 87.5% of clear labels and 100% of clear signs read; no wrong dates;
-  unreadable images are declined, not guessed.
-- A clear label is answered in about 1.4 s in the live app on desktop.
+- **The author's real dot-matrix photos:** both dates and all main text read correctly
+  (Tesseract: neither).
+- **Realistic phone-style images:** 90.6% of dates and 100% of signs read correctly,
+  **no wrong dates**.
+- **Controlled set:** no wrong dates; unreadable images are declined, not guessed.
+- **Speed:** a real photo takes about 0.6 to 0.8 s; a cluttered live frame about 4 s on a
+  2-core desktop machine. The first use downloads the text reader (about 28 MB).
 
 ### Collecting phone results for the report
 
@@ -139,13 +143,15 @@ harness measures exactly the code users run.
 - **Synthetic test images** are not real packaging. They change one condition
   at a time, which makes causes clear, but real-world accuracy must be measured
   with real photos and real users.
-- **Dot-matrix print** (cans, cartons) is not read reliably.
 - **Colour under warm light** is often wrong (white reads as beige). The app warns
   when the light looks warm; proper colour correction is future work.
 - **Partial sign readings:** a tilted or partly cropped sign can be read in part
   ("STOP" for "BUS STOP"); 3 of 96 degraded signs in the controlled set.
 - **Small print far away:** 3 mm print needs the phone within about 20 cm; the app
   says "move slightly closer" when text is too small.
+- **Speed:** PaddleOCR runs on the main thread in WebAssembly. Cluttered scenes take
+  several seconds per frame. Next steps: a Web Worker, and WebGPU where available.
+- **Download size:** about 28 MB for the text reader on first use (then cached).
 - **Object detection** uses the general COCO model: no keys, wallets, kerbs or
   stairs. Its weights download from Google's model storage on first use.
 - **Not yet tested with blind or partially sighted users.** This is the most
@@ -156,7 +162,9 @@ harness measures exactly the code users run.
 The first phone test found that dates and text were never read in real scenes, that
 guidance contradicted itself, that there was no way to close the camera, and that
 Settings did not fit the screen. The fixes, how the problem was reproduced first, and
-before-and-after measurements are in `docs/harness-results.md` (iteration 5).
+before-and-after measurements are in `docs/harness-results.md` (iteration 5). A second
+phone test with real dot-matrix photos led to switching the text engine to PaddleOCR
+(iteration 6).
 
 ## Next steps (priority order)
 
@@ -190,5 +198,6 @@ tested it on a phone.
 ## Licence
 
 MIT. Third-party libraries in `vendor/` keep their own licences: TensorFlow.js
-and COCO-SSD (Apache 2.0), Tesseract.js and tesseract.js-core (Apache 2.0),
+and COCO-SSD (Apache 2.0), PaddleOCR models (Apache 2.0), ppu-paddle-ocr and ONNX
+Runtime Web (MIT), Tesseract.js and tesseract.js-core (Apache 2.0),
 axe-core in `tests/browser/` (MPL 2.0).

@@ -56,3 +56,9 @@ test('guidance joins short instructions, like the pitch mock-up', () => {
 test('long instructions are spoken alone', () => {
   assert.match(Q.guidance(['too_dark', 'blurry']), /^It's too dark/);
 });
+
+test('white lettering on a dark sign is not glare', () => {
+  // thin white strokes (2 px) on black
+  const sign = frame(320, 240, (x, y) => (x % 8 < 2 && y > 60 && y < 180) ? 255 : 15);
+  assert.ok(!Q.assess(Q.metrics(sign)).problems.includes('glare'));
+});

@@ -169,12 +169,20 @@
         if (m[3]) {
           add(make(fullYear(m[3]), mi, +m[1], 'day', m[0], m.index, 0.9 - penalty, ctx),
             m.index, m.index + m[0].length);
+        } else if (/^[\s.\-\/,]{0,2}\d{1,3}(?!\d)/.test(t.slice(m.index + m[0].length))) {
+          // A stray digit or two after the month ("2 DEC 2"): the year was cut
+          // off, so this is not a date "with no year printed". Not trusted.
+          const r = make(now.getUTCFullYear(), mi, +m[1], 'day', m[0], m.index, 0.3, ctx);
+          if (r) r.yearInferred = true;
+          add(r, m.index, m.index + m[0].length);
         } else {
           // No year printed: assume the next occurrence (dates on food are recent/future).
           let y = now.getUTCFullYear();
           const candidate = new Date(Date.UTC(y, mi, +m[1]));
           if (candidate < new Date(now.getTime() - 183 * 864e5)) y += 1;
-          const r = make(y, mi, +m[1], 'day', m[0], m.index, 0.6 - penalty, ctx);
+          // UK milk and many chilled foods print only "22 MAY": common, so trusted
+          // a little more than before (still needs two agreeing reads).
+          const r = make(y, mi, +m[1], 'day', m[0], m.index, 0.7 - penalty, ctx);
           if (r) r.yearInferred = true;
           add(r, m.index, m.index + m[0].length);
         }

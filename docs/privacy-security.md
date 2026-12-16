@@ -45,8 +45,10 @@ compromised CDN or package could run code with camera access.
 
 **Mitigations.**
 - Libraries are **self-hosted** in `vendor/` at pinned versions (tfjs 4.22.0,
-  coco-ssd 2.2.3, tesseract.js 7.0.0, tesseract.js-core 7.0.0), not loaded from
-  a CDN.
+  coco-ssd 2.2.3, ppu-paddle-ocr 6.12.0, onnxruntime-web 1.31.1, tesseract.js
+  7.0.0), not loaded from a CDN. The PaddleOCR library would by default fetch its
+  WebAssembly runtime from a public CDN; the bundle (`tools/paddle-bundle/`) points
+  it at this site instead, and the models are served from `vendor/paddle/models/`.
 - **Subresource Integrity**: every `<script>` has a SHA-384 hash
   (`tools/update_sri.js`). The browser refuses to run a file that does not match.
 - CSP `script-src 'self' 'wasm-unsafe-eval'`: no inline scripts, no `eval`, no
@@ -66,9 +68,9 @@ compromised CDN or package could run code with camera access.
 - `tests/browser/e2e.py` "security policy blocks injected inline scripts" and
   "object detection engine (TensorFlow.js) runs under the strict policy".
 
-**Residual risk.** The OCR worker and WebAssembly files are loaded by the
-library itself, so SRI does not cover them; the CSP still limits them to this
-site. Object-detection weights come from Google's storage, so a future version
+**Residual risk.** The OCR WebAssembly files and models are loaded by the
+libraries themselves, so SRI does not cover them; the CSP still limits them to
+this site. Object-detection weights come from Google's storage, so a future version
 should self-host them too.
 
 ## 3. Voice recordings processed by the browser maker (Information disclosure, accepted for the PoC)

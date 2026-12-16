@@ -129,6 +129,19 @@
         timings.passes = 3;
       }
       let reading2 = readTask(task, lines2, o);
+      // The centre zoom found a date label but not a whole date (it ran past
+      // the zoom edge): zoom again, this time on that label line.
+      if (task === 'date' && !reading2.ok && plan.centre &&
+          lines2.some((l) => DATE_ANCHOR.test(l.text) || DATE_LIKE.test(l.text))) {
+        const plan2 = zoomPlan(task, lines2, sourceW, sourceH);
+        if (!plan2.centre) {
+          Object.assign(plan, plan2);
+          pass2 = await deps.ocr(frame, { psm: PSM.zoom[task], region: plan.region, scale: plan.scale, autoInvert: true });
+          lines2 = central(pass2.lines, FOCUS[task]);
+          reading2 = readTask(task, lines2, o);
+          timings.passes = 3;
+        }
+      }
       // Dates are safety-relevant and enlarged text can be misread (18 -> 13),
       // so a zoomed date is only accepted if a second read at a different size agrees.
       if (task === 'date' && reading2.ok) {
@@ -138,7 +151,7 @@
         timings.passes = 3;
         if (!reading3.ok || reading3.date.iso !== reading2.date.iso) {
           reading2 = Object.assign({}, reading2, { ok: false, disagreed: true });
-        }
+        } else reading2 = Object.assign({}, reading2, { confirmed: true });
       }
       // Signs and text: two independent reads giving the same words are trusted
       // even if each was slightly below the confidence bar ("EXIT" 72% and 79%).
@@ -167,26 +180,42 @@
     // Is the text being answered from cut off by the edge of the area read?
     // At a frame edge the user should move; at an inner crop edge (zoom) the
     // reading is incomplete and must not be trusted.
-    const readLines = task === 'date' ? lines : nearestBlock(lines, task);
+    const readLines = task === 'date' ? lines : task === 'read' ? (reading.lines || lines) : nearestBlock(lines, task);
     const edge = Q.textGuidance(readLines, sourceH, o.thresholds, readBounds).problems
       .filter((p) => p.startsWith('cut_') || p === 'too_close');
     const innerCut = edge.some((p) => (p === 'cut_left' && readBounds.x > 0.06) ||
       (p === 'cut_right' && readBounds.x + readBounds.w < 0.94) ||
       (p === 'cut_top' && readBounds.y > 0.06) || (p === 'cut_bottom' && readBounds.y + readBounds.h < 0.94));
-    if (reading.ok && innerCut && task !== 'date') reading = Object.assign({}, reading, { ok: false });
+    if (reading.ok && innerCut && task === 'sign') reading = Object.assign({}, reading, { ok: false });
+    // Glare wipes out letters but leaves confident fragments ("HIGH REET"):
+    // a sign seen through glare is not trusted; the user is asked to tilt it.
+    if (reading.ok && task === 'sign' && verdict.soft.includes('glare')) reading = Object.assign({}, reading, { ok: false });
 
     if (reading.ok) {
       if (task === 'date') {
         const d = reading.date;
         // A date with no year may be one whose year is cut off at the edge:
         // only accept it when no text runs off the side of the view.
-        const sideCut = edge.some((p) => p === 'cut_left' || p === 'cut_right' || p === 'too_close');
+        // Judge the line the date is on: a cut-off heading elsewhere is irrelevant.
+        const dateLine = lines.find((l) => VA.dates.prepare(l.text).text.includes(d.raw));
+        const lineEdge = dateLine ? Q.textGuidance([dateLine], sourceH, o.thresholds, readBounds).problems : edge;
+        const sideCut = lineEdge.some((p) => p === 'cut_left' || p === 'cut_right' || p === 'too_close');
         // A weak date (no year, or only "display until") next to text that runs
         // off the side: the rest of the label may hold the date that matters.
         if (!((d.yearInferred || d.rank <= 1) && sideCut)) {
-          return { kind: 'reading', key: VA.answer.dateKey(d), message: VA.answer.dateAnswer(d, VA.dates.spoken(d)),
+          // Strong: already confirmed twice within this frame, or read with high
+          // confidence. The app may then answer without waiting for a second frame.
+          const dl = lines.find((l) => VA.dates.prepare(l.text).text.includes(d.raw));
+          const strong = !!reading.confirmed || (d.confidence >= 0.8 && !!dl && dl.confidence >= 90 && !d.yearInferred);
+          return { kind: 'reading', key: VA.answer.dateKey(d), message: VA.answer.dateAnswer(d, VA.dates.spoken(d)), strong,
             data: Object.assign(data, { date: d, all: reading.all }), problems: tg.problems, metrics: m, timings };
         }
+      } else if (task === 'read') {
+        const more = edge.some((p) => p.startsWith('cut_') || p === 'too_close')
+          ? (o.photo ? ' Some text runs off the edge of the photo.' : ' Some text continues off the edge of the view.') : '';
+        const said = VA.answer.readAnswer(reading.text, task);
+        return { kind: 'reading', key: reading.text.toLowerCase(), message: said + (more && !/[.!?]$/.test(said) ? '.' : '') + more, strong: true,
+          data: Object.assign(data, { text: reading.text, confidence: reading.confidence }), problems: tg.problems, metrics: m, timings };
       } else if (!edge.some((p) => p.startsWith('cut_'))) {
         return { kind: 'reading', key: reading.text.toLowerCase(), message: VA.answer.readAnswer(reading.text, task),
           data: Object.assign(data, { text: reading.text, confidence: reading.confidence }), problems: tg.problems, metrics: m, timings };
@@ -271,6 +300,15 @@
       const ok = !!d && d.confidence >= VA.answer.POLICY.date.minConfidence;
       return { ok: ok && !(firstPass && d.rank <= 1), weakOk: ok, date: d, all };
     }
+    if (task === 'read') {
+      // Read everything that was read clearly, top to bottom. Unclear lines
+      // (tiny print, texture) are skipped rather than spoiling the whole answer.
+      const clear = lines.filter((l) => l.confidence >= 70 && /[A-Za-z0-9]{2,}/.test(l.text))
+        .sort((a, b) => a.bbox.y0 - b.bbox.y0 || a.bbox.x0 - b.bbox.x0);
+      const text = VA.answer.cleanText(clear.map((l) => l.text).join('\n'), 400);
+      const strongLine = clear.some((l) => l.confidence >= 80 && /[A-Za-z0-9]{3,}/.test(l.text));
+      return { ok: !!text && strongLine, text, confidence: round(clear.reduce((a, l) => a + l.confidence, 0) / (clear.length || 1)), lines: clear };
+    }
     lines = nearestBlock(lines, task);
     const words = [].concat(...lines.map((l) => l.words || []));
     const good = lines.filter((l) => l.confidence >= 55);
@@ -282,13 +320,18 @@
 
   // Where to zoom for pass 2, and how much.
   function zoomPlan(task, lines, sourceW, sourceH) {
-    let target;
+    let target, centre = false;
     if (task === 'date') {
       target = lines.filter((l) => DATE_ANCHOR.test(l.text));
       if (!target.length) target = lines.filter((l) => DATE_LIKE.test(l.text));
-      if (!target.length) target = nearestBlock(lines, 'read');
-    } else target = nearestBlock(lines, task);
-    if (!target.length) target = lines;
+      // No sign of a date yet: the label may be too small to have been found
+      // at all, so enlarge the middle of the view (where the user is aiming)
+      // rather than the nearest other text.
+      if (!target.length) target = [];
+    } else {
+      target = nearestBlock(lines, task);
+      if (!target.length) target = lines;
+    }
     let box, scale;
     if (target.length) {
       // Size the zoom from the smallest target line: date print is usually small.
@@ -311,9 +354,10 @@
       // Nothing readable yet: the print may be too small. Enlarge the centre.
       box = { x0: 0.2, x1: 0.8, y0: 0.25, y1: 0.75 };
       scale = 2;
+      centre = true;
     }
     box = { x0: clamp(box.x0, 0, 1), x1: clamp(box.x1, 0, 1), y0: clamp(box.y0, 0, 1), y1: clamp(box.y1, 0, 1) };
-    return { region: { x: box.x0, y: box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0 }, scale };
+    return { region: { x: box.x0, y: box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0 }, scale, centre };
   }
 
   function guidanceResult(problems, m, timings, o, data) {

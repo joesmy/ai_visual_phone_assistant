@@ -98,3 +98,18 @@ test('lines close together form one block; distant lines do not', () => {
   const b = P.blocks([L('HIGH', 0.4, 0.5, 0.6), L('STREET', 0.4, 0.52, 0.6), L('OTHER', 0.0, 0.9, 0.1)]);
   assert.equal(b.length, 2);
 });
+
+test('a date with no year is answered when only a heading runs off the edge', async () => {
+  const f = fakeOcr([L('BRITISH MILK', 0.3, 0.3, 0.95), L('22 MAY L8045410', 0.3, 0.55, 0.7)]);
+  const r = await P.analyse(date, frame(goodSmall), { ocr: f.ocr }, { now: '2026-12-16' });
+  assert.equal(r.kind, 'reading');
+  assert.equal(r.message, 'The printed date appears to read 22 May. No year is printed.');
+});
+
+test('read text: every clear line, top to bottom; unclear lines skipped (bug from phone testing)', async () => {
+  const f = fakeOcr([L('WHOLE', 0.3, 0.2, 0.7), L('BRITISH MILK', 0.3, 0.3, 0.98), L('thse byb iep', 0.3, 0.45, 0.6, 0.47, 55),
+    L('22 MAY L8045410', 0.3, 0.55, 0.7)]);
+  const r = await P.analyse(classify('read the text'), frame(goodSmall), { ocr: f.ocr });
+  assert.equal(r.kind, 'reading');
+  assert.equal(r.message, 'It says: WHOLE. BRITISH MILK. 22 MAY L8045410. Some text continues off the edge of the view.');
+});

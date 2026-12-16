@@ -17,7 +17,7 @@
   const $ = (id) => document.getElementById(id);
   const el = { run: $('run'), csv: $('csv'), json: $('json'), status: $('status'), progress: $('progress'),
     results: $('results'), device: $('device'), summary: $('summary'), bars: $('bars'), wrong: $('wrong'),
-    subset: $('subset'), tasks: $('tasks'), psm: $('psm'), ocrWidth: $('ocrWidth') };
+    subset: $('subset'), tasks: $('tasks'), psm: $('psm'), ocrWidth: $('ocrWidth'), engine: $('engine') };
   let worker = null;
   let rows = [];
   let lastSummary = null;
@@ -35,11 +35,20 @@
 
   // Same OCR adapter as the app (crop, zoom, grey, recognise).
   let psmOverride = null;
-  let appOcr = null;
+  let appOcr = null, paddleOcr = null, paddleReady = null;
   let callLog = [];
   async function ocr(frame, opts) {
-    if (!appOcr) appOcr = VA.ocr.createOcr(async () => worker);
-    const res = await appOcr(frame, psmOverride ? Object.assign({}, opts, { psm: psmOverride }) : opts);
+    let res;
+    if (el.engine.value === 'paddle') {
+      if (!paddleOcr) {
+        paddleReady = VA.ocr.paddleService('../');
+        paddleOcr = VA.ocr.createPaddleOcr(() => paddleReady);
+      }
+      res = await paddleOcr(frame, opts);
+    } else {
+      if (!appOcr) appOcr = VA.ocr.createOcr(async () => worker);
+      res = await appOcr(frame, psmOverride ? Object.assign({}, opts, { psm: psmOverride }) : opts);
+    }
     const r = opts.region || { x: 0, y: 0, w: 1, h: 1 };
     callLog.push('[' + [r.x, r.y, r.w, r.h].map((v) => v.toFixed(2)).join(',') + ' x' + (opts.scale || 1).toFixed(2) + '] ' +
       res.lines.map((l) => l.text + '{' + Math.round(l.confidence) + '@' + ((l.bbox.x0 + l.bbox.x1) / 2).toFixed(2) + ',' + ((l.bbox.y0 + l.bbox.y1) / 2).toFixed(2) + '}').join(' | '));
@@ -90,7 +99,7 @@
     let ok = false;
     if (item.task === 'date') ok = r.key === exp.iso;
     if (item.task === 'colour') ok = exp.colours.includes(r.key);
-    if (item.task === 'sign') {
+    if (item.task === 'sign' || item.task === 'read') {
       // The expected words must be there; extra stray characters are tolerated.
       const got = letters(r.data.text), want = letters(exp.text);
       ok = got.includes(want) || similarity(got, want) >= 0.9;
@@ -101,7 +110,7 @@
   async function run() {
     el.run.disabled = true; el.csv.disabled = true; el.json.disabled = true;
     psmOverride = el.psm.value === 'auto' ? null : el.psm.value;
-    const dir = el.subset.value === 'realistic' ? 'testset-real/' : 'testset/';
+    const dir = { realistic: 'testset-real/', user: 'testset-user/' }[el.subset.value] || 'testset/';
     const manifest = await (await fetch(dir + 'manifest.json')).json();
     let items = manifest.items;
     if (el.tasks.value !== 'all') items = items.filter((i) => i.task === el.tasks.value);
@@ -158,10 +167,10 @@
   function render() {
     el.results.hidden = false;
     el.device.textContent = 'Device: ' + navigator.userAgent + ' | CPU threads: ' + (navigator.hardwareConcurrency || '?') +
-      ' | OCR page mode ' + el.psm.value + ', width ' + el.ocrWidth.value + ' px | ' + new Date().toISOString();
+      ' | OCR engine ' + el.engine.value + ', Tesseract page mode ' + el.psm.value + ', width ' + el.ocrWidth.value + ' px | ' + new Date().toISOString();
     const tasks = [...new Set(rows.map((r) => r.task))];
     const tb = el.summary.tBodies[0]; tb.innerHTML = '';
-    const summary = { device: navigator.userAgent, psm: el.psm.value, ocrWidth: el.ocrWidth.value,
+    const summary = { device: navigator.userAgent, engine: el.engine.value, psm: el.psm.value, ocrWidth: el.ocrWidth.value,
       subset: el.subset.value, when: new Date().toISOString(), tasks: {} };
     for (const task of tasks.concat(['all'])) {
       const list = task === 'all' ? rows : rows.filter((r) => r.task === task);

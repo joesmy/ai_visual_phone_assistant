@@ -14,6 +14,7 @@ The harness (`harness/index.html`) runs the app's own pipeline over two test set
 guidance instead of an answer, which is the safe behaviour. *Wrong*: answered
 incorrectly, which is the failure that matters most.
 
+> All tables below use **PaddleOCR**, the app's text engine since iteration 6.
 > **Desktop baseline** figures: headless Chrome on a 2-core cloud machine, run on
 > 2026-12-16. Phone figures: open `/harness/` on a phone (see README).
 > Times are per image for one pass of the pipeline (pass 1, plus zoom passes if needed).
@@ -22,43 +23,43 @@ incorrectly, which is the failure that matters most.
 
 | Task | Images | Correct | Declined (safe) | Wrong | Mean time per image | p95 |
 |---|---|---|---|---|---|---|
-| date | 32 | 87.5% | 12.5% | 0% | 453 ms | 780 ms |
-| sign | 8 | 50% | 50% | 0% | 761 ms | 2927 ms |
-| all | 40 | 80% | 20% | 0% | 514 ms | 1155 ms |
+| date | 32 | 90.6% | 9.4% | 0% | 3872 ms | 9822 ms |
+| sign | 8 | 100% | 0% | 0% | 1461 ms | 2339 ms |
+| all | 40 | 92.5% | 7.5% | 0% | 3389 ms | 9822 ms |
 
 | Condition | Images | Correct | Declined (safe) | Wrong |
 |---|---|---|---|---|
-| camera close | 8 | 87.5% | 12.5% | 0% |
-| camera mid | 8 | 75% | 25% | 0% |
-| camera far | 8 | 87.5% | 12.5% | 0% |
+| camera close | 8 | 100% | 0% | 0% |
+| camera mid | 8 | 87.5% | 12.5% | 0% |
+| camera far | 8 | 75% | 25% | 0% |
 | photo mid | 8 | 100% | 0% | 0% |
 
 ## Controlled set: overall
 
 | Task | Images | Correct | Declined (safe) | Wrong | Mean time per image | p95 |
 |---|---|---|---|---|---|---|
-| date | 128 | 34.4% | 65.6% | 0% | 223 ms | 394 ms |
-| sign | 96 | 38.5% | 58.3% | 3.1% | 194 ms | 449 ms |
-| colour | 100 | 56% | 33% | 11% | 4 ms | 9 ms |
-| all | 324 | 42.3% | 53.4% | 4.3% | 147 ms | 391 ms |
+| date | 128 | 43.8% | 56.3% | 0% | 1699 ms | 4116 ms |
+| sign | 96 | 49% | 47.9% | 3.1% | 712 ms | 1513 ms |
+| colour | 100 | 56% | 33% | 11% | 5 ms | 13 ms |
+| all | 324 | 49.1% | 46.6% | 4.3% | 884 ms | 2723 ms |
 
 ## Controlled set: dates by condition
 
 | Condition | Images | Correct | Declined (safe) | Wrong |
 |---|---|---|---|---|
-| clear | 8 | 87.5% | 12.5% | 0% |
-| blur 1 | 8 | 100% | 0% | 0% |
-| blur 2 | 8 | 75% | 25% | 0% |
-| blur 3 | 8 | 0% | 100% | 0% |
+| clear | 8 | 100% | 0% | 0% |
+| blur 1 | 8 | 87.5% | 12.5% | 0% |
+| blur 2 | 8 | 87.5% | 12.5% | 0% |
+| blur 3 | 8 | 62.5% | 37.5% | 0% |
 | dark 1 | 8 | 87.5% | 12.5% | 0% |
 | dark 2 | 8 | 0% | 100% | 0% |
 | dark 3 | 8 | 0% | 100% | 0% |
-| glare 1 | 8 | 12.5% | 87.5% | 0% |
+| glare 1 | 8 | 100% | 0% | 0% |
 | glare 2 | 8 | 12.5% | 87.5% | 0% |
 | glare 3 | 8 | 0% | 100% | 0% |
 | angle 1 | 8 | 87.5% | 12.5% | 0% |
-| angle 2 | 8 | 87.5% | 12.5% | 0% |
-| angle 3 | 8 | 0% | 100% | 0% |
+| angle 2 | 8 | 50% | 50% | 0% |
+| angle 3 | 8 | 25% | 75% | 0% |
 | cropped 1 | 8 | 0% | 100% | 0% |
 | cropped 2 | 8 | 0% | 100% | 0% |
 | cropped 3 | 8 | 0% | 100% | 0% |
@@ -70,18 +71,18 @@ incorrectly, which is the failure that matters most.
 | clear | 6 | 100% | 0% | 0% |
 | blur 1 | 6 | 100% | 0% | 0% |
 | blur 2 | 6 | 100% | 0% | 0% |
-| blur 3 | 6 | 83.3% | 16.7% | 0% |
+| blur 3 | 6 | 66.7% | 33.3% | 0% |
 | dark 1 | 6 | 33.3% | 66.7% | 0% |
 | dark 2 | 6 | 0% | 100% | 0% |
 | dark 3 | 6 | 0% | 100% | 0% |
-| glare 1 | 6 | 16.7% | 66.7% | 16.7% |
+| glare 1 | 6 | 83.3% | 16.7% | 0% |
 | glare 2 | 6 | 0% | 100% | 0% |
 | glare 3 | 6 | 0% | 100% | 0% |
 | angle 1 | 6 | 100% | 0% | 0% |
-| angle 2 | 6 | 50% | 33.3% | 16.7% |
-| angle 3 | 6 | 33.3% | 50% | 16.7% |
-| cropped 1 | 6 | 0% | 100% | 0% |
-| cropped 2 | 6 | 0% | 100% | 0% |
+| angle 2 | 6 | 100% | 0% | 0% |
+| angle 3 | 6 | 100% | 0% | 0% |
+| cropped 1 | 6 | 0% | 83.3% | 16.7% |
+| cropped 2 | 6 | 0% | 66.7% | 33.3% |
 | cropped 3 | 6 | 0% | 100% | 0% |
 
 ## Controlled set: colours by condition
@@ -101,18 +102,19 @@ incorrectly, which is the failure that matters most.
 
 ## What the results show
 
-- **Dates: no wrong answers on either set.** On realistic images, 87.5% are read correctly
-  (100% from photos); the rest get guidance. On the controlled set, unreadable images
-  are declined, not guessed.
-- **Signs** are read in 100% of clear cases. Three of 96 degraded signs were partly read
-  ("STOP" for "BUS STOP" when tilted; "ENIT" for "EXIT" under glare). A partial
-  sign is less harmful than a wrong date, but it is the main remaining accuracy risk
-  for signs.
-- **Dot-matrix print** (orange juice carton) is still often not read.
-- **Colour under warm light** is the weakest area (up to 50% wrong at the strongest
-  setting). The app warns when the light looks warm.
-- **Speed:** a clear label is answered in about 1.4 s in the live app on desktop
-  (two agreeing frames); small print that needs zooming takes longer per frame.
+- **Dates: no wrong answers on any set.** Realistic images: 90.6% read correctly
+  (100% from photos and close-ups). The author's real dot-matrix photos: 2 of 2.
+- **Signs:** 100% of realistic and clear signs. Three of 96 degraded signs were read
+  only in part when cropped by the frame edge ("BUS ST" for "BUS STOP"); signs seen
+  through glare are refused, not guessed.
+- **Text:** whole lines, top to bottom; unclear lines are skipped, not guessed.
+- **Speed is the trade-off.** PaddleOCR is slower than Tesseract: about 0.6 to 0.8 s
+  per real photo, but about 3.9 s per frame (p95 9.8 s) on cluttered 1080x1920
+  scenes on a 2-core desktop machine. A confident or double-checked reading
+  answers from one frame, which halves the live waiting time. Moving OCR to a
+  Web Worker and using WebGPU where available are the next speed steps.
+- **Colour under warm light** remains the weakest area (up to 50% wrong at the
+  strongest setting); the app warns when the light looks warm.
 
 ## Design iterations driven by the harness
 
@@ -122,6 +124,7 @@ incorrectly, which is the failure that matters most.
 | 2 | Realistic exposure in test images; glare made a *soft* check | Clear labels 87.5% correct |
 | 3 | Greyscale for OCR; page mode chosen per task | Clear signs 33% → 100% |
 | 4 | Safety rules (nearest label wins, month-only dates need a label, un-padded dates need more confidence, colour needs more light) | Date wrong answers 2.3% → 0.8% |
+| 6 | **After the second phone test** (real dot-matrix photos): switched the text engine from Tesseract.js to **PaddleOCR PP-OCRv5** (ONNX Runtime, self-hosted); reading text returns every clear line instead of one block; a date is followed by a second zoom when the first finds only its label; dates with a cut-off year are refused | Real photos 0/2 → 2/2 dates; realistic signs 50% → 100%; realistic dates 87.5% → 90.6%; no wrong dates |
 | 5 | **After phone testing** (see below): read only the text in the middle of the view; zoom into the date line at full camera resolution; accept a zoomed date only if two zoom sizes agree; sharpness measured on the strongest edges; invert light-on-dark signs; Close camera button; Settings fits phones | Realistic dates 46.9% → 87.5% correct, wrong 3.1% → 0%; realistic signs 0% → 50% correct, 0% wrong |
 
 ## Phone testing round (iteration 5)
@@ -152,3 +155,33 @@ only from text near the centre; zoom pass at full camera resolution aimed at the
 date; Full HD camera; photos read at full resolution with photo-specific advice;
 percentile-based sharpness; 35 s and 40 attempts; Close camera; scrollable Settings
 with Done always visible. Browser tests now check each reported problem.
+
+## Second phone test: dot-matrix dates and text (iteration 6)
+
+**What the author found:** dates printed in dot-matrix (most UK packs) were never
+read, and "read text" gave half words or part of a sentence. The author shared two
+real photos (a milk bottle, "22 MAY", and a drink bottle, "27/12/24").
+
+**Options compared** (each run on the two real photos first):
+
+| Option | Result | Decision |
+|---|---|---|
+| Image processing to join the dots, then Tesseract (blur, erosion, thresholding at 2x and 3x) | Partial: "22 My", the bottle date not read | Not enough on its own |
+| Dot-matrix Tesseract models (Caltech OCR_Expiration_Date, listed in Tesseract's data contributions) | Not tested in the app: the repository is "all rights reserved"; commercial use must be negotiated | Not usable in an open-source app |
+| **PaddleOCR PP-OCRv5** (Apache-2.0) via ppu-paddle-ocr (MIT) and ONNX Runtime Web | **Both dates and all main text read exactly** | **Adopted**, self-hosted, Tesseract kept as fallback |
+
+**Engine comparison** (same pipeline, only the OCR engine changed):
+
+| Test set | Task | Tesseract.js: correct / wrong | PaddleOCR: correct / wrong | Mean time: Tesseract → Paddle |
+|---|---|---|---|---|
+| Author's 2 real photos (dot-matrix dates) | date | 0 of 2 | **2 of 2** | 0.3 s → 0.8 s |
+| Author's 2 real photos | read text | 0 of 2 (one read only "01:23 34446") | **2 of 2** (whole lines) | 0.5 s → 0.6 s |
+| Realistic (40) | date | 87.5% / 0% | **90.6% / 0%** | 0.5 s → 3.9 s |
+| Realistic (40) | sign | 50% / 0% | **100% / 0%** | 0.8 s → 1.5 s |
+| Controlled (324) | date | 34.4% / 0% | **43.8% / 0%** | 0.2 s → 1.7 s |
+| Controlled (324) | sign | 38.5% / 3.1% | **49% / 3.1%** | 0.2 s → 0.7 s |
+
+**Costs accepted:** about 28 MB downloaded on first use (cached afterwards) and
+slower reading on cluttered scenes. **Not changed:** privacy (all files served
+from this site; the security policy still blocks any other connection) and the
+safety rules (no wrong dates on any set).

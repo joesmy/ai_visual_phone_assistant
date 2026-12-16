@@ -57,13 +57,12 @@
     const cx0 = Math.floor(w * 0.15), cx1 = Math.ceil(w * 0.85);
     const cy0 = Math.floor(h * 0.15), cy1 = Math.ceil(h * 0.85);
     const lum = new Uint32Array(256), lap = new Uint32Array(1021);
-    let sum = 0, n = 0, white = 0, ln = 0;
+    let sum = 0, n = 0, ln = 0;
     for (let y = cy0; y < cy1; y++) {
       for (let x = cx0; x < cx1; x++) {
         const i = y * w + x;
         const v = g[i];
         sum += v; n++; lum[v]++;
-        if (v >= 250) white++;
         if (x > 0 && y > 0 && x < w - 1 && y < h - 1) {
           lap[Math.abs(4 * v - g[i - 1] - g[i + 1] - g[i - w] - g[i + w])]++; ln++;
         }
@@ -73,8 +72,33 @@
       brightness: round(sum / n),
       contrast: percentile(lum, n, 0.99) - percentile(lum, n, 0.01),
       sharpness: percentile(lap, ln, 0.995),
-      glare: round(white / n, 3)
+      glare: round(solidBright(g, w, h, cx0, cx1, cy0, cy1) / n, 3)
     };
+  }
+
+  // Glare is a solid patch of clipped white. White lettering (thin strokes on
+  // a dark sign) is not: only pixels whose whole 7x7 neighbourhood is clipped
+  // count (an erosion of the clipped mask, done as two 1-D passes).
+  function solidBright(g, w, h, x0, x1, y0, y1) {
+    const R = 3;
+    const row = new Uint8Array(w * h);
+    for (let y = y0; y < y1; y++) {
+      let run = 0;
+      for (let x = 0; x < w; x++) {
+        run = g[y * w + x] >= 250 ? run + 1 : 0;
+        if (run > 2 * R && x - R >= 0) row[y * w + x - R] = 1; // 7 clipped in a row, centred here
+      }
+    }
+    let count = 0;
+    for (let x = x0; x < x1; x++) {
+      let run = 0;
+      for (let y = Math.max(0, y0 - R); y < Math.min(h, y1 + R); y++) {
+        run = row[y * w + x] ? run + 1 : 0;
+        const cy = y - R;
+        if (run > 2 * R && cy >= y0 && cy < y1) count++;
+      }
+    }
+    return count;
   }
 
   function percentile(hist, total, q) {

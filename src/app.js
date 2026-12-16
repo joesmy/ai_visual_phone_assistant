@@ -155,7 +155,29 @@
   }
 
   // OCR reads crops of the full-resolution frame (see src/ocr.js).
-  const runOcr = VA.ocr.createOcr(loadOcr);
+  // PaddleOCR is the default engine; Tesseract takes over only if PaddleOCR
+  // cannot start (e.g. a browser without WebAssembly SIMD).
+  function loadPaddle() {
+    if (!state.paddleReady) {
+      state.paddleReady = VA.ocr.paddleService('')
+        .then((svc) => { state.paddleLoaded = true; return svc; })
+        .catch((e) => { state.paddleReady = null; throw e; });
+    }
+    return state.paddleReady;
+  }
+  const paddleOcr = VA.ocr.createPaddleOcr(loadPaddle);
+  const tesseractOcr = VA.ocr.createOcr(loadOcr);
+  let engine = null;
+  async function runOcr(frame, opts) {
+    if (engine !== 'tesseract') {
+      try { const r = await paddleOcr(frame, opts); engine = 'paddle'; return r; } catch (e) {
+        if (engine === 'paddle') throw e;
+        console.warn('PaddleOCR unavailable, falling back to Tesseract.js', e);
+        engine = 'tesseract';
+      }
+    }
+    return tesseractOcr(frame, opts);
+  }
 
   async function runDetect(canvas) {
     const m = await loadDetector();
@@ -291,12 +313,16 @@
     state.lastSpoken = { text: '', at: 0 };
     el.stop.hidden = false;
     el.repeat.hidden = true;
-    say(photo ? 'Looking at the photo.' : q.task === 'find'
+    // First use downloads the text reader (about 28 MB, then cached).
+    const textTask = q.task === 'date' || q.task === 'read' || q.task === 'sign';
+    if (textTask && !state.paddleLoaded) {
+      say('Loading the text reader. The first time takes a few seconds.', 'info');
+    } else say(photo ? 'Looking at the photo.' : q.task === 'find'
       ? 'Looking for your ' + VA.objects.spokenName(q.target) + '. Slowly move the phone around.' : OPENERS[q.task], 'info');
 
     // Make sure the model this task needs is loading.
     if (q.task === 'find' || q.task === 'identify') loadDetector().catch(modelError);
-    else if (q.task !== 'colour') loadOcr().catch(modelError);
+    else if (q.task !== 'colour') loadPaddle().catch(() => loadOcr().catch(modelError));
 
     loop(job);
   }
@@ -364,7 +390,10 @@
       if (task === 'find' && job.noneCount % 8 === 0) guide('Still looking. Keep moving the phone slowly.');
       return;
     }
-    // A reading: only answer once it is confirmed (2 of 3 frames for dates).
+    // A reading: only answer once it is confirmed (2 of 3 frames for dates),
+    // unless this frame already confirmed it (two zoom sizes agreed, or a very
+    // confident read): that saves a second slow OCR pass.
+    if (r.strong) return finish(job, r.message, 'answer', true);
     const c = job.consensus.add(r.key, r);
     if (c.status === 'answer') return finish(job, c.payload.message, 'answer', true);
     if (c.status === 'give_up') return finish(job, VA.answer.DECLINE[task], 'answer', false);
@@ -515,7 +544,7 @@
     await startCamera();
     say('Ready. Tap Ask a question, or choose a quick question.', 'info');
     el.ask.focus();
-    loadOcr().catch((e) => console.error(e)); // warm up in the background
+    loadPaddle().catch((e) => { console.warn(e); loadOcr().catch((e2) => console.error(e2)); }); // warm up in the background
     loadDetector().catch((e) => console.error(e));
   });
 
