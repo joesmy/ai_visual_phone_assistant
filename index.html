@@ -2,96 +2,141 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Visual Assistant proof of concept: on-device object detection with spoken feedback for blind and partially sighted users.">
-  <meta name="theme-color" content="#111111">
-  <title>Visual Assistant PoC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Visual Assistant: ask a question, point your phone camera, hear the answer. For blind and low-vision users. Runs on your phone.">
+  <meta name="theme-color" content="#0f2433">
+  <title>Visual Assistant</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#controls">Skip to controls</a>
+  <a class="skip" href="#ask">Skip to Ask a question</a>
 
-  <header>
-    <h1>Visual Assistant</h1>
-    <p class="sub">Proof of concept: on-device object detection with spoken feedback</p>
+  <header class="top">
+    <h1>Visual Assistant <span class="badge">Proof of concept</span></h1>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-haspopup="dialog">Settings</button>
   </header>
 
   <main>
-    <section class="stage" aria-label="Camera view">
-      <video id="video" playsinline muted autoplay aria-hidden="true"></video>
-      <img id="photo" alt="" hidden>
-      <canvas id="overlay" aria-hidden="true"></canvas>
-      <p id="placeholder" class="placeholder">Press <strong>Start camera</strong> or <strong>Test with a photo</strong>.</p>
+    <!-- Start screen: one tap gives permission for camera, microphone and speech. -->
+    <section id="intro" class="intro" aria-labelledby="introTitle">
+      <h2 id="introTitle">Ask. Point. Hear the answer.</h2>
+      <ol class="steps">
+        <li><strong>Ask</strong> a question, like "What's the best-before date?"</li>
+        <li><strong>Point</strong> the camera. I'll tell you how to move it.</li>
+        <li><strong>Hear</strong> the answer read aloud.</li>
+      </ol>
+      <button id="startBtn" class="primary big" type="button" disabled>Loading…</button>
+      <p class="fine">Uses your camera and microphone. Images are processed on this phone and never uploaded.</p>
     </section>
 
-    <section id="controls" class="controls" aria-label="Controls">
-      <button id="startBtn" class="primary" type="button" disabled>Loading model…</button>
-      <button id="describeBtn" type="button" disabled>Describe now</button>
-      <button id="voiceBtn" type="button" aria-pressed="true">Voice: on</button>
-      <label class="file">
-        <input id="photoInput" type="file" accept="image/*" capture="environment">
-        <span>Test with a photo</span>
-      </label>
-
-      <div class="field">
-        <label for="scopeSel">Objects to detect</label>
-        <select id="scopeSel">
-          <option value="navigation" selected>Navigation set (14 classes)</option>
-          <option value="all">All COCO classes (80)</option>
-        </select>
+    <section id="app" class="app" hidden aria-label="Assistant">
+      <div id="stage" class="stage">
+        <video id="video" playsinline muted autoplay aria-hidden="true"></video>
+        <img id="photo" alt="" hidden>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <p id="pill" class="pill" aria-hidden="true" hidden></p>
+        <button id="torchBtn" class="torch" type="button" aria-pressed="false" hidden>Torch off</button>
       </div>
-      <div class="field">
-        <label for="modelSel">Model</label>
-        <select id="modelSel">
-          <option value="lite_mobilenet_v2" selected>SSDLite MobileNetV2 (fast)</option>
-          <option value="mobilenet_v2">SSD MobileNetV2 (accurate)</option>
-        </select>
+
+      <!-- Visible answer card. Screen readers get the same text via the live regions below. -->
+      <div id="card" class="card" data-kind="idle">
+        <p id="cardLabel" class="card-label">Ready</p>
+        <p id="cardText" class="card-text">Tap <strong>Ask a question</strong>, or choose one below.</p>
+        <p id="heard" class="heard" hidden></p>
       </div>
-    </section>
 
-    <section class="stats" aria-label="Performance">
-      <h2>Live performance</h2>
-      <dl>
-        <div><dt>Backend</dt><dd id="statBackend">–</dd></div>
-        <div><dt>Model load</dt><dd id="statLoad">–</dd></div>
-        <div><dt>Latency (avg 30)</dt><dd id="statLatency">–</dd></div>
-        <div><dt>Frames / sec</dt><dd id="statFps">–</dd></div>
-        <div><dt>Objects (scoped / raw)</dt><dd id="statCount">–</dd></div>
-      </dl>
-      <p id="status" class="status" role="status">Loading TensorFlow.js…</p>
-    </section>
-
-    <section class="bench" aria-label="Benchmark">
-      <h2>Benchmark</h2>
-      <p>Runs the detector on the current camera view or photo and records the time each frame takes. The first 5 frames are warm-up and are not counted.</p>
-      <div class="row">
-        <label for="benchN">Frames</label>
-        <input id="benchN" type="number" min="10" max="500" step="10" value="100">
-        <button id="benchBtn" type="button" disabled>Run benchmark</button>
-        <button id="csvBtn" type="button" disabled>Download CSV</button>
+      <div class="ask-row">
+        <button id="ask" class="primary big mic" type="button">Ask a question</button>
+        <button id="stopBtn" class="secondary" type="button" hidden>Stop</button>
+        <button id="repeatBtn" class="secondary" type="button" hidden>Repeat answer</button>
       </div>
-      <table id="benchTable" hidden>
-        <thead><tr><th>Model</th><th>Backend</th><th>Frames</th><th>Mean ms</th><th>Median ms</th><th>p95 ms</th><th>FPS</th></tr></thead>
-        <tbody></tbody>
-      </table>
+
+      <div class="chips" role="group" aria-label="Quick questions">
+        <button type="button" class="chip" data-q="What is the best-before date?">Best-before date</button>
+        <button type="button" class="chip" data-q="Read the text">Read text</button>
+        <button type="button" class="chip" data-q="What does this sign say?">Read a sign</button>
+        <button type="button" class="chip" data-q="What colour is this?">What colour?</button>
+        <button type="button" class="chip" data-q="What is this?">What is this?</button>
+      </div>
+
+      <form id="typeForm" class="type-form">
+        <label for="typed">Or type a question</label>
+        <div class="row">
+          <input id="typed" type="text" autocomplete="off" enterkeyhint="go" placeholder="e.g. Where is my mug?">
+          <button type="submit" class="secondary">Ask</button>
+        </div>
+      </form>
+
+      <p id="timing" class="timing"></p>
     </section>
 
-    <section class="log" aria-label="Announcements">
-      <h2>Announcements</h2>
-      <ol id="log"></ol>
-      <!-- Used instead of app speech when voice is off, so screen readers
-           (VoiceOver / TalkBack) announce detections without double speech. -->
-      <div id="live" class="sr-only" aria-live="off"></div>
-    </section>
+    <!-- Screen-reader output (used when "I use a screen reader" is on). -->
+    <div id="liveAnswer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+    <div id="liveGuide" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   </main>
 
-  <footer>
-    <p>All image processing happens on this device. Camera frames are never uploaded. The only network requests are for the app code and model weights.</p>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <h2 id="settingsTitle">Settings</h2>
+
+      <div class="setting">
+        <label class="switch">
+          <input id="srMode" type="checkbox">
+          <span>I use a screen reader (TalkBack or VoiceOver)</span>
+        </label>
+        <p class="hint">Answers go to your screen reader instead of the app's own voice, so you never hear two voices at once.</p>
+      </div>
+
+      <div class="setting">
+        <label for="rate">Speaking speed</label>
+        <select id="rate">
+          <option value="0.85">Slower</option>
+          <option value="1" selected>Normal</option>
+          <option value="1.25">Faster</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <label class="switch">
+          <input id="showBoxes" type="checkbox" checked>
+          <span>Show what the assistant detects on the camera view</span>
+        </label>
+      </div>
+
+      <div class="setting">
+        <label class="file-btn">
+          <input id="photoInput" type="file" accept="image/*">
+          <span>Test with a photo instead of the camera</span>
+        </label>
+      </div>
+
+      <div class="setting about">
+        <h3>Privacy</h3>
+        <p>Camera images are analysed on this phone and never uploaded. Text reading (Tesseract.js) and object detection (TensorFlow.js) run in your browser.</p>
+        <p><strong>Proof-of-concept note:</strong> to keep this prototype simple, spoken questions use your browser's built-in speech recognition. On some browsers, such as Chrome, this sends your voice recording (not camera images) to the browser maker for processing. A production version would use on-device speech recognition. You can avoid it completely by typing or using the quick questions.</p>
+        <p>This is an information tool. It is not a mobility aid and does not give food-safety or medical advice.</p>
+      </div>
+
+      <button class="primary" value="close">Done</button>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <p>Images never leave this phone. <a href="https://github.com/joesmy/ai_visual_phone_assistant">Source code</a></p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
-  <script src="logic.js"></script>
-  <script src="app.js"></script>
+  <script src="vendor/tfjs/tf.min.js"></script>
+  <script src="vendor/tfjs/coco-ssd.min.js"></script>
+  <script src="vendor/tesseract/tesseract.min.js"></script>
+  <script src="src/intent.js"></script>
+  <script src="src/dates.js"></script>
+  <script src="src/quality.js"></script>
+  <script src="src/colour.js"></script>
+  <script src="src/objects.js"></script>
+  <script src="src/answer.js"></script>
+  <script src="src/pipeline.js"></script>
+  <script src="src/app.js"></script>
 </body>
 </html>
