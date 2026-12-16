@@ -79,3 +79,9 @@ test('a misread day before the month is not turned into a month-only date', () =
   const d = primary('USE BY 0 JAN 2027');
   assert.ok(!d || d.confidence < 0.65);
 });
+
+test('a year cut off after the month is not read as "no year printed"', () => {
+  const d = primary('USE BY 2 DEC 2');
+  assert.ok(!d || d.confidence < 0.65);
+  assert.ok(primary('22 MAY L8045410').confidence >= 0.65); // milk: genuinely no year
+});
