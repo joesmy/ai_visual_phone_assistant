@@ -7,8 +7,15 @@
  *
  *   quality check (ms) -> [stop with guidance] -> task-specific AI -> reading
  *
+ * Reading text (dates, labels, signs) focuses on what the user is pointing
+ * at, because real scenes are full of other text:
+ *   pass 1  read the central area of the frame; keep only text near the centre
+ *   pass 2  if no answer: zoom into the most promising text (e.g. the line that
+ *           says "BEST BEFORE") at full camera resolution, enlarged, and read again
+ *
  * The heavy models are passed in as functions so this file stays testable:
- *   deps.ocr(canvas, { psm }) -> Promise<{ text, words: [{ text, confidence, bbox }] }>
+ *   deps.ocr(frame, { psm, region: {x,y,w,h} (0-1), scale })
+ *       -> Promise<{ text, words, lines: [{ text, confidence, bbox (0-1), words }] }>
  *   deps.detect(canvas) -> Promise<[{ class, score, bbox: [x, y, w, h] }]>
  */
 (function (root) {
@@ -20,16 +27,30 @@
       }
     : root.VA;
 
-  // Tesseract page-segmentation mode per task, chosen with the harness:
-  // signs are one block of large text (6); labels have scattered lines (11).
-  const PSM = { date: '11', read: '11', sign: '6' };
+  // Tesseract page-segmentation modes, chosen with the harness: "sparse text"
+  // (11) copes with a cluttered scene; once zoomed on one sign, "single block" (6).
+  const PSM = { pass1: '11', zoom: { date: '11', read: '11', sign: '6' } };
+
+  // Where to look. Text whose centre lies outside this box is treated as
+  // belonging to other items. Reading a document uses nearly the whole frame.
+  const FOCUS = { date: [0.1, 0.9, 0.1, 0.9], sign: [0.1, 0.9, 0.1, 0.9], read: [0.04, 0.96, 0.04, 0.96] };
+  // Pass 1 reads all but a thin border (keeps small print larger for OCR).
+  // Text reaching the edge of this area counts as cut off.
+  const PASS1_REGION = { date: { x: 0.05, y: 0.05, w: 0.9, h: 0.9 }, sign: { x: 0.05, y: 0.05, w: 0.9, h: 0.9 },
+    read: { x: 0, y: 0, w: 1, h: 1 } };
+  const PASS1_MAX_SIDE = 1400; // pixels sent to OCR in pass 1 (speed)
+  const ZOOM_TARGET_PX = 36;   // enlarge small text to about this height
+  // Lines that announce a date. Zooming is aimed at, and sized from, these.
+  const DATE_ANCHOR = /BEST|BEFORE|\bUSE|\bBB|\bEXP|DISPLAY|UNTIL|SELL/i;
+  const DATE_LIKE = /\d{1,2}\s?[\/.\-]\s?\d{1,2}|\d{1,2}\s?[A-Z]{3}\s?\d{2}|(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)/i;
 
   const COLOUR_MIN_BRIGHTNESS = 75;
 
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
-  // frame: { canvas, small: ImageData-like (about 320 px wide), width, height }
+  // frame: { canvas, source, sourceWidth, sourceHeight, small: ImageData-like (~320 px), width, height }
   // query: result of intent.classify()
+  // opts: { now, photo (still photo, not live camera), thresholds }
   async function analyse(query, frame, deps, opts) {
     const o = opts || {};
     const Q = VA.quality;
@@ -50,7 +71,7 @@
       let sum = 0;
       for (let i = 0; i < g.length; i++) sum += g[i];
       const blocking = sum / g.length < COLOUR_MIN_BRIGHTNESS ? ['too_dark'] : [];
-      if (blocking.length) return guidanceResult(blocking, m, timings);
+      if (blocking.length) return guidanceResult(blocking, m, timings, o);
       t = now();
       const c = VA.colour.analyse(frame.small);
       timings.taskMs = round(now() - t);
@@ -59,7 +80,7 @@
     }
 
     if (task === 'find' || task === 'identify') {
-      if (verdict.problems.includes('too_dark')) return guidanceResult(['too_dark'], m, timings);
+      if (verdict.problems.includes('too_dark')) return guidanceResult(['too_dark'], m, timings, o);
       t = now();
       const dets = await deps.detect(frame.canvas);
       timings.taskMs = round(now() - t);
@@ -75,64 +96,235 @@
         : { kind: 'none', data: { detections: dets }, metrics: m, timings };
     }
 
-    // Text tasks: date | read | sign
-    if (verdict.blocking.length) return guidanceResult(verdict.problems, m, timings);
+    // ---- Text tasks: date | read | sign ----
+    if (verdict.blocking.length) return guidanceResult(verdict.problems, m, timings, o);
+
+    const sourceH = frame.sourceHeight || frame.height;
+    const sourceW = frame.sourceWidth || frame.width;
+    const region1 = PASS1_REGION[task];
+    const scale1 = Math.min(1, PASS1_MAX_SIDE / Math.max(region1.w * sourceW, region1.h * sourceH));
 
     t = now();
-    const ocr = await deps.ocr(frame.canvas, { psm: (o.psm && o.psm[task]) || PSM[task] });
+    const pass1 = await deps.ocr(frame, { psm: PSM.pass1, region: region1, scale: scale1 });
     timings.ocrMs = round(now() - t);
+    timings.passes = 1;
+    let lines = central(pass1.lines, FOCUS[task]);
+    const lines1 = lines;
+    let reading = readTask(task, lines, o, true);
+    const firstReading = reading;
+    let usedZoom = false;
+    let readBounds = region1;
+
+    if (!reading.ok) {
+      const plan = zoomPlan(task, lines, sourceW, sourceH);
+      t = now();
+      let pass2 = await deps.ocr(frame, { psm: PSM.zoom[task], region: plan.region, scale: plan.scale, autoInvert: true });
+      let lines2 = central(pass2.lines, FOCUS[task]);
+      timings.passes = 2;
+      if (task === 'sign' && !lines.length && !confidentWords(lines2)) {
+        // Still nothing: the lettering may instead be small. Enlarge the centre.
+        plan.region = { x: 0.2, y: 0.25, w: 0.6, h: 0.5 }; plan.scale = 2;
+        pass2 = await deps.ocr(frame, { psm: PSM.zoom[task], region: plan.region, scale: plan.scale, autoInvert: true });
+        lines2 = central(pass2.lines, FOCUS[task]);
+        timings.passes = 3;
+      }
+      let reading2 = readTask(task, lines2, o);
+      // Dates are safety-relevant and enlarged text can be misread (18 -> 13),
+      // so a zoomed date is only accepted if a second read at a different size agrees.
+      if (task === 'date' && reading2.ok) {
+        const scale3 = plan.scale >= 2 ? plan.scale * 0.75 : plan.scale * 1.35;
+        const pass3 = await deps.ocr(frame, { psm: PSM.zoom[task], region: plan.region, scale: scale3, autoInvert: true });
+        const reading3 = readTask(task, central(pass3.lines, FOCUS[task]), o);
+        timings.passes = 3;
+        if (!reading3.ok || reading3.date.iso !== reading2.date.iso) {
+          reading2 = Object.assign({}, reading2, { ok: false, disagreed: true });
+        }
+      }
+      // Signs and text: two independent reads giving the same words are trusted
+      // even if each was slightly below the confidence bar ("EXIT" 72% and 79%).
+      if (task !== 'date' && !reading2.ok && reading2.text && reading2.text === firstReading.text &&
+          /[A-Za-z]{3,}/.test(reading2.text)) {
+        reading2 = Object.assign({}, reading2, { ok: true, agreed: true });
+      }
+      timings.zoomMs = round(now() - t);
+      // Keep whichever pass saw more readable text, for guidance and debugging.
+      if (reading2.ok || confidentWords(lines2) > confidentWords(lines)) {
+        reading = reading2; lines = lines2; usedZoom = true; readBounds = plan.region;
+      }
+      if (!reading.ok && firstReading.weakOk) reading = Object.assign({}, firstReading, { ok: true });
+    }
+    timings.ocrMs = round(timings.ocrMs + (timings.zoomMs || 0));
 
     t = now();
-    const tg = Q.textGuidance(ocr.words, frame.width, frame.height, o.thresholds);
-    // Soft image problems (glare) come first: they explain why text is unreadable.
-    const problems = verdict.soft.concat(tg.problems.filter((p) => !(verdict.soft.length && p === 'no_text')));
-    const cutOff = tg.problems.some((p) => p.startsWith('cut_') || p === 'too_close');
-    // A borderline-sharp frame plus another problem: "move closer and hold still".
-    const blurLimit = (o.thresholds && o.thresholds.blur) || Q.THRESHOLDS.blur;
-    const addHoldStill = () => {
-      if (problems.length && m.sharpness < blurLimit * 2 && !problems.includes('blurry')) problems.push('blurry');
-    };
-
-    if (task === 'date') {
-      const dates = VA.dates.extractDates(ocr.text, { now: o.now });
-      const primary = VA.dates.pickPrimary(dates);
-      timings.taskMs = round(now() - t);
-      const minConf = VA.answer.POLICY.date.minConfidence;
-      // If text runs off the edge, only answer when the date is clearly the
-      // use-by / best-before date (otherwise the wanted date may be out of view).
-      if (primary && primary.confidence >= minConf && (!cutOff || primary.rank >= 4)) {
-        return { kind: 'reading', key: VA.answer.dateKey(primary),
-          message: VA.answer.dateAnswer(primary, VA.dates.spoken(primary)),
-          data: { date: primary, all: dates, text: ocr.text }, problems, metrics: m, timings };
-      }
-      // Text is visible and well framed but no confident date: keep looking.
-      if (!problems.length) problems.push(primary ? 'blurry' : 'no_date');
-      addHoldStill();
-      return guidanceResult(problems, m, timings, { text: ocr.text, all: dates });
-    }
-
-    // read / sign
-    const policy = VA.answer.POLICY[task];
-    const cleaned = VA.answer.cleanText(ocr.text);
-    const conf = VA.answer.textConfidence(ocr.words);
+    // Position and size advice come from pass 1, which saw the whole view.
+    const gLines = lines1.length ? lines1 : lines;
+    const bounds = lines1.length ? region1 : { x: 0, y: 0, w: 1, h: 1 };
+    const focusLines = nearestBlock(gLines, task === 'sign' ? 'sign' : 'read');
+    const tg = Q.textGuidance(focusLines.length ? focusLines : gLines, sourceH, o.thresholds, bounds);
     timings.taskMs = round(now() - t);
-    const blocking = tg.problems.filter((p) => p !== 'too_close');
-    if (cleaned && conf >= policy.minWordConfidence && !blocking.length && VA.answer.looksLikeText(ocr.words)) {
-      return { kind: 'reading', key: cleaned.toLowerCase(), message: VA.answer.readAnswer(cleaned, task),
-        data: { text: cleaned, confidence: round(conf) }, problems, metrics: m, timings };
+    const data = { text: lines.map((l) => l.text).join('\n'), zoomed: usedZoom, textHeightPx: tg.textHeightPx };
+
+    // Is the text being answered from cut off by the edge of the area read?
+    // At a frame edge the user should move; at an inner crop edge (zoom) the
+    // reading is incomplete and must not be trusted.
+    const readLines = task === 'date' ? lines : nearestBlock(lines, task);
+    const edge = Q.textGuidance(readLines, sourceH, o.thresholds, readBounds).problems
+      .filter((p) => p.startsWith('cut_') || p === 'too_close');
+    const innerCut = edge.some((p) => (p === 'cut_left' && readBounds.x > 0.06) ||
+      (p === 'cut_right' && readBounds.x + readBounds.w < 0.94) ||
+      (p === 'cut_top' && readBounds.y > 0.06) || (p === 'cut_bottom' && readBounds.y + readBounds.h < 0.94));
+    if (reading.ok && innerCut && task !== 'date') reading = Object.assign({}, reading, { ok: false });
+
+    if (reading.ok) {
+      if (task === 'date') {
+        const d = reading.date;
+        // A date with no year may be one whose year is cut off at the edge:
+        // only accept it when no text runs off the side of the view.
+        const sideCut = edge.some((p) => p === 'cut_left' || p === 'cut_right' || p === 'too_close');
+        // A weak date (no year, or only "display until") next to text that runs
+        // off the side: the rest of the label may hold the date that matters.
+        if (!((d.yearInferred || d.rank <= 1) && sideCut)) {
+          return { kind: 'reading', key: VA.answer.dateKey(d), message: VA.answer.dateAnswer(d, VA.dates.spoken(d)),
+            data: Object.assign(data, { date: d, all: reading.all }), problems: tg.problems, metrics: m, timings };
+        }
+      } else if (!edge.some((p) => p.startsWith('cut_'))) {
+        return { kind: 'reading', key: reading.text.toLowerCase(), message: VA.answer.readAnswer(reading.text, task),
+          data: Object.assign(data, { text: reading.text, confidence: reading.confidence }), problems: tg.problems, metrics: m, timings };
+      }
     }
-    if (!problems.length) problems.push(cleaned ? 'blurry' : 'no_text');
-    addHoldStill();
-    return guidanceResult(problems, m, timings, { text: cleaned, confidence: round(conf) });
+
+    // No answer: say what to change. Soft image problems (glare) explain unreadable text best.
+    let tgProblems = tg.problems;
+    if (!innerCut && edge.length && !tgProblems.some((p) => p.startsWith('cut_') || p === 'too_close')) {
+      tgProblems = tgProblems.filter((p) => p !== 'no_text').concat(edge);
+    }
+    let problems = verdict.soft.concat(tgProblems.filter((p) => !(verdict.soft.length && p === 'no_text')));
+    if (!problems.length) problems = [task === 'date' ? 'no_date' : 'unclear_text'];
+    if (!o.photo && problems.length && m.sharpness < Q.THRESHOLDS.softBlur && !problems.includes('blurry')) problems.push('blurry');
+    return guidanceResult(problems, m, timings, o, Object.assign(data, { all: reading.all }));
   }
 
-  function guidanceResult(problems, m, timings, data) {
-    return { kind: 'guidance', problems, message: VA.quality.guidance(problems), metrics: m, timings, data: data || {} };
+  // Lines whose centre lies inside the focus box, in reading order.
+  function central(lines, focus) {
+    return (lines || []).filter((l) => {
+      const cx = (l.bbox.x0 + l.bbox.x1) / 2, cy = (l.bbox.y0 + l.bbox.y1) / 2;
+      return cx >= focus[0] && cx <= focus[1] && cy >= focus[2] && cy <= focus[3] && l.text;
+    });
   }
 
+  // Group lines into blocks of text (a sign, a label, a paragraph): lines
+  // belong together when they are close and of similar size. Signs and text
+  // are read from the block nearest the centre, so other items are left out.
+  function blocks(lines) {
+    const groups = lines.map((l) => [l]);
+    const box = (g) => ({
+      x0: Math.min(...g.map((l) => l.bbox.x0)), x1: Math.max(...g.map((l) => l.bbox.x1)),
+      y0: Math.min(...g.map((l) => l.bbox.y0)), y1: Math.max(...g.map((l) => l.bbox.y1)),
+      lh: Math.max(...g.map((l) => l.bbox.y1 - l.bbox.y0))
+    });
+    const near = (a, b) => {
+      const A = box(a), B = box(b);
+      const lh = Math.max(A.lh, B.lh);
+      const similar = Math.min(A.lh, B.lh) / lh > 0.65;
+      const gapY = Math.max(0, Math.max(A.y0, B.y0) - Math.min(A.y1, B.y1));
+      const gapX = Math.max(0, Math.max(A.x0, B.x0) - Math.min(A.x1, B.x1));
+      return similar && gapY < lh * 1.3 && gapX < lh * 1.5;
+    };
+    let merged = true;
+    while (merged) {
+      merged = false;
+      outer: for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
+        if (near(groups[i], groups[j])) { groups[i] = groups[i].concat(groups[j]); groups.splice(j, 1); merged = true; break outer; }
+      }
+    }
+    return groups.map((g) => ({ lines: g.sort((a, b) => a.bbox.y0 - b.bbox.y0 || a.bbox.x0 - b.bbox.x0), box: box(g) }));
+  }
+
+  // The block the user is pointing at: it must reach into the middle of the
+  // view, otherwise it belongs to something else and we zoom in instead.
+  // For signs, big lettering near the centre wins over small print that
+  // happens to be closer to it.
+  function nearestBlock(lines, task) {
+    const inMiddle = (b) => b.box.x1 > 0.3 && b.box.x0 < 0.7 && b.box.y1 > 0.3 && b.box.y0 < 0.7;
+    lines = lines.filter((l) => l.confidence >= 50); // noise around a sign is not part of it
+    const withText = blocks(lines).filter((b) => confidentWords(b.lines) > 0 && inMiddle(b));
+    if (!withText.length) return [];
+    const dist = (b) => {
+      const dx = Math.max(b.box.x0 - 0.5, 0, 0.5 - b.box.x1), dy = Math.max(b.box.y0 - 0.5, 0, 0.5 - b.box.y1);
+      return Math.hypot(dx, dy);
+    };
+    const score = task === 'sign' ? (b) => b.box.lh / (1 + 6 * dist(b)) : (b) => -dist(b);
+    return withText.sort((a, b) => score(b) - score(a))[0].lines;
+  }
+
+  function confidentWords(lines) {
+    return lines.reduce((n, l) => n + (l.words || []).filter((w) => w.confidence >= 70 && w.text.length >= 2).length, 0);
+  }
+
+  // Try to answer from a set of central lines. On the first pass a weak date
+  // (only "display until") is not accepted yet: the zoom pass may find the use-by.
+  function readTask(task, lines, o, firstPass) {
+    const text = lines.map((l) => l.text).join('\n');
+    if (task === 'date') {
+      const all = VA.dates.extractDates(text, { now: o.now });
+      const d = VA.dates.pickPrimary(all);
+      const ok = !!d && d.confidence >= VA.answer.POLICY.date.minConfidence;
+      return { ok: ok && !(firstPass && d.rank <= 1), weakOk: ok, date: d, all };
+    }
+    lines = nearestBlock(lines, task);
+    const words = [].concat(...lines.map((l) => l.words || []));
+    const good = lines.filter((l) => l.confidence >= 55);
+    const cleaned = VA.answer.cleanText(good.map((l) => l.text).join('\n'));
+    const conf = VA.answer.textConfidence(words);
+    const ok = !!cleaned && conf >= VA.answer.POLICY[task].minWordConfidence && VA.answer.looksLikeText(words);
+    return { ok, text: cleaned, confidence: round(conf) };
+  }
+
+  // Where to zoom for pass 2, and how much.
+  function zoomPlan(task, lines, sourceW, sourceH) {
+    let target;
+    if (task === 'date') {
+      target = lines.filter((l) => DATE_ANCHOR.test(l.text));
+      if (!target.length) target = lines.filter((l) => DATE_LIKE.test(l.text));
+      if (!target.length) target = nearestBlock(lines, 'read');
+    } else target = nearestBlock(lines, task);
+    if (!target.length) target = lines;
+    let box, scale;
+    if (target.length) {
+      // Size the zoom from the smallest target line: date print is usually small.
+      const hs = target.map((l) => l.bbox.y1 - l.bbox.y0).sort((a, b) => a - b);
+      const lh = task === 'date' ? hs[0] : hs[Math.floor(hs.length / 2)];
+      box = {
+        x0: Math.min(...target.map((l) => l.bbox.x0)), x1: Math.max(...target.map((l) => l.bbox.x1)),
+        y0: Math.min(...target.map((l) => l.bbox.y0)), y1: Math.max(...target.map((l) => l.bbox.y1))
+      };
+      // Generous margins: pass 1 may have missed the first or last letters.
+      const padX = (box.x1 - box.x0) * 0.3 + 0.06, padY = lh * 3 + 0.02;
+      box = { x0: box.x0 - padX, x1: box.x1 + padX, y0: box.y0 - padY, y1: box.y1 + padY };
+      scale = clamp(ZOOM_TARGET_PX / Math.max(1, lh * sourceH), 1, 3);
+    } else if (task === 'sign') {
+      // Nothing found: sign lettering may be too big for OCR. Read the whole
+      // view, shrunk.
+      box = { x0: 0, x1: 1, y0: 0, y1: 1 };
+      scale = Math.min(1, 900 / Math.max(sourceW, sourceH));
+    } else {
+      // Nothing readable yet: the print may be too small. Enlarge the centre.
+      box = { x0: 0.2, x1: 0.8, y0: 0.25, y1: 0.75 };
+      scale = 2;
+    }
+    box = { x0: clamp(box.x0, 0, 1), x1: clamp(box.x1, 0, 1), y0: clamp(box.y0, 0, 1), y1: clamp(box.y1, 0, 1) };
+    return { region: { x: box.x0, y: box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0 }, scale };
+  }
+
+  function guidanceResult(problems, m, timings, o, data) {
+    return { kind: 'guidance', problems, message: VA.quality.guidance(problems, { photo: o && o.photo }),
+      metrics: m, timings, data: data || {} };
+  }
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function round(n) { return Math.round(n * 10) / 10; }
 
-  const api = { analyse, PSM };
+  const api = { analyse, PSM, FOCUS, central, zoomPlan, blocks, nearestBlock };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else (root.VA = root.VA || {}).pipeline = api;
 })(typeof window !== 'undefined' ? window : globalThis);

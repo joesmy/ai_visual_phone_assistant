@@ -26,18 +26,29 @@ test('a soft, low-detail frame is flagged as blurry', () =>
 test('a bright reflection is flagged as glare', () =>
   assert.ok(Q.assess(Q.metrics(glare)).problems.includes('glare')));
 
-const word = (x0, y0, x1, y1, text = 'BEEF', confidence = 90) => ({ text, confidence, bbox: { x0, y0, x1, y1 } });
+// Lines in frame coordinates (0-1), as the OCR adapter returns them.
+const line = (x0, y0, x1, y1, text = 'BEEF MINCE', confidence = 90) =>
+  ({ text, confidence, bbox: { x0, y0, x1, y1 }, words: [{ text, confidence, bbox: { x0, y0, x1, y1 } }] });
+const H = 1920; // full-resolution frame height in pixels
 
-test('no words -> no_text', () =>
-  assert.deepEqual(Q.textGuidance([], 1280, 720).problems, ['no_text']));
+test('no lines -> no_text', () =>
+  assert.deepEqual(Q.textGuidance([], H).problems, ['no_text']));
 test('tiny text -> move closer', () =>
-  assert.ok(Q.textGuidance([word(500, 300, 540, 310)], 1280, 720).problems.includes('too_small')));
+  assert.ok(Q.textGuidance([line(0.4, 0.5, 0.6, 0.504)], H).problems.includes('too_small')));
 test('text touching the left edge -> move left', () =>
-  assert.ok(Q.textGuidance([word(0, 300, 200, 360)], 1280, 720).problems.includes('cut_left')));
+  assert.ok(Q.textGuidance([line(0, 0.5, 0.4, 0.53)], H).problems.includes('cut_left')));
 test('text touching both sides -> move back', () =>
-  assert.ok(Q.textGuidance([word(0, 300, 1280, 360)], 1280, 720).problems.includes('too_close')));
+  assert.ok(Q.textGuidance([line(0, 0.5, 1, 0.53)], H).problems.includes('too_close')));
 test('well-framed text has no problems', () =>
-  assert.deepEqual(Q.textGuidance([word(400, 300, 800, 360)], 1280, 720).problems, []));
+  assert.deepEqual(Q.textGuidance([line(0.3, 0.5, 0.7, 0.53)], H).problems, []));
+test('never "move closer" and "move back" together (bug from phone testing)', () => {
+  const p = Q.textGuidance([line(0, 0.5, 1, 0.504)], H).problems;
+  assert.ok(p.includes('too_close') && !p.includes('too_small'));
+});
+test('low-confidence noise is ignored', () =>
+  assert.deepEqual(Q.textGuidance([line(0, 0.5, 1, 0.53, '~;', 20)], H).problems, ['no_text']));
+test('photos get photo wording, not "move the phone"', () =>
+  assert.match(Q.guidance(['too_small'], { photo: true }), /closer photo/));
 
 test('guidance joins short instructions, like the pitch mock-up', () => {
   assert.equal(Q.guidance(['too_small', 'blurry']), 'Move slightly closer and hold still.');

@@ -73,6 +73,25 @@
         if (f !== yr) fixed++;
         return mon + sep + f;
       });
+    // Month misread inside compact dot-matrix dates: "185EP27" -> "18SEP27".
+    const LETTER = { 0: 'O', 1: 'I', 5: 'S', 8: 'B', 6: 'G', 2: 'Z', 4: 'A' };
+    t = t.replace(/\b(\d{1,2})([A-Z0-9]{3})(\d{2}|\d{4})\b/g, (m, d, mon, y) => {
+      if (!/\d/.test(mon) || !/[A-Z]/.test(mon)) return m;
+      const fixedMon = mon.replace(/\d/g, (c) => LETTER[c] || c);
+      if (!new RegExp('^(' + MONTH_RE + ')$').test(fixedMon)) return m;
+      fixed++;
+      return d + fixedMon + y;
+    });
+    // One wrong letter in a month between a day and a year: "18 SKP 2026" -> SEP.
+    // Only when exactly one month is one letter away (JUM could be JUN or JUL: left alone).
+    const SHORT = MONTHS.map((x) => x.slice(0, 3));
+    t = t.replace(/\b(\d{1,2})(\s?)([A-Z]{3})(\s?)(\d{4}|\d{2})\b/g, (m, d, s1, mon, s2, y) => {
+      if (SHORT.includes(mon) || /^(SEPT?|JUNE|JULY)$/.test(mon)) return m;
+      const close = SHORT.filter((x) => [0, 1, 2].filter((i) => x[i] !== mon[i]).length === 1);
+      if (close.length !== 1) return m;
+      fixed++;
+      return d + s1 + close[0] + s2 + y;
+    });
     t = t.replace(/\b0CT/g, 'OCT').replace(/\bN0V/g, 'NOV').replace(/\b0EC/g, 'DEC');
     return { text: t, fixed: fixed };
   }
@@ -168,7 +187,7 @@
       let d = +m[1], mo = +m[3];
       let conf = (m[4].length === 4 ? 0.85 : 0.75) - penalty;
       // UK packs normally print 02/01/26; "2/1/26" often means a digit was lost.
-      if (m[1].length === 1 || m[3].length === 1) conf -= 0.15;
+      if (m[1].length === 1 || m[3].length === 1) conf -= 0.2;
       let ambiguous = false;
       if (mo > 12 && d <= 12) { const x = d; d = mo; mo = x; ambiguous = true; conf -= 0.15; }
       const r = make(fullYear(m[4]), mo - 1, d, 'day', m[0], m.index, conf, ctx);
@@ -181,7 +200,11 @@
     // 4. Month + year only: BEST BEFORE END JUN 2027, EXP 06/2027.
     // Only trusted straight after a label: "JAN 2027" alone may be a date whose
     // day was lost to blur, and reporting it would be misleading.
-    const labelled = (i) => /(END|BEFORE|BBE|BB|EXP\.?|EXPIRY|EXPIRES|BY)[\s:.\-]{0,3}$/.test(t.slice(Math.max(0, i - 12), i));
+    // A digit just before the month means a day was there but misread
+    // ("USE BY 0 JAN 2027"): not a month-only date.
+    const labelled = (i) => !/\d\W{0,2}$/.test(t.slice(Math.max(0, i - 4), i)) &&
+      (/(END|BEFORE|BBE|BB|EXP\.?|EXPIRY|EXPIRES|BY)[\s:.\-]{0,3}$/.test(t.slice(Math.max(0, i - 12), i)) ||
+       !!labelBefore(t, i)); // tolerate a misread word in between ("BEST BEFORE ENp JUN 2027")
     const my = new RegExp('\\b(' + MONTH_RE + ')\\b\\.?[\\s.\\-\\/]{0,2}(\\d{4}|\\d{2})\\b', 'g');
     while ((m = my.exec(t))) {
       add(make(fullYear(m[2]), monthIndex(m[1]), null, 'month', m[0], m.index,
