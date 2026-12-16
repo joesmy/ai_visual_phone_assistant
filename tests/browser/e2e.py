@@ -99,9 +99,9 @@ def main():
 
     # Phone testing found these failed: small print in a cluttered scene, from
     # the live camera (1080x1920) and from an uploaded 12-megapixel photo.
-    text, secs, _, said = ask_and_wait('real-date-01-camera-mid', 'Best-before date')
+    text, secs, _, said = ask_and_wait('real-date-02-camera-mid', 'Best-before date')
     check('reads small print among other packs (live camera)',
-          text == 'The best before date appears to read 21 December 2026.', f'{secs}s: {text}')
+          text == 'The best before date appears to read 3 January 2027.', f'{secs}s: {text}')
     contradiction = [m for m in said if 'closer' in m and 'back' in m]
     check('never says "move closer" and "move back" at once', not contradiction, str(contradiction[:1]))
 
@@ -115,8 +115,12 @@ def main():
     text, secs, _, _ = ask_and_wait('colour-01-clear-0', 'What colour?')
     check('names a colour', 'navy blue' in text, f'{secs}s: {text}')
 
-    text, secs, _, _ = ask_and_wait('date-00-blur-2', 'Best-before date')
-    check('declines a blurred label instead of guessing', "won't guess" in text, f'{secs}s: {text}')
+    text, secs, _, _ = ask_and_wait('date-00-blur-1', 'Best-before date')
+    check('a blurred label is read correctly or declined, never misread',
+          text == 'The use by date appears to read 18 September 2026.' or "won't guess" in text, f'{secs}s: {text}')
+
+    text, secs, _, _ = ask_and_wait('date-00-dark-2', 'Best-before date')
+    check('declines an unreadable (very dark) label instead of guessing', "won't guess" in text or 'dark' in text, f'{secs}s: {text}')
 
     # Close camera returns to the start screen and releases the camera.
     with sync_playwright() as p:

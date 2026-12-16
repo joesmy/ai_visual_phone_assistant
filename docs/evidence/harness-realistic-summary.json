@@ -1,24 +1,36 @@
 {
  "device": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+ "engine": "paddle",
  "psm": "auto",
  "ocrWidth": "1280",
  "subset": "realistic",
- "when": "2026-12-16T17:11:57.379Z",
+ "when": "2026-12-16T18:10:27.101Z",
  "tasks": {
   "date": {
    "overall": {
     "n": 32,
-    "correct": 28,
-    "declined": 4,
+    "correct": 29,
+    "declined": 3,
     "wrong": 0,
-    "correctPct": 87.5,
-    "declinedPct": 12.5,
+    "correctPct": 90.6,
+    "declinedPct": 9.4,
     "wrongPct": 0,
-    "meanMs": 453,
-    "p95Ms": 780
+    "meanMs": 3872,
+    "p95Ms": 9822
    },
    "byCondition": {
     "camera close": {
+     "n": 8,
+     "correct": 8,
+     "declined": 0,
+     "wrong": 0,
+     "correctPct": 100,
+     "declinedPct": 0,
+     "wrongPct": 0,
+     "meanMs": 2487,
+     "p95Ms": 4210
+    },
+    "camera mid": {
      "n": 8,
      "correct": 7,
      "declined": 1,
@@ -26,10 +38,10 @@
      "correctPct": 87.5,
      "declinedPct": 12.5,
      "wrongPct": 0,
-     "meanMs": 479,
-     "p95Ms": 895
+     "meanMs": 3104,
+     "p95Ms": 6486
     },
-    "camera mid": {
+    "camera far": {
      "n": 8,
      "correct": 6,
      "declined": 2,
@@ -37,19 +49,8 @@
      "correctPct": 75,
      "declinedPct": 25,
      "wrongPct": 0,
-     "meanMs": 419,
-     "p95Ms": 706
-    },
-    "camera far": {
-     "n": 8,
-     "correct": 7,
-     "declined": 1,
-     "wrong": 0,
-     "correctPct": 87.5,
-     "declinedPct": 12.5,
-     "wrongPct": 0,
-     "meanMs": 425,
-     "p95Ms": 727
+     "meanMs": 3736,
+     "p95Ms": 7407
     },
     "photo mid": {
      "n": 8,
@@ -59,59 +60,59 @@
      "correctPct": 100,
      "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 488,
-     "p95Ms": 669
+     "meanMs": 6160,
+     "p95Ms": 10718
     }
    }
   },
   "sign": {
    "overall": {
     "n": 8,
-    "correct": 4,
-    "declined": 4,
+    "correct": 8,
+    "declined": 0,
     "wrong": 0,
-    "correctPct": 50,
-    "declinedPct": 50,
+    "correctPct": 100,
+    "declinedPct": 0,
     "wrongPct": 0,
-    "meanMs": 761,
-    "p95Ms": 2927
+    "meanMs": 1461,
+    "p95Ms": 2339
    },
    "byCondition": {
     "camera mid": {
      "n": 4,
-     "correct": 2,
-     "declined": 2,
+     "correct": 4,
+     "declined": 0,
      "wrong": 0,
-     "correctPct": 50,
-     "declinedPct": 50,
+     "correctPct": 100,
+     "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 353,
-     "p95Ms": 791
+     "meanMs": 1506,
+     "p95Ms": 2339
     },
     "camera far": {
      "n": 4,
-     "correct": 2,
-     "declined": 2,
+     "correct": 4,
+     "declined": 0,
      "wrong": 0,
-     "correctPct": 50,
-     "declinedPct": 50,
+     "correctPct": 100,
+     "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 1169,
-     "p95Ms": 2927
+     "meanMs": 1415,
+     "p95Ms": 1815
     }
    }
   },
   "all": {
    "overall": {
     "n": 40,
-    "correct": 32,
-    "declined": 8,
+    "correct": 37,
+    "declined": 3,
     "wrong": 0,
-    "correctPct": 80,
-    "declinedPct": 20,
+    "correctPct": 92.5,
+    "declinedPct": 7.5,
     "wrongPct": 0,
-    "meanMs": 514,
-    "p95Ms": 1155
+    "meanMs": 3389,
+    "p95Ms": 9822
    },
    "byCondition": {}
   }

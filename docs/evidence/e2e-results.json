@@ -1,15 +1,15 @@
 {
- "when": "2026-12-16 21:13",
+ "when": "2026-12-16 22:08",
  "results": [
   {
    "test": "reads a use-by date from the camera",
    "passed": true,
-   "detail": "1.4s: The use by date appears to read 18 September 2026."
+   "detail": "2.0s: The use by date appears to read 18 September 2026."
   },
   {
    "test": "answers within 5 seconds",
    "passed": true,
-   "detail": "1.4s"
+   "detail": "2.0s"
   },
   {
    "test": "no network requests while reading the camera",
@@ -19,7 +19,7 @@
   {
    "test": "reads small print among other packs (live camera)",
    "passed": true,
-   "detail": "1.4s: The best before date appears to read 21 December 2026."
+   "detail": "4.7s: The best before date appears to read 3 January 2027."
   },
   {
    "test": "never says \"move closer\" and \"move back\" at once",
@@ -29,12 +29,12 @@
   {
    "test": "reads the date from an uploaded 12 MP photo",
    "passed": true,
-   "detail": "2.0s: The use by date appears to read 10 January 2027."
+   "detail": "6.2s: The use by date appears to read 10 January 2027."
   },
   {
    "test": "reads a sign",
    "passed": true,
-   "detail": "1.4s: The sign appears to say: TOILETS"
+   "detail": "0.9s: The sign appears to say: TOILETS"
   },
   {
    "test": "names a colour",
@@ -42,9 +42,14 @@
    "detail": "0.2s: Mostly navy blue, with some black."
   },
   {
-   "test": "declines a blurred label instead of guessing",
+   "test": "a blurred label is read correctly or declined, never misread",
    "passed": true,
-   "detail": "14.5s: I can't read a date clearly enough to be sure, so I won't guess. Try moving closer or turning the item, then ask again."
+   "detail": "1.4s: The use by date appears to read 18 September 2026."
+  },
+  {
+   "test": "declines an unreadable (very dark) label instead of guessing",
+   "passed": true,
+   "detail": "35.2s: I can't read a date clearly enough to be sure, so I won't guess. Try moving closer or turning the item, then ask again."
   },
   {
    "test": "Close camera stops the camera and returns to the start screen",
