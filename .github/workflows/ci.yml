@@ -1,0 +1,21 @@
+name: CI
+
+# Runs on every push and pull request. A pull request cannot be merged
+# with confidence unless both jobs pass.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests (logic, dates, guidance, security headers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
