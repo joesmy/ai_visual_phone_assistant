@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Visual Assistant: feasibility test harness</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../style.css">
@@ -75,14 +76,14 @@
     </section>
   </main>
 
-  <script src="../vendor/tesseract/tesseract.min.js"></script>
-  <script src="../src/intent.js"></script>
-  <script src="../src/dates.js"></script>
-  <script src="../src/quality.js"></script>
-  <script src="../src/colour.js"></script>
-  <script src="../src/objects.js"></script>
-  <script src="../src/answer.js"></script>
-  <script src="../src/pipeline.js"></script>
-  <script src="harness.js"></script>
+  <script src="../vendor/tesseract/tesseract.min.js" integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"></script>
+  <script src="../src/intent.js" integrity="sha384-1hPFvBW4TX3g47ySHlbgfKXGOcvdqXBy2fBCUNiwnEBH976MO1OOUoBIcw3/n0wx"></script>
+  <script src="../src/dates.js" integrity="sha384-TOeDkNJ4zhyvx/Z6MUYIyF5iEHd+PcwK2LaWssfXYS69cF8mhJxQIHgdsJa2MKsj"></script>
+  <script src="../src/quality.js" integrity="sha384-AfbWhM4NYA5RcLr8BEMu+mvb/qEBHxkplx4AKepq+vgwBlAHtJnRkfVP9v6KYKTW"></script>
+  <script src="../src/colour.js" integrity="sha384-mO2IgLOrUmUPSC9sthJ9X1Hma3E+VRjJB4DrhDqZnqQYt0AnDVaPy5K0AGZSI5R4"></script>
+  <script src="../src/objects.js" integrity="sha384-ueX8JOyrIVbFdDgt5CQo/N6pWAGHHQGVRbkrRfaUPHvIIG1Ee6tG99E5OEZ2oyRm"></script>
+  <script src="../src/answer.js" integrity="sha384-00+mVL0twsQkqBKaZfwF2T9/SS2zqpyg47AIX1WfgfkabRt1hSnZrR8IuoTY79ms"></script>
+  <script src="../src/pipeline.js" integrity="sha384-2TjSZokf1B0qhVOYzJ2iRweU1zFs9bc0RqZK1GaR+UvBAHPnCzft7t+cOWDJ1Thk"></script>
+  <script src="harness.js" integrity="sha384-dSmBEHeo/1vWEMWJVw/x+Mz8MrGTKIzxRwCw9WrKUngIzNovFRSY/tItVKCYfJCT"></script>
 </body>
 </html>
