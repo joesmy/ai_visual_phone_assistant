@@ -15,9 +15,9 @@
   // Per-task settings: dates matter for food safety, so they need agreement
   // across frames; text and signs answer on one confident reading.
   const POLICY = {
-    date: { required: 2, window: 3, maxAttempts: 12, minConfidence: 0.65 },
-    read: { required: 1, window: 1, maxAttempts: 12, minWordConfidence: 70 },
-    sign: { required: 1, window: 1, maxAttempts: 12, minWordConfidence: 70 }
+    date: { required: 2, window: 3, maxAttempts: 40, minConfidence: 0.65 },
+    read: { required: 1, window: 1, maxAttempts: 40, minWordConfidence: 70 },
+    sign: { required: 1, window: 1, maxAttempts: 40, minWordConfidence: 70 }
   };
 
   function Consensus(opts) {
