@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16 19:03",
+ "when": "2026-12-16 21:13",
  "results": [
   {
    "test": "reads a use-by date from the camera",
@@ -17,6 +17,21 @@
    "detail": "hosts: none"
   },
   {
+   "test": "reads small print among other packs (live camera)",
+   "passed": true,
+   "detail": "1.4s: The best before date appears to read 21 December 2026."
+  },
+  {
+   "test": "never says \"move closer\" and \"move back\" at once",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "reads the date from an uploaded 12 MP photo",
+   "passed": true,
+   "detail": "2.0s: The use by date appears to read 10 January 2027."
+  },
+  {
    "test": "reads a sign",
    "passed": true,
    "detail": "1.4s: The sign appears to say: TOILETS"
@@ -29,7 +44,22 @@
   {
    "test": "declines a blurred label instead of guessing",
    "passed": true,
-   "detail": "20.5s: I can't read a date clearly enough to be sure, so I won't guess. Try moving closer or turning the item, then ask again."
+   "detail": "14.5s: I can't read a date clearly enough to be sure, so I won't guess. Try moving closer or turning the item, then ask again."
+  },
+  {
+   "test": "Close camera stops the camera and returns to the start screen",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "the camera can be started again after closing",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Settings fits a small phone screen and Done closes it",
+   "passed": true,
+   "detail": "Done at y=19"
   },
   {
    "test": "says honestly what it cannot find",
