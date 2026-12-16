@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Security: only this site's own code may run. Network requests are limited
+       to this site and Google's model storage (object-detection weights), so
+       camera frames cannot be sent anywhere else, even by a compromised script.
+       'wasm-unsafe-eval' lets the OCR engine compile WebAssembly; no JS eval. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://storage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Visual Assistant: ask a question, point your phone camera, hear the answer. For blind and low-vision users. Runs on your phone.">
   <meta name="theme-color" content="#0f2433">
@@ -127,16 +132,17 @@
     <p>Images never leave this phone. <a href="https://github.com/joesmy/ai_visual_phone_assistant">Source code</a></p>
   </footer>
 
-  <script src="vendor/tfjs/tf.min.js"></script>
-  <script src="vendor/tfjs/coco-ssd.min.js"></script>
-  <script src="vendor/tesseract/tesseract.min.js"></script>
-  <script src="src/intent.js"></script>
-  <script src="src/dates.js"></script>
-  <script src="src/quality.js"></script>
-  <script src="src/colour.js"></script>
-  <script src="src/objects.js"></script>
-  <script src="src/answer.js"></script>
-  <script src="src/pipeline.js"></script>
-  <script src="src/app.js"></script>
+  <script src="src/csp-shim.js" integrity="sha384-ZGqAOd8Rc+acgjcHac5F4dRyd9L325eHgthu6wPlphQKOIckU4fK6s1Uqur8jAfE"></script>
+  <script src="vendor/tfjs/tf.min.js" integrity="sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre"></script>
+  <script src="vendor/tfjs/coco-ssd.min.js" integrity="sha384-7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl"></script>
+  <script src="vendor/tesseract/tesseract.min.js" integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"></script>
+  <script src="src/intent.js" integrity="sha384-1hPFvBW4TX3g47ySHlbgfKXGOcvdqXBy2fBCUNiwnEBH976MO1OOUoBIcw3/n0wx"></script>
+  <script src="src/dates.js" integrity="sha384-TOeDkNJ4zhyvx/Z6MUYIyF5iEHd+PcwK2LaWssfXYS69cF8mhJxQIHgdsJa2MKsj"></script>
+  <script src="src/quality.js" integrity="sha384-AfbWhM4NYA5RcLr8BEMu+mvb/qEBHxkplx4AKepq+vgwBlAHtJnRkfVP9v6KYKTW"></script>
+  <script src="src/colour.js" integrity="sha384-mO2IgLOrUmUPSC9sthJ9X1Hma3E+VRjJB4DrhDqZnqQYt0AnDVaPy5K0AGZSI5R4"></script>
+  <script src="src/objects.js" integrity="sha384-ueX8JOyrIVbFdDgt5CQo/N6pWAGHHQGVRbkrRfaUPHvIIG1Ee6tG99E5OEZ2oyRm"></script>
+  <script src="src/answer.js" integrity="sha384-00+mVL0twsQkqBKaZfwF2T9/SS2zqpyg47AIX1WfgfkabRt1hSnZrR8IuoTY79ms"></script>
+  <script src="src/pipeline.js" integrity="sha384-2TjSZokf1B0qhVOYzJ2iRweU1zFs9bc0RqZK1GaR+UvBAHPnCzft7t+cOWDJ1Thk"></script>
+  <script src="src/app.js" integrity="sha384-0/FsQkUeC3RZV19+AKtW+mVnxLArmWKa+f4cL1EpgNtGnTsAPv/av/wGYcOeVMXw"></script>
 </body>
 </html>
