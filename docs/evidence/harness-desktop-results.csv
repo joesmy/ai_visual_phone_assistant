@@ -1,0 +1,325 @@
+file,task,condition,level,setting,expected,outcome,answered,guidance,quality_ms,ocr_ms,total_ms,brightness,sharpness,glare,ocr_text
+date-00-clear-0.jpg,date,clear,0,0,2026-09-18,correct,The use by date appears to read 18 September 2026.,,2.6,338.3,343,195.2,4145.6,0,BEEF MINCE 5009 5% FAT KEEP REFRIGERATED USE BY 18 SEP 2026 
+date-00-blur-0.jpg,date,blur,1,2.5,2026-09-18,correct,The use by date appears to read 18 September 2026.,,1.2,196.7,198,198.3,1058,0,BEEF MINCE 500g 5% FAT KEEP REFRIGERATED USE BY 18 SEP 2026 
+date-00-blur-1.jpg,date,blur,2,5,2026-09-18,correct,The use by date appears to read 18 September 2026.,,0.7,190.1,191,194.8,164.8,0,BEEF MINCE 300g I PAT KEEP REFRIGERATED USE BY 18 SEP 2026 
+date-00-blur-2.jpg,date,blur,3,9,2026-09-18,declined,Hold still.,blurry,0.7,0,1,192.4,18.8,0,
+date-00-dark-0.jpg,date,dark,1,0.4,2026-09-18,correct,The use by date appears to read 18 September 2026.,,0.6,246.8,248,76.9,669.6,0,BEEF MINCE 500g 5% FAT KEEP REFRIGERATED USE BY 18 SEP 2026 
+date-00-dark-1.jpg,date,dark,2,0.2,2026-09-18,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,37.7,193.3,0,
+date-00-dark-2.jpg,date,dark,3,0.08,2026-09-18,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,15,87.3,0,
+date-00-glare-0.jpg,date,glare,1,0.55,2026-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.9,201.4,203,197.3,3041.1,0.002,BEEF MINCE 5009 5% FAT KEEP REFRIGERATED USE BY -P 2026 
+date-00-glare-1.jpg,date,glare,2,0.8,2026-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,4,177.5,182,200.6,2943.5,0.035,BEEF MINCE 5009 5% FAT KEEP REFRIGERATED USE > 2026 
+date-00-glare-2.jpg,date,glare,3,1,2026-09-18,declined,Tilt the item slightly to reduce the glare.,glare,1.4,166.6,168,199.7,3153.3,0.056,BEEF MINCE 5009 5% FAT KEEP REFRIGERATED USE 026 
+date-00-angle-0.jpg,date,angle,1,25,2026-09-18,correct,The use by date appears to read 18 September 2026.,,0.6,178.7,180,178.1,3804.9,0,BEEF MINCE 500g 5% FAT KEEP REFRIGERATED USE BY 18 SEP 2026 
+date-00-angle-1.jpg,date,angle,2,45,2026-09-18,correct,The use by date appears to read 18 September 2026.,,0.6,178.9,180,150,3708.7,0,BEEF MINCE 500g 5% FAT KEEP REFRIGERATED USE BY 18 SEP 2026 
+date-00-angle-2.jpg,date,angle,3,65,2026-09-18,declined,Hold still.,blurry,0.4,157.2,158,136,3212.2,0,BEEF MINCE 5009 5% FAT KEEP REFRIGERATED USE BY 18 SEP 20% 
+date-00-cropped-0.jpg,date,cropped,1,0.15,2026-09-18,correct,The use by date appears to read 18 September. No year is printed.,cut_right,0.5,216.2,217,129.1,2530.6,0,BEEF MINCE 5009 5% FAT KEEP REFRIGERATED USE BY 18 SEP 2C 
+date-00-cropped-1.jpg,date,cropped,2,0.35,2026-09-18,declined,Move the phone slightly right.,cut_right,0.6,208.8,210,113.6,1804.3,0,BEEF MI 5009 5% FAT KEEP REFRIGERA USE BY 18 SE 
+date-00-cropped-2.jpg,date,cropped,3,0.6,2026-09-18,declined,Move the phone slightly right.,cut_right,0.4,147.7,148,171.7,736.5,0,BEEF 500g 5% | KEEP REFF USE BY 
+date-01-clear-0.jpg,date,clear,0,0,2026-12-21,correct,The best before date appears to read 21 December 2026.,,0.4,202.5,203,219.7,2548.4,0,SEMI SKIMMED MILK 2 PINTS BRITISH BEST BEFORE 21/12/26 
+date-01-blur-0.jpg,date,blur,1,2.5,2026-12-21,correct,The best before date appears to read 21 December 2026.,,0.4,159.5,160,217.1,663.9,0,SEMI SKIMMED MILK 2 PINTS BRITISH BEST BEFORE 21/12/26 
+date-01-blur-1.jpg,date,blur,2,5,2026-12-21,correct,The best before date appears to read 21 December 2026.,,0.5,185.4,186,214.6,98.8,0,SEMI SKIMMED MILK 1M BRITIAM BEST BEFORE 21/12/26 
+date-01-blur-2.jpg,date,blur,3,9,2026-12-21,declined,Hold still.,blurry,0.7,0,1,217.9,10.1,0,
+date-01-dark-0.jpg,date,dark,1,0.4,2026-12-21,correct,The best before date appears to read 21 December 2026.,,0.4,210.6,211,85.8,449.9,0,SEMI SKIMMED MILK 2 PINTS BRITISH BEST BEFORE 21/12/26 
+date-01-dark-1.jpg,date,dark,2,0.2,2026-12-21,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.6,0,1,42.2,172.6,0,
+date-01-dark-2.jpg,date,dark,3,0.08,2026-12-21,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,16.2,87,0,
+date-01-glare-0.jpg,date,glare,1,0.55,2026-12-21,declined,Hold still.,blurry,0.7,158.7,160,223.5,1911.9,0.006,SEMI SKIMMED MILK 2 PINTS BRITISH BEST 1/12/26 
+date-01-glare-1.jpg,date,glare,2,0.8,2026-12-21,declined,Tilt the item slightly to reduce the glare.,glare,0.4,189.2,190,224.5,1778.1,0.045,SEMI SKIMMED MILK 2 PINTS BRITISH BEST [26 
+date-01-glare-2.jpg,date,glare,3,1,2026-12-21,declined,Tilt the item slightly to reduce the glare.,glare,0.7,162.8,164,225.1,1805.5,0.067,SEMI SKIMMED MILK 2 PINTS BRITISH BES 2/26 
+date-01-angle-0.jpg,date,angle,1,25,2026-12-21,correct,The best before date appears to read 21 December 2026.,,0.3,155.9,156,211.6,2419.9,0,SEMI SKIMMED MILK 2 PINTS BRITISH BEST BEFORE 21/12/26 
+date-01-angle-1.jpg,date,angle,2,45,2026-12-21,correct,The best before date appears to read 21 December 2026.,,0.5,146.6,147,182.3,2644.3,0,SEMI SKIMMED miLg 2 PINTS BRITISH BEST BEFORE 21/12/26 
+date-01-angle-2.jpg,date,angle,3,65,2026-12-21,wrong,The best before date appears to read 2 January 2026.,,0.5,129.5,130,150,2073.7,0,SEMI SKIMMED py 2PINTS BRITISH BEST BEFORE 2/1/26 
+date-01-cropped-0.jpg,date,cropped,1,0.15,2026-12-21,declined,Move the phone slightly right.,cut_right,0.3,143.9,144,137.4,1695.2,0,SEMI SKIMME 2 PINTS BRITISH BEST BEFORE 21/12 
+date-01-cropped-1.jpg,date,cropped,2,0.35,2026-12-21,declined,Move the phone slightly right.,cut_right,0.4,125.9,126,138.5,1186.7,0,SEMI SKIM 2 PINTS BRITISH BEST BEFORE 
+date-01-cropped-2.jpg,date,cropped,3,0.6,2026-12-21,declined,Move the phone slightly right.,cut_right,0.4,119,120,122.1,384.7,0,SEMI S 2 PINTS BRITISH BEST BE 
+date-02-clear-0.jpg,date,clear,0,0,2027-01-03,correct,The best before date appears to read 3 January 2027.,,0.2,157.5,158,193.1,3482.4,0,GREEK STYLE YOGURT 450g LIVE CULTURES BB 03.01.2027 
+date-02-blur-0.jpg,date,blur,1,2.5,2027-01-03,correct,The best before date appears to read 3 January 2027.,,0.3,151.9,152,191.1,990.2,0,GREEK STYLE YOGURT 45 LIVE CULTURES BB 03.01.2027 
+date-02-blur-1.jpg,date,blur,2,5,2027-01-03,correct,The printed date appears to read 3 January 2027.,,0.4,149.4,150,193.7,155.9,0,GREEK STYLE YOGURT UVE CALTURES 88 03.01.2027 
+date-02-blur-2.jpg,date,blur,3,9,2027-01-03,declined,Hold still.,blurry,0.3,0,0,191.8,15.5,0,
+date-02-dark-0.jpg,date,dark,1,0.4,2027-01-03,correct,The best before date appears to read 3 January 2027.,,0.3,198,198,76.4,607.4,0,GREEK STYLE YOGURT 450 LIVE CULTURES BB 03.01.2027 
+date-02-dark-1.jpg,date,dark,2,0.2,2027-01-03,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,37.3,189.4,0,
+date-02-dark-2.jpg,date,dark,3,0.08,2027-01-03,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,14.8,85.9,0,
+date-02-glare-0.jpg,date,glare,1,0.55,2027-01-03,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,144.6,145,193.7,2894.6,0.001,GREEK STYLE YOGURT 450 LIVE CULTURES BB 2027 
+date-02-glare-1.jpg,date,glare,2,0.8,2027-01-03,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,148.6,149,197,2964.6,0.02,GREEK STYLE YOGURT 450 LIVE CULTURES BB )27 
+date-02-glare-2.jpg,date,glare,3,1,2027-01-03,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,164.5,165,199,2950.8,0.033,GREEK STYLE YOGURT 450 LIVE CULTURES BB 27 
+date-02-angle-0.jpg,date,angle,1,25,2027-01-03,correct,The best before date appears to read 3 January 2027.,,0.3,161.3,162,175.9,3692.5,0,GREEK STYLE YOGURT 4509 LIVE CULTURES BB 03.01.2027 
+date-02-angle-1.jpg,date,angle,2,45,2027-01-03,correct,The best before date appears to read 3 January 2027.,,0.5,139,140,158.4,3405.9,0,GREEK STYLE YOGURT 450g LIVE CULTURES BB 03.01.2027 
+date-02-angle-2.jpg,date,angle,3,65,2027-01-03,declined,Hold still.,blurry,0.3,117.2,118,120.6,2886.7,0,GREEK STYLE Yoguar 450g LIVE CULTURES BB 03.01.2077 
+date-02-cropped-0.jpg,date,cropped,1,0.15,2027-01-03,declined,Move the phone slightly right.,cut_right,0.5,145.9,147,173.7,1517.9,0,GREEK S1 450g LIVE CULTURES BB 03.01.20 EE 
+date-02-cropped-1.jpg,date,cropped,2,0.35,2027-01-03,declined,Move the phone slightly right.,cut_right,0.4,150.5,151,172.5,917.9,0,GREEK 450g LIVE CULTUI BB 03.01. 
+date-02-cropped-2.jpg,date,cropped,3,0.6,2027-01-03,declined,Move the phone slightly right.,cut_right,0.5,126.2,127,141.3,193,0,GRE 450g LIVEC BBO 
+date-03-clear-0.jpg,date,clear,0,0,2027-06,correct,The label appears to say best before the end of June 2027.,cut_right,0.4,189.6,191,186.2,2836.8,0,PORRIDGE OATS 1kg WHOLEGRAIN — BEST BEFORE END JUN 2027 
+date-03-blur-0.jpg,date,blur,1,2.5,2027-06,correct,The label appears to say best before the end of June 2027.,,0.4,224.9,226,184.4,763.7,0,PORRIDGE OATS 1kg WHOLEGRAIN BEST BEFORE END JUN 2027 
+date-03-blur-1.jpg,date,blur,2,5,2027-06,correct,The label appears to say best before the end of June 2027.,,0.7,165.2,166,185.7,111.4,0,PORRIDGE OATS ng WHOL EGRAN BEST BEFORE END JUN 2027 
+date-03-blur-2.jpg,date,blur,3,9,2027-06,declined,Hold still.,blurry,0.6,0,1,184.6,10.8,0,
+date-03-dark-0.jpg,date,dark,1,0.4,2027-06,correct,The label appears to say best before the end of June 2027.,too_close,0.4,648.4,649,73.4,467.9,0,oh out £ Ag onct =i 0% a a = a i i: - = ok HE = = i = PORRIDGE OATS Se oe is. i i TE == 1kg — 7 ise WHOLEGRAIN 3 Re = Ei
+date-03-dark-1.jpg,date,dark,2,0.2,2027-06,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,35.6,166.8,0,
+date-03-dark-2.jpg,date,dark,3,0.08,2027-06,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,14.1,83.6,0,
+date-03-glare-0.jpg,date,glare,1,0.55,2027-06,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,177.7,178,192.9,2022.3,0,PORRIDGE OATS 1kg WHOLEGRAIN BEST BEF JN 2027 
+date-03-glare-1.jpg,date,glare,2,0.8,2027-06,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.5,155,156,196,1977.6,0.037,PORRIDGE OATS WHOLEGRAIN BEST BE 1 2027 
+date-03-glare-2.jpg,date,glare,3,1,2027-06,declined,Tilt the item slightly to reduce the glare and move the phone slightly right.,glare cut_right,0.6,278.3,279,197.2,1775.8,0.061,— PORRIDGE OATS — 1kg = WHOLEGRAIN — — BEST ‘N 2027 ——— 
+date-03-angle-0.jpg,date,angle,1,25,2027-06,correct,The label appears to say best before the end of June 2027.,,0.4,170.3,171,178.9,2671.9,0,PORRIDGE OATS 1kg WHOLEGRAIN BEST BEFORE END JUN 2027 
+date-03-angle-1.jpg,date,angle,2,45,2027-06,correct,The label appears to say best before the end of June 2027.,,0.4,122.1,123,157.3,2597.1,0,1kg WHOLEGRAIN BEST BEFORE END JUN 2027 
+date-03-angle-2.jpg,date,angle,3,65,2027-06,declined,Move the phone slightly right.,cut_right,0.4,135.1,136,157.6,2057.3,0,——— 1kg \WHOLEGRAIN BEST BEFORE END JN — 
+date-03-cropped-0.jpg,date,cropped,1,0.15,2027-06,declined,Move the phone slightly right.,cut_right,0.3,180.3,181,144.3,2126.9,0,PORRIDGE OATS 1kg WHOLEGRAIN BEST BEFORE END JUN 
+date-03-cropped-1.jpg,date,cropped,2,0.35,2027-06,declined,Move the phone slightly right.,cut_right,0.3,137.4,138,125.2,1739.9,0,PORRIDGE O 1k WHOLEGRAIN BEST BEFORE END 
+date-03-cropped-2.jpg,date,cropped,3,0.6,2027-06,declined,Move the phone slightly right.,cut_right,0.3,117.3,118,151.1,850.4,0,PORRID 1kg WHOLEGRAIN BEST BEFO 
+date-04-clear-0.jpg,date,clear,0,0,2026-12-22,correct,The use by date appears to read 22 December 2026.,,0.5,204.3,205,206.8,4402.3,0,CHICKEN BREAST FILLETS 300g COOK THOROUGHLY USE BY: 22 DEC 2026 
+date-04-blur-0.jpg,date,blur,1,2.5,2026-12-22,correct,The use by date appears to read 22 December 2026.,,0.4,186.6,187,206.7,1218.2,0,CHICKEN BREAST FILLETS 300g COOK THOROUGHLY USE BY: 22 DEC 2026 
+date-04-blur-1.jpg,date,blur,2,5,2026-12-22,correct,The use by date appears to read 22 December 2026.,,0.3,182.8,183,208.1,197.3,0,CHICKEN BREAST FILLETS 300g COOK THOROUGHLY USE BY: 22 DEC 2026 
+date-04-blur-2.jpg,date,blur,3,9,2026-12-22,declined,Hold still.,blurry,0.4,0,0,207.9,19.7,0,
+date-04-dark-0.jpg,date,dark,1,0.4,2026-12-22,correct,The use by date appears to read 22 December 2026.,cut_right,0.3,276.3,277,82.6,713.1,0,Sts CHICKEN BREAST FILLETS 300g COOK THOROUGHLY USE BY: 22 DEC 2026 
+date-04-dark-1.jpg,date,dark,2,0.2,2026-12-22,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,40.3,216.9,0,
+date-04-dark-2.jpg,date,dark,3,0.08,2026-12-22,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,15.8,88.9,0,
+date-04-glare-0.jpg,date,glare,1,0.55,2026-12-22,declined,Move the phone slightly right.,cut_right,0.5,256,257,213.2,3460.2,0.008,CHICKEN BREAST ——— FILLETS 300g COOK THOROUGHLY — USE BY: . £C 2026 = 
+date-04-glare-1.jpg,date,glare,2,0.8,2026-12-22,declined,Tilt the item slightly to reduce the glare.,glare,0.5,181.6,183,214.9,3545.3,0.043,CHICKEN BREAST FILLETS 300g COOK THOROUGHLY USE 2026 
+date-04-glare-2.jpg,date,glare,3,1,2026-12-22,declined,Tilt the item slightly to reduce the glare.,glare,0.5,212.6,213,213.3,3466.4,0.066,CHICKEN BREAST FILLETS 300g COOK THOROUGHLY | USE 2026 — — 
+date-04-angle-0.jpg,date,angle,1,25,2026-12-22,correct,The use by date appears to read 22 December 2026.,,0.4,170.5,171,197.5,4324.7,0,CHICKEN BREAST FILLETS 300g COOK THOROUGHLY USE BY: 22 DEC 2026 
+date-04-angle-1.jpg,date,angle,2,45,2026-12-22,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.3,157.5,158,184.9,4123.7,0,CHICKEN Breast FILLETS 300g COOK THOROUGHLY USE BY: 22 PEC 2026 
+date-04-angle-2.jpg,date,angle,3,65,2026-12-22,correct,The use by date appears to read 22 December. No year is printed.,,0.5,130.9,132,166.9,3571.3,0,CHE FILLETS 300g COOK THOROUGHLY USE BY: 22 DEC § 
+date-04-cropped-0.jpg,date,cropped,1,0.15,2026-12-22,correct,The use by date appears to read 22 December. No year is printed.,cut_right,0.4,165.5,166,173.3,2982.7,0,CHICKEN BR FILLETS 300g COOK THOROUGHLY USE BY: 22 DEC 2( 
+date-04-cropped-1.jpg,date,cropped,2,0.35,2026-12-22,declined,Move the phone slightly right.,cut_right,0.3,158.3,159,124.7,1939.3,0,CHICKEN FILLETS 300g COOK THOROUGH USE BY: 22D 
+date-04-cropped-2.jpg,date,cropped,3,0.6,2026-12-22,declined,Move the phone slightly right.,cut_right,0.3,156.8,157,179.2,640.2,0,CHICK FILLETS 3C COOK THO USE BY: 
+date-05-clear-0.jpg,date,clear,0,0,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,165.3,166,207.8,3049.9,0,ORANGE JUICE 1 LITRE NOT FROM CONCENTRATE JHEERLT 
+date-05-blur-0.jpg,date,blur,1,2.5,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,159.2,160,209.5,731.5,0,ORANGE JUICE 1 LITRE NOT FROM CONCENTRATE 185EP27 
+date-05-blur-1.jpg,date,blur,2,5,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,174.4,175,205.4,106.2,0,ORANGE JUICE NOT FRON CONCENTRATE | LIT 185eP27 
+date-05-blur-2.jpg,date,blur,3,9,2027-09-18,declined,Hold still.,blurry,0.4,0,0,207.2,10.8,0,
+date-05-dark-0.jpg,date,dark,1,0.4,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.5,220.2,221,82.1,537.2,0,ORANGE JUICE 1 LITRE NOT FROM CONCENTRATE JHEERLT 
+date-05-dark-1.jpg,date,dark,2,0.2,2027-09-18,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,40.1,181.3,0,
+date-05-dark-2.jpg,date,dark,3,0.08,2027-09-18,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,15.8,86.2,0,
+date-05-glare-0.jpg,date,glare,1,0.55,2027-09-18,declined,Move the phone slightly right.,cut_right,0.3,163.3,164,210,2895.3,0.001,ORANGE JUICE 1 LITRE — NOT FROM CONCENTRATE JRE rl 
+date-05-glare-1.jpg,date,glare,2,0.8,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.3,157.5,158,207.5,2475,0.014,ORANGE JUICE 1 LITRE NOT FROM CONCENTRATE 18° T 
+date-05-glare-2.jpg,date,glare,3,1,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.3,150.2,151,210.1,2593.3,0.022,ORANGE JUICE NOT FROM CONCENTRATE 1 LITRE 18 ¥ 
+date-05-angle-0.jpg,date,angle,1,25,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.3,164.5,165,192.7,3053,0,ORANGE JUICE 1 LITRE NOT FROM CONCENTRATE JBEERLT 
+date-05-angle-1.jpg,date,angle,2,45,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.3,141.5,142,182.4,2782.7,0,ORANGE Juzce 1 LITRE NOT FROM CONCENTRATE 1BSERZT 
+date-05-angle-2.jpg,date,angle,3,65,2027-09-18,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.3,118.1,119,128.1,2309,0,ORANGE JUICE 1 LITRE NOT FROM CONCENTRATE 185ERLT 
+date-05-cropped-0.jpg,date,cropped,1,0.15,2027-09-18,declined,Move the phone slightly right.,cut_right,0.4,256.5,257,175.3,265.8,0,ORAN — = 1 LITRE NOT FRO lt. — JHEERL 
+date-05-cropped-1.jpg,date,cropped,2,0.35,2027-09-18,declined,I can't see anything clearly yet. Point the camera at the item.,nothing_visible,0.8,0,1,173.2,91,0,
+date-05-cropped-2.jpg,date,cropped,3,0.6,2027-09-18,declined,I can't see anything clearly yet. Point the camera at the item.,nothing_visible,0.7,0,1,174.3,106.6,0,
+date-06-clear-0.jpg,date,clear,0,0,2027-01-10,correct,The use by date appears to read 10 January 2027.,,0.6,259.1,260,198.4,4441.3,0,CHEDDAR CHEESE MATURE 400g PACKED IN UK DISPLAY UNTIL 08 JAN USE BY 10 JAN 2027 
+date-06-blur-0.jpg,date,blur,1,2.5,2027-01-10,correct,The use by date appears to read 10 January 2027.,,0.4,194,195,197.6,1084.5,0,CHEDDAR CHEESE MATURE 400g PACKED IN UK DISPLAY UNTIL 08 JAN USE BY 10 JAN 2027 
+date-06-blur-1.jpg,date,blur,2,5,2027-01-10,declined,Hold still.,blurry,0.4,231.4,232,194.2,140.8,0,CHEDDAR CHEESE MATURE LOOy PACKED Ux DISPLAY UNTIL 08 JAN USE BY 0 JAN 2027 
+date-06-blur-2.jpg,date,blur,3,9,2027-01-10,declined,Hold still.,blurry,0.3,0,0,197.4,16,0,
+date-06-dark-0.jpg,date,dark,1,0.4,2027-01-10,correct,The use by date appears to read 10 January 2027.,,0.4,228.5,229,77.7,757.1,0,CHEDDAR CHEESE MATURE 400g PACKED IN UK DISPLAY UNTIL 08 JAN USE BY 10 JAN 2027 
+date-06-dark-1.jpg,date,dark,2,0.2,2027-01-10,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,38.2,232,0,
+date-06-dark-2.jpg,date,dark,3,0.08,2027-01-10,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,15.3,90.5,0,
+date-06-glare-0.jpg,date,glare,1,0.55,2027-01-10,declined,Move the phone slightly right.,cut_right,0.3,224.4,227,202.8,3342.9,0.001,CHEDDAR CHEESE — MATURE 400g PACKED IN UK ——— — DISPLAY UNTI! ISE BY 10 JAN 2027 — — 
+date-06-glare-1.jpg,date,glare,2,0.8,2027-01-10,declined,Tilt the item slightly to reduce the glare and move the phone slightly right.,glare cut_right,0.4,252.9,254,206.6,3130.1,0.043,—— CHEDDAR CHEESE MATURE 400g ——— E— PACKED IN UK = DISPLAY UTI 10 JAN 2027 
+date-06-glare-2.jpg,date,glare,3,1,2027-01-10,declined,Tilt the item slightly to reduce the glare.,glare,0.4,164.9,166,205.9,3029,0.068,CHEDDAR CHEESE MATURE 400g PACKED IN UK DISPLAY | \N 2027 
+date-06-angle-0.jpg,date,angle,1,25,2027-01-10,correct,The use by date appears to read 10 January 2027.,,0.4,175.7,176,182,4445.3,0,CHEDDAR CHEESE MATURE 400g PACKED IN UK DISPLAY UNTIL 08 JAN USE BY 10 JAN 2027 
+date-06-angle-1.jpg,date,angle,2,45,2027-01-10,correct,The use by date appears to read 10 January 2027.,,0.5,166.2,167,153.4,4101.3,0,CHEDDAR CHEgsE MATURE 400g PACKED IN UK DISPLAY UNTIL 08 JAN USE BY 10 JAN 2027 
+date-06-angle-2.jpg,date,angle,3,65,2027-01-10,declined,Hold still.,blurry,0.8,216.1,217,178.5,2969.7,0,CHEDDAR CHEESE MATURE 400g PACKED IN UK DISPLAY UNTI 1 08 JAN USE py 10 NIT 
+date-06-cropped-0.jpg,date,cropped,1,0.15,2027-01-10,declined,Move the phone slightly right.,cut_right,0.7,234.8,236,173.2,3688,0,CHEDDAR CHEESE MATURE 400g PACKED IN UK DISPLAY UNTIL 08 JAN USE BY 10 JA 
+date-06-cropped-1.jpg,date,cropped,2,0.35,2027-01-10,declined,Move the phone slightly right.,cut_right,0.6,209.4,210,162.9,2852.6,0,CHEDDAR CHEE MATURE 400g PACKED IN UK DISPLAY UNTIL 08 JAN USE 
+date-06-cropped-2.jpg,date,cropped,3,0.6,2027-01-10,declined,Move the phone slightly right.,cut_right,0.4,162.5,163,124,1429.5,0,CHEDDA MATURE 400g PACKED IN UK DISPLAY UNTIL 0 
+date-07-clear-0.jpg,date,clear,0,0,2028-03-01,correct,The expiry date appears to read 1 March 2028.,,0.4,243.5,244,190.5,2827.2,0,TINNED TOMATOES 400g CHOPPED EXP 2028-03-01 
+date-07-blur-0.jpg,date,blur,1,2.5,2028-03-01,correct,The expiry date appears to read 1 March 2028.,,0.3,255.7,256,192.8,769,0,TINNED TOMATOES 400g CHOPPED EXP 2028-03-01 
+date-07-blur-1.jpg,date,blur,2,5,2028-03-01,correct,The expiry date appears to read 1 March 2028.,,0.4,173.5,174,188.8,127,0,TINNED TOMATOES 400g CHOPPED EXP 2028-03-01 
+date-07-blur-2.jpg,date,blur,3,9,2028-03-01,declined,Hold still.,blurry,0.6,0,1,191.3,13.9,0,
+date-07-dark-0.jpg,date,dark,1,0.4,2028-03-01,correct,The expiry date appears to read 1 March 2028.,,0.4,239.8,240,75.5,490.6,0,TINNED TOMATOES 400g CHOPPED EXP 2028-03-01 
+date-07-dark-1.jpg,date,dark,2,0.2,2028-03-01,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,36.6,167.5,0,
+date-07-dark-2.jpg,date,dark,3,0.08,2028-03-01,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,14.7,83,0,
+date-07-glare-0.jpg,date,glare,1,0.55,2028-03-01,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,1.5,144.9,147,193.9,2175.3,0,TINNED TOMATOES 400g CHOPPED EXP 03-01 
+date-07-glare-1.jpg,date,glare,2,0.8,2028-03-01,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.4,138.6,139,194.3,2269.9,0.023,TINNED TOMATOES 400g CHOPPED EXI 3-01 
+date-07-glare-2.jpg,date,glare,3,1,2028-03-01,declined,"I can see text, but no date yet. Slowly turn the item to find the date.",no_date,0.3,194.6,195,198.6,2066,0.037,TINNED TOMATOES 400g CHOPPED EXP eeee————— 
+date-07-angle-0.jpg,date,angle,1,25,2028-03-01,correct,The expiry date appears to read 1 March 2028.,,0.4,147.1,148,174.3,2807.9,0,TINNED TOMATOES 400g CHOPPED EXP 2028-03-01 
+date-07-angle-1.jpg,date,angle,2,45,2028-03-01,correct,The expiry date appears to read 1 March 2028.,,0.4,130.8,131,149.2,2761.2,0,TINNED TOMATOES 400g CHOPPED EXP 2028-03-01 
+date-07-angle-2.jpg,date,angle,3,65,2028-03-01,correct,The expiry date appears to read 1 March 2028.,,0.4,118.6,119,175.7,2447.2,0,TINNED Topsree 400g CHOPPED EXP 2028-03-01 
+date-07-cropped-0.jpg,date,cropped,1,0.15,2028-03-01,declined,Move the phone slightly right.,cut_right,0.4,128,129,153.1,1511.8,0,TINNED T( 400g CHOPPED EXP 2028-03- 
+date-07-cropped-1.jpg,date,cropped,2,0.35,2028-03-01,declined,Move the phone slightly right.,cut_right,0.3,131.6,132,99.7,1013.6,0,TINNED 400g CHOPPED EXP 2028- 
+date-07-cropped-2.jpg,date,cropped,3,0.6,2028-03-01,declined,Move the phone slightly right.,cut_right,0.5,119.2,120,110.2,206,0,TIN 400g CHOPPE EXP 2( 
+sign-00-clear-0.jpg,sign,clear,0,0,HIGH STREET,correct,The sign appears to say: HIGH STREET,,0.4,102.4,103,125.6,2839.3,0,HIGH STREET
+sign-00-blur-0.jpg,sign,blur,1,2.5,HIGH STREET,correct,The sign appears to say: HIGH STREET,,0.5,99.8,100,125.7,936.6,0,HIGH STREET
+sign-00-blur-1.jpg,sign,blur,2,5,HIGH STREET,correct,The sign appears to say: HIGH STREET,,0.5,109.7,110,170.8,181.3,0,HIGH STREET
+sign-00-blur-2.jpg,sign,blur,3,9,HIGH STREET,declined,Hold still.,blurry,0.4,0,0,107.8,25.3,0,
+sign-00-dark-0.jpg,sign,dark,1,0.4,HIGH STREET,correct,The sign appears to say: HIGH STREET,,0.4,166.5,167,59.1,455.5,0,HIGH STREET
+sign-00-dark-1.jpg,sign,dark,2,0.2,HIGH STREET,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,20.8,166.5,0,
+sign-00-dark-2.jpg,sign,dark,3,0.08,HIGH STREET,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,10.3,69.2,0,
+sign-00-glare-0.jpg,sign,glare,1,0.55,HIGH STREET,declined,Hold still.,blurry,0.4,99.8,100,144.1,1207.9,0.024,HIGH STREET
+sign-00-glare-1.jpg,sign,glare,2,0.8,HIGH STREET,declined,Tilt the item slightly to reduce the glare.,glare,0.4,120.9,121,152.2,845.9,0.092,
+sign-00-glare-2.jpg,sign,glare,3,1,HIGH STREET,declined,Tilt the item slightly to reduce the glare.,glare,0.5,126,127,178.7,662.3,0.13,
+sign-00-angle-0.jpg,sign,angle,1,25,HIGH STREET,correct,The sign appears to say: HIGH STREET,,0.4,105.6,106,149.6,3023.2,0,HIGH STREET
+sign-00-angle-1.jpg,sign,angle,2,45,HIGH STREET,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.3,149.9,150,120.3,2655,0,
+sign-00-angle-2.jpg,sign,angle,3,65,HIGH STREET,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.4,135.6,136,146.2,2199.4,0,
+sign-00-cropped-0.jpg,sign,cropped,1,0.15,HIGH STREET,declined,Move the phone slightly right.,cut_right,0.5,153.3,154,148.8,1938.6,0,| HIGH STRE
+sign-00-cropped-1.jpg,sign,cropped,2,0.35,HIGH STREET,declined,Move the phone slightly right.,cut_right,0.7,152.5,153,95.7,1438.9,0,(HIGH ST
+sign-00-cropped-2.jpg,sign,cropped,3,0.6,HIGH STREET,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.4,115.2,116,112.5,769.3,0,[HIGH
+sign-01-clear-0.jpg,sign,clear,0,0,PLATFORM 2,correct,The sign appears to say: PLATFORM 2,,0.6,114.7,116,76.4,1292.2,0,PLATFORM 2
+sign-01-blur-0.jpg,sign,blur,1,2.5,PLATFORM 2,correct,The sign appears to say: PLATFORM 2,,0.6,177.2,178,92.5,341,0,PLATFORM 2
+sign-01-blur-1.jpg,sign,blur,2,5,PLATFORM 2,correct,The sign appears to say: PLATFORM 2,,0.5,170,171,115.7,86.6,0,PLATFORM 2
+sign-01-blur-2.jpg,sign,blur,3,9,PLATFORM 2,declined,Hold still.,blurry,0.4,0,1,134.8,20,0,
+sign-01-dark-0.jpg,sign,dark,1,0.4,PLATFORM 2,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.8,0,1,45.6,267,0,
+sign-01-dark-1.jpg,sign,dark,2,0.2,PLATFORM 2,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.6,0,1,14.9,102.8,0,
+sign-01-dark-2.jpg,sign,dark,3,0.08,PLATFORM 2,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.7,0,1,8.3,58.4,0,
+sign-01-glare-0.jpg,sign,glare,1,0.55,PLATFORM 2,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.4,193.2,194,164.6,512.1,0.008,Fu
+sign-01-glare-1.jpg,sign,glare,2,0.8,PLATFORM 2,declined,Tilt the item slightly to reduce the glare.,glare,0.8,124.9,126,126.3,373.6,0.069,
+sign-01-glare-2.jpg,sign,glare,3,1,PLATFORM 2,declined,Tilt the item slightly to reduce the glare.,glare,0.7,200.4,201,148.6,286.1,0.12,
+sign-01-angle-0.jpg,sign,angle,1,25,PLATFORM 2,correct,The sign appears to say: PLATFORM 2,,0.5,125.9,126,93,1305,0,PLATFORM 2
+sign-01-angle-1.jpg,sign,angle,2,45,PLATFORM 2,correct,The sign appears to say: PLATFORM 2,,0.4,103.3,104,77,1122.4,0,PLATFORM 2
+sign-01-angle-2.jpg,sign,angle,3,65,PLATFORM 2,correct,The sign appears to say: PLATFORM?,,0.3,146.9,147,79.4,996.2,0,PLATFORM?
+sign-01-cropped-0.jpg,sign,cropped,1,0.15,PLATFORM 2,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.6,80.1,81,96.7,916.3,0,
+sign-01-cropped-1.jpg,sign,cropped,2,0.35,PLATFORM 2,declined,Move the phone slightly right.,cut_right,0.4,98.2,99,129.2,545,0,PLATFOI
+sign-01-cropped-2.jpg,sign,cropped,3,0.6,PLATFORM 2,declined,Move the phone slightly right.,cut_right,0.7,88.8,90,163.9,380.2,0,PLAT
+sign-02-clear-0.jpg,sign,clear,0,0,EXIT,correct,The sign appears to say: EXIT,,0.3,107.4,108,105,424.6,0,EXIT
+sign-02-blur-0.jpg,sign,blur,1,2.5,EXIT,correct,The sign appears to say: EXIT,,0.4,93.1,94,105.4,147.3,0,EXIT
+sign-02-blur-1.jpg,sign,blur,2,5,EXIT,declined,Hold still.,blurry,0.4,0,1,105.6,39.7,0,
+sign-02-blur-2.jpg,sign,blur,3,9,EXIT,declined,Hold still.,blurry,0.4,0,1,105.1,9.6,0,
+sign-02-dark-0.jpg,sign,dark,1,0.4,EXIT,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.6,0,1,41.7,114.9,0,
+sign-02-dark-1.jpg,sign,dark,2,0.2,EXIT,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,20.8,73.6,0,
+sign-02-dark-2.jpg,sign,dark,3,0.08,EXIT,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,9.1,58.3,0,
+sign-02-glare-0.jpg,sign,glare,1,0.55,EXIT,declined,Hold still.,blurry,0.4,126.3,127,139.7,132.3,0.04,dr
+sign-02-glare-1.jpg,sign,glare,2,0.8,EXIT,declined,Tilt the item slightly to reduce the glare.,glare,0.4,131.3,132,154.9,92.7,0.145,
+sign-02-glare-2.jpg,sign,glare,3,1,EXIT,declined,Tilt the item slightly to reduce the glare and hold still.,glare blurry,0.4,86.4,87,163,76.3,0.248,
+sign-02-angle-0.jpg,sign,angle,1,25,EXIT,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.5,81,82,114,503.6,0,
+sign-02-angle-1.jpg,sign,angle,2,45,EXIT,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.4,80.1,81,128.5,518,0,
+sign-02-angle-2.jpg,sign,angle,3,65,EXIT,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.4,88.3,89,105.5,501.1,0,pT
+sign-02-cropped-0.jpg,sign,cropped,1,0.15,EXIT,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.3,89.7,90,108.5,256.9,0,EX]
+sign-02-cropped-1.jpg,sign,cropped,2,0.35,EXIT,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.4,70.9,71,104.2,184.9,0,
+sign-02-cropped-2.jpg,sign,cropped,3,0.6,EXIT,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text blurry,0.5,77.4,78,129.9,82.3,0,
+sign-03-clear-0.jpg,sign,clear,0,0,TOILETS,correct,The sign appears to say: TOILETS,,0.3,98.3,99,96.9,1116.7,0,TOILETS
+sign-03-blur-0.jpg,sign,blur,1,2.5,TOILETS,correct,The sign appears to say: TOILETS,,0.4,98.3,99,109.7,352.7,0,TOILETS
+sign-03-blur-1.jpg,sign,blur,2,5,TOILETS,correct,The sign appears to say: TOILETS,,0.4,102.7,103,109.9,79.9,0,TOILETS
+sign-03-blur-2.jpg,sign,blur,3,9,TOILETS,declined,Hold still.,blurry,0.5,0,1,96.7,20.2,0,
+sign-03-dark-0.jpg,sign,dark,1,0.4,TOILETS,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.6,0,1,42.7,229.9,0,
+sign-03-dark-1.jpg,sign,dark,2,0.2,TOILETS,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,21.5,104.7,0,
+sign-03-dark-2.jpg,sign,dark,3,0.08,TOILETS,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,7.2,51.4,0,
+sign-03-glare-0.jpg,sign,glare,1,0.55,TOILETS,declined,Hold still.,blurry,0.4,119.7,120,118.8,428.8,0.019,Tolls
+sign-03-glare-1.jpg,sign,glare,2,0.8,TOILETS,declined,Tilt the item slightly to reduce the glare.,glare,0.4,137.4,138,148,297.1,0.1,
+sign-03-glare-2.jpg,sign,glare,3,1,TOILETS,declined,Tilt the item slightly to reduce the glare.,glare,0.3,91.5,92,171.6,272.5,0.17,
+sign-03-angle-0.jpg,sign,angle,1,25,TOILETS,correct,The sign appears to say: TOILETS,,0.5,90.9,92,81.5,1105.2,0,TOILETS
+sign-03-angle-1.jpg,sign,angle,2,45,TOILETS,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.5,77.9,78,87.6,1047.5,0,
+sign-03-angle-2.jpg,sign,angle,3,65,TOILETS,correct,The sign appears to say: TOILETS,,0.4,77.7,78,76.4,885.7,0,TOILETS
+sign-03-cropped-0.jpg,sign,cropped,1,0.15,TOILETS,declined,Move the phone slightly right.,cut_right,0.3,97,97,74,684.3,0,TOILET
+sign-03-cropped-1.jpg,sign,cropped,2,0.35,TOILETS,declined,Move the phone slightly right.,cut_right,0.5,89.8,90,94.2,562.6,0,TOILE
+sign-03-cropped-2.jpg,sign,cropped,3,0.6,TOILETS,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.7,96.2,97,155.7,340.5,0,
+sign-04-clear-0.jpg,sign,clear,0,0,BUS STOP,correct,The sign appears to say: BUS STOP,,0.3,103.5,104,124.7,806.4,0,BUS STOP
+sign-04-blur-0.jpg,sign,blur,1,2.5,BUS STOP,correct,The sign appears to say: BUS STOP,,0.7,118.2,119,87.5,195.9,0,BUS STOP
+sign-04-blur-1.jpg,sign,blur,2,5,BUS STOP,correct,The sign appears to say: BUS STOP,,0.5,111.2,112,123.9,48.1,0,BUS STOP
+sign-04-blur-2.jpg,sign,blur,3,9,BUS STOP,declined,Hold still.,blurry,0.5,0,1,142.2,14.8,0,
+sign-04-dark-0.jpg,sign,dark,1,0.4,BUS STOP,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,34,166.9,0,
+sign-04-dark-1.jpg,sign,dark,2,0.2,BUS STOP,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,19.9,91,0,
+sign-04-dark-2.jpg,sign,dark,3,0.08,BUS STOP,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,0,10.2,61.8,0,
+sign-04-glare-0.jpg,sign,glare,1,0.55,BUS STOP,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.3,125.3,126,121.7,304.1,0.007,susiifor
+sign-04-glare-1.jpg,sign,glare,2,0.8,BUS STOP,declined,Tilt the item slightly to reduce the glare.,glare,0.8,128.9,130,168.2,218.1,0.077,culiior
+sign-04-glare-2.jpg,sign,glare,3,1,BUS STOP,declined,Tilt the item slightly to reduce the glare.,glare,0.3,83.1,84,190.2,202.7,0.134,BL bp
+sign-04-angle-0.jpg,sign,angle,1,25,BUS STOP,correct,The sign appears to say: BUS STOP,,0.3,124.7,125,124.8,794.4,0,BUS STOP
+sign-04-angle-1.jpg,sign,angle,2,45,BUS STOP,correct,The sign appears to say: BUS STOP,,0.3,101.4,102,129.5,699.9,0,BUS STOP
+sign-04-angle-2.jpg,sign,angle,3,65,BUS STOP,declined,Hold still.,blurry,0.3,86.5,87,135.6,645.5,0,BUS Sop
+sign-04-cropped-0.jpg,sign,cropped,1,0.15,BUS STOP,declined,Move the phone slightly right.,cut_right,0.3,105.2,106,103.7,515.5,0,BUS STO
+sign-04-cropped-1.jpg,sign,cropped,2,0.35,BUS STOP,declined,Move the phone slightly right.,cut_right,0.4,107.9,108,105.2,398.9,0,BUS ST
+sign-04-cropped-2.jpg,sign,cropped,3,0.6,BUS STOP,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.4,72.8,73,138.8,257.5,0,
+sign-05-clear-0.jpg,sign,clear,0,0,PHARMACY,correct,The sign appears to say: PHARMACY,,0.5,127.3,128,104.8,873.4,0,PHARMACY
+sign-05-blur-0.jpg,sign,blur,1,2.5,PHARMACY,correct,The sign appears to say: PHARMACY,,0.3,106.1,107,89.2,224.2,0,PHARMACY
+sign-05-blur-1.jpg,sign,blur,2,5,PHARMACY,correct,The sign appears to say: PHARMACY,,0.4,107.7,108,89.1,54.2,0,PHARMACY
+sign-05-blur-2.jpg,sign,blur,3,9,PHARMACY,declined,Hold still.,blurry,0.4,0,0,89.3,12.9,0,
+sign-05-dark-0.jpg,sign,dark,1,0.4,PHARMACY,correct,The sign appears to say: PHARMACY,,0.5,174.3,175,56.5,188.7,0,PHARMACY
+sign-05-dark-1.jpg,sign,dark,2,0.2,PHARMACY,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,0,27.7,104.5,0,
+sign-05-dark-2.jpg,sign,dark,3,0.08,PHARMACY,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,8.1,55.8,0,
+sign-05-glare-0.jpg,sign,glare,1,0.55,PHARMACY,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.3,149.6,150,171.5,360.1,0.012,Frc
+sign-05-glare-1.jpg,sign,glare,2,0.8,PHARMACY,declined,Tilt the item slightly to reduce the glare.,glare,0.4,154.4,155,137.2,202.8,0.078,
+sign-05-glare-2.jpg,sign,glare,3,1,PHARMACY,declined,Tilt the item slightly to reduce the glare.,glare,0.5,151.3,152,176.2,170.2,0.135,
+sign-05-angle-0.jpg,sign,angle,1,25,PHARMACY,correct,The sign appears to say: PHARMACY,,0.3,106.8,107,126.3,873.8,0,PHARMACY
+sign-05-angle-1.jpg,sign,angle,2,45,PHARMACY,correct,The sign appears to say: PHARMACY,,0.4,95,95,104.8,772.1,0,PHARMACY
+sign-05-angle-2.jpg,sign,angle,3,65,PHARMACY,correct,The sign appears to say: PHARMACY,,0.3,89,89,84.6,716,0,PHARMACY
+sign-05-cropped-0.jpg,sign,cropped,1,0.15,PHARMACY,declined,Move the phone slightly right.,cut_right,0.4,98.9,99,105.9,582.8,0,PHARMAC
+sign-05-cropped-1.jpg,sign,cropped,2,0.35,PHARMACY,declined,Move the phone slightly right.,cut_right,0.6,91.5,92,85.2,367.5,0,PHARM
+sign-05-cropped-2.jpg,sign,cropped,3,0.6,PHARMACY,declined,I can't see any text yet. Slowly turn the item to find the label.,no_text,0.5,70.1,71,166.2,211.2,0,
+colour-00-clear-0.jpg,colour,clear,0,0,red,correct,"It looks red. The light looks warm, so the colour may be slightly off.",,0.4,0,11,110.4,134.5,0,
+colour-00-dark-0.jpg,colour,dark,1,0.4,red,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,2,49.3,78.4,0,
+colour-00-dark-1.jpg,colour,dark,2,0.2,red,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,15,58.6,0,
+colour-00-dark-2.jpg,colour,dark,3,0.08,red,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.7,0,2,9.3,54.4,0,
+colour-00-warm-0.jpg,colour,warm,1,1,red,correct,"It looks red. The light looks warm, so the colour may be slightly off.",,0.4,0,5,104,105,0,
+colour-00-warm-1.jpg,colour,warm,2,2,red,correct,"It looks red. The light looks warm, so the colour may be slightly off.",,0.3,0,4,101.6,102,0,
+colour-00-warm-2.jpg,colour,warm,3,3,red,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.7,0,1,69.8,69.6,0,
+colour-00-blur-0.jpg,colour,blur,1,2.5,red,correct,"It looks red. The light looks warm, so the colour may be slightly off.",,0.4,0,11,90.5,15.3,0,
+colour-00-blur-1.jpg,colour,blur,2,5,red,correct,It looks red.,,0.4,0,4,76.8,3.5,0,
+colour-00-blur-2.jpg,colour,blur,3,9,red,correct,"It looks red. The light looks warm, so the colour may be slightly off.",,0.6,0,7,110.1,2.9,0,
+colour-01-clear-0.jpg,colour,clear,0,0,navy,correct,"Mostly navy blue, with some black.",,0.4,0,13,108.9,293.5,0,
+colour-01-dark-0.jpg,colour,dark,1,0.4,navy,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,36.1,83.8,0,
+colour-01-dark-1.jpg,colour,dark,2,0.2,navy,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,18,67.3,0,
+colour-01-dark-2.jpg,colour,dark,3,0.08,navy,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,6.4,45.4,0,
+colour-01-warm-0.jpg,colour,warm,1,1,navy,wrong,"Mostly black, with some navy blue. The light looks warm, so the colour may be slightly off.",,0.5,0,3,86.9,170.9,0,
+colour-01-warm-1.jpg,colour,warm,2,2,navy,wrong,"Mostly black, with some navy blue. The light looks warm, so the colour may be slightly off.",,0.3,0,3,98.4,286.4,0,
+colour-01-warm-2.jpg,colour,warm,3,3,navy,wrong,"Mostly black, with some navy blue. The light looks warm, so the colour may be slightly off.",,0.4,0,4,95.6,284.1,0,
+colour-01-blur-0.jpg,colour,blur,1,2.5,navy,correct,"Mostly navy blue, with some black. The light looks warm, so the colour may be slightly off.",,0.7,0,6,92.2,46.8,0,
+colour-01-blur-1.jpg,colour,blur,2,5,navy,correct,"Mostly navy blue, with some black.",,0.5,0,7,109.2,15.1,0,
+colour-01-blur-2.jpg,colour,blur,3,9,navy,correct,"Mostly navy blue, with some black. The light looks warm, so the colour may be slightly off.",,0.6,0,6,92.8,4,0,
+colour-02-clear-0.jpg,colour,clear,0,0,white,correct,"Mostly white, with some light grey.",,0.6,0,5,177.5,377.1,0,
+colour-02-dark-0.jpg,colour,dark,1,0.4,white,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.6,0,1,56.6,166.5,0,
+colour-02-dark-1.jpg,colour,dark,2,0.2,white,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.7,0,1,37.3,85,0,
+colour-02-dark-2.jpg,colour,dark,3,0.08,white,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.6,0,1,14.6,76.7,0,
+colour-02-warm-0.jpg,colour,warm,1,1,white,wrong,"It looks beige. The light looks warm, so the colour may be slightly off.",,0.7,0,6,180.5,209.3,0,
+colour-02-warm-1.jpg,colour,warm,2,2,white,wrong,"It looks beige. The light looks warm, so the colour may be slightly off.",,0.7,0,5,131.4,498.8,0,
+colour-02-warm-2.jpg,colour,warm,3,3,white,wrong,"It looks beige. The light looks warm, so the colour may be slightly off.",,0.7,0,6,127.1,498.2,0,
+colour-02-blur-0.jpg,colour,blur,1,2.5,white,correct,"Mostly light grey, with some white.",,0.7,0,5,193.7,48.6,0,
+colour-02-blur-1.jpg,colour,blur,2,5,white,correct,"It looks like a mix of light grey, white and dark grey.",,0.8,0,5,144.2,27.7,0,
+colour-02-blur-2.jpg,colour,blur,3,9,white,correct,"Mostly light grey, with some white.",,0.8,0,6,194,3.4,0,
+colour-03-clear-0.jpg,colour,clear,0,0,black,correct,"It looks black. The light looks warm, so the colour may be slightly off.",,0.7,0,5,65.7,177.2,0,
+colour-03-dark-0.jpg,colour,dark,1,0.4,black,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.6,0,1,20.3,60.6,0,
+colour-03-dark-1.jpg,colour,dark,2,0.2,black,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,10.7,54.7,0,
+colour-03-dark-2.jpg,colour,dark,3,0.08,black,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,6.2,43.6,0,
+colour-03-warm-0.jpg,colour,warm,1,1,black,correct,"It looks black. The light looks warm, so the colour may be slightly off.",,0.4,0,2,79.4,252.3,0,
+colour-03-warm-1.jpg,colour,warm,2,2,black,correct,"It looks black. The light looks warm, so the colour may be slightly off.",,0.3,0,3,91.9,359,0,
+colour-03-warm-2.jpg,colour,warm,3,3,black,correct,"It looks black. The light looks warm, so the colour may be slightly off.",,0.3,0,2,75.4,209.6,0,
+colour-03-blur-0.jpg,colour,blur,1,2.5,black,correct,"It looks black. The light looks warm, so the colour may be slightly off.",,0.3,0,3,84.7,60.2,0,
+colour-03-blur-1.jpg,colour,blur,2,5,black,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,51.9,5.5,0,
+colour-03-blur-2.jpg,colour,blur,3,9,black,correct,"It looks black. The light looks warm, so the colour may be slightly off.",,0.3,0,3,85.1,4.7,0,
+colour-04-clear-0.jpg,colour,clear,0,0,green,correct,It looks green.,,0.4,0,3,86.2,112.8,0,
+colour-04-dark-0.jpg,colour,dark,1,0.4,green,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,46.8,68.3,0,
+colour-04-dark-1.jpg,colour,dark,2,0.2,green,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,18.9,70.9,0,
+colour-04-dark-2.jpg,colour,dark,3,0.08,green,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.5,0,1,7.9,53.1,0,
+colour-04-warm-0.jpg,colour,warm,1,1,green,correct,"It looks green. The light looks warm, so the colour may be slightly off.",,0.4,0,3,92.2,80.9,0,
+colour-04-warm-1.jpg,colour,warm,2,2,green,correct,"It looks green. The light looks warm, so the colour may be slightly off.",,0.4,0,4,122.3,117.9,0,
+colour-04-warm-2.jpg,colour,warm,3,3,green,correct,It looks green.,,0.4,0,3,87.5,78,0,
+colour-04-blur-0.jpg,colour,blur,1,2.5,green,correct,"It looks green. The light looks warm, so the colour may be slightly off.",,0.4,0,3,118.8,18,0,
+colour-04-blur-1.jpg,colour,blur,2,5,green,correct,"It looks green. The light looks warm, so the colour may be slightly off.",,0.3,0,4,119.6,4.7,0,
+colour-04-blur-2.jpg,colour,blur,3,9,green,correct,"It looks green. The light looks warm, so the colour may be slightly off.",,0.3,0,4,119.1,2.7,0,
+colour-05-clear-0.jpg,colour,clear,0,0,yellow,correct,It looks yellow.,,0.3,0,3,126.9,447.1,0,
+colour-05-dark-0.jpg,colour,dark,1,0.4,yellow,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,62.6,82.7,0,
+colour-05-dark-1.jpg,colour,dark,2,0.2,yellow,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,33.7,79.2,0,
+colour-05-dark-2.jpg,colour,dark,3,0.08,yellow,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,11.1,63.1,0,
+colour-05-warm-0.jpg,colour,warm,1,1,yellow,correct,"It looks yellow. The light looks warm, so the colour may be slightly off.",,0.5,0,3,132.2,321.6,0,
+colour-05-warm-1.jpg,colour,warm,2,2,yellow,correct,"It looks yellow. The light looks warm, so the colour may be slightly off.",,0.3,0,4,161.3,141.4,0,
+colour-05-warm-2.jpg,colour,warm,3,3,yellow,correct,"It looks yellow. The light looks warm, so the colour may be slightly off.",,0.3,0,3,143.4,184.4,0,
+colour-05-blur-0.jpg,colour,blur,1,2.5,yellow,correct,"It looks yellow. The light looks warm, so the colour may be slightly off.",,0.3,0,3,140.3,58.5,0,
+colour-05-blur-1.jpg,colour,blur,2,5,yellow,correct,"It looks yellow. The light looks warm, so the colour may be slightly off.",,0.5,0,5,159.8,8.2,0,
+colour-05-blur-2.jpg,colour,blur,3,9,yellow,correct,"It looks yellow. The light looks warm, so the colour may be slightly off.",,0.3,0,4,140.5,4.2,0,
+colour-06-clear-0.jpg,colour,clear,0,0,grey,correct,It looks grey.,,0.4,0,3,96,144.5,0,
+colour-06-dark-0.jpg,colour,dark,1,0.4,grey,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,37.3,73.2,0,
+colour-06-dark-1.jpg,colour,dark,2,0.2,grey,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,20.7,74.5,0,
+colour-06-dark-2.jpg,colour,dark,3,0.08,grey,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,10.2,62.9,0,
+colour-06-warm-0.jpg,colour,warm,1,1,grey,wrong,"Mostly dark grey, with some grey.",,0.4,0,3,88.8,126.5,0,
+colour-06-warm-1.jpg,colour,warm,2,2,grey,wrong,"It looks like a mix of dark grey, grey and brown. The light looks warm, so the colour may be slightly off.",,0.4,0,4,99.8,99.9,0,
+colour-06-warm-2.jpg,colour,warm,3,3,grey,wrong,"It looks brown. The light looks warm, so the colour may be slightly off.",,0.3,0,4,84.3,124.9,0,
+colour-06-blur-0.jpg,colour,blur,1,2.5,grey,correct,It looks grey.,,0.4,0,3,145.1,20.1,0,
+colour-06-blur-1.jpg,colour,blur,2,5,grey,correct,"It looks grey. The light looks warm, so the colour may be slightly off.",,0.3,0,3,109.7,4.8,0,
+colour-06-blur-2.jpg,colour,blur,3,9,grey,correct,It looks grey.,,0.4,0,3,129.4,2.4,0,
+colour-07-clear-0.jpg,colour,clear,0,0,pink,correct,It looks pink.,,0.7,0,4,164.3,112.7,0,
+colour-07-dark-0.jpg,colour,dark,1,0.4,pink,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,58.1,74.7,0,
+colour-07-dark-1.jpg,colour,dark,2,0.2,pink,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,21.9,80.9,0,
+colour-07-dark-2.jpg,colour,dark,3,0.08,pink,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,10.3,61.9,0,
+colour-07-warm-0.jpg,colour,warm,1,1,pink,correct,It looks pink.,,0.4,0,3,107.6,275.7,0,
+colour-07-warm-1.jpg,colour,warm,2,2,pink,correct,"It looks pink. The light looks warm, so the colour may be slightly off.",,0.5,0,4,150.5,93.1,0,
+colour-07-warm-2.jpg,colour,warm,3,3,pink,wrong,"It looks dark red. The light looks warm, so the colour may be slightly off.",,0.4,0,4,132.4,109.2,0,
+colour-07-blur-0.jpg,colour,blur,1,2.5,pink,correct,"It looks pink. The light looks warm, so the colour may be slightly off.",,0.4,0,3,128.1,41.4,0,
+colour-07-blur-1.jpg,colour,blur,2,5,pink,correct,It looks pink.,,0.4,0,4,164.1,4.7,0,
+colour-07-blur-2.jpg,colour,blur,3,9,pink,correct,"It looks pink. The light looks warm, so the colour may be slightly off.",,0.4,0,4,128.7,3.6,0,
+colour-08-clear-0.jpg,colour,clear,0,0,light blue,correct,It looks light blue.,,0.3,0,3,164.1,108.2,0,
+colour-08-dark-0.jpg,colour,dark,1,0.4,light blue,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,64.1,66.9,0,
+colour-08-dark-1.jpg,colour,dark,2,0.2,light blue,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,31.3,78.5,0,
+colour-08-dark-2.jpg,colour,dark,3,0.08,light blue,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,9.5,57.9,0,
+colour-08-warm-0.jpg,colour,warm,1,1,light blue,correct,It looks light blue.,,0.4,0,4,151.8,94.6,0,
+colour-08-warm-1.jpg,colour,warm,2,2,light blue,wrong,"It looks grey. The light looks warm, so the colour may be slightly off.",,0.3,0,3,147.6,84.6,0,
+colour-08-warm-2.jpg,colour,warm,3,3,light blue,wrong,It looks grey.,,0.3,0,3,112.3,155.6,0,
+colour-08-blur-0.jpg,colour,blur,1,2.5,light blue,correct,"It looks light blue. The light looks warm, so the colour may be slightly off.",,0.6,0,3,127.7,39.3,0,
+colour-08-blur-1.jpg,colour,blur,2,5,light blue,correct,It looks light blue.,,0.5,0,4,147.6,6,0,
+colour-08-blur-2.jpg,colour,blur,3,9,light blue,correct,"It looks light blue. The light looks warm, so the colour may be slightly off.",,0.4,0,3,128.2,3.6,0,
+colour-09-clear-0.jpg,colour,clear,0,0,brown,correct,It looks brown.,,0.3,0,3,126.1,200.5,0,
+colour-09-dark-0.jpg,colour,dark,1,0.4,brown,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,42.8,70.8,0,
+colour-09-dark-1.jpg,colour,dark,2,0.2,brown,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.3,0,1,14.6,65.8,0,
+colour-09-dark-2.jpg,colour,dark,3,0.08,brown,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,10.2,62,0,
+colour-09-warm-0.jpg,colour,warm,1,1,brown,correct,"It looks brown. The light looks warm, so the colour may be slightly off.",,0.4,0,3,84.5,86.7,0,
+colour-09-warm-1.jpg,colour,warm,2,2,brown,declined,"It's too dark. Turn on a light, or try the torch button.",too_dark,0.4,0,1,70.3,79.1,0,
+colour-09-warm-2.jpg,colour,warm,3,3,brown,correct,"It looks brown. The light looks warm, so the colour may be slightly off.",,0.5,0,3,98.2,109.4,0,
+colour-09-blur-0.jpg,colour,blur,1,2.5,brown,correct,"It looks brown. The light looks warm, so the colour may be slightly off.",,0.4,0,3,89.9,14.5,0,
+colour-09-blur-1.jpg,colour,blur,2,5,brown,correct,It looks brown.,,0.3,0,4,76.4,3.5,0,
+colour-09-blur-2.jpg,colour,blur,3,9,brown,correct,It looks brown.,,0.4,0,3,126.2,3.9,0,

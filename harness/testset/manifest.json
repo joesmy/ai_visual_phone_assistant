@@ -1,0 +1,4060 @@
+{
+ "generated_by": "tools/make_testset.py",
+ "seed": 42,
+ "levels": {
+  "blur": [
+   2.5,
+   5,
+   9
+  ],
+  "dark": [
+   0.4,
+   0.2,
+   0.08
+  ],
+  "glare": [
+   0.55,
+   0.8,
+   1.0
+  ],
+  "angle": [
+   25,
+   45,
+   65
+  ],
+  "cropped": [
+   0.15,
+   0.35,
+   0.6
+  ],
+  "warm": [
+   1,
+   2,
+   3
+  ]
+ },
+ "items": [
+  {
+   "file": "date-00-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-00-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "date-01-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-01-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "date-02-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-02-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "date-03-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-03-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "date-04-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-04-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "date-05-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-05-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "date-06-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-06-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "date-07-clear-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-blur-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-blur-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-blur-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-dark-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-dark-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-dark-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-glare-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-glare-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-glare-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-angle-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-angle-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-angle-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-cropped-0.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-cropped-1.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "date-07-cropped-2.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "sign-00-clear-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-blur-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-blur-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-blur-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-dark-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-dark-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-dark-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-glare-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-glare-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-glare-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-angle-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-angle-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-angle-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-cropped-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-cropped-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-00-cropped-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "sign-01-clear-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-blur-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-blur-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-blur-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-dark-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-dark-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-dark-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-glare-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-glare-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-glare-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-angle-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-angle-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-angle-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-cropped-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-cropped-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-01-cropped-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "sign-02-clear-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-blur-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-blur-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-blur-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-dark-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-dark-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-dark-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-glare-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-glare-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-glare-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-angle-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-angle-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-angle-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-cropped-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-cropped-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-02-cropped-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "sign-03-clear-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-blur-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-blur-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-blur-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-dark-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-dark-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-dark-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-glare-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-glare-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-glare-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-angle-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-angle-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-angle-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-cropped-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-cropped-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-03-cropped-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "sign-04-clear-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-blur-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-blur-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-blur-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-dark-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-dark-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-dark-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-glare-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-glare-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-glare-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-angle-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-angle-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-angle-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-cropped-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-cropped-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-04-cropped-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "text": "BUS STOP"
+   }
+  },
+  {
+   "file": "sign-05-clear-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-blur-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-blur-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-blur-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-dark-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-dark-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-dark-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-glare-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 1,
+   "setting": 0.55,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-glare-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 2,
+   "setting": 0.8,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-glare-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "glare",
+   "level": 3,
+   "setting": 1.0,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-angle-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 1,
+   "setting": 25,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-angle-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 2,
+   "setting": 45,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-angle-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "angle",
+   "level": 3,
+   "setting": 65,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-cropped-0.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 1,
+   "setting": 0.15,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-cropped-1.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 2,
+   "setting": 0.35,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "sign-05-cropped-2.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "cropped",
+   "level": 3,
+   "setting": 0.6,
+   "expected": {
+    "text": "PHARMACY"
+   }
+  },
+  {
+   "file": "colour-00-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-00-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "red"
+    ],
+    "name": "red"
+   }
+  },
+  {
+   "file": "colour-01-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-01-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "navy blue",
+     "blue"
+    ],
+    "name": "navy"
+   }
+  },
+  {
+   "file": "colour-02-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-02-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "white",
+     "light grey"
+    ],
+    "name": "white"
+   }
+  },
+  {
+   "file": "colour-03-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-03-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "black",
+     "dark grey"
+    ],
+    "name": "black"
+   }
+  },
+  {
+   "file": "colour-04-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-04-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "green"
+    ],
+    "name": "green"
+   }
+  },
+  {
+   "file": "colour-05-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-05-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "yellow"
+    ],
+    "name": "yellow"
+   }
+  },
+  {
+   "file": "colour-06-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-06-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "grey"
+    ],
+    "name": "grey"
+   }
+  },
+  {
+   "file": "colour-07-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-07-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "pink"
+    ],
+    "name": "pink"
+   }
+  },
+  {
+   "file": "colour-08-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-08-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "light blue"
+    ],
+    "name": "light blue"
+   }
+  },
+  {
+   "file": "colour-09-clear-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "clear",
+   "level": 0,
+   "setting": 0,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-dark-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 1,
+   "setting": 0.4,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-dark-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 2,
+   "setting": 0.2,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-dark-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "dark",
+   "level": 3,
+   "setting": 0.08,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-warm-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 1,
+   "setting": 1,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-warm-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 2,
+   "setting": 2,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-warm-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "warm",
+   "level": 3,
+   "setting": 3,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-blur-0.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 1,
+   "setting": 2.5,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-blur-1.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 2,
+   "setting": 5,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  },
+  {
+   "file": "colour-09-blur-2.jpg",
+   "task": "colour",
+   "question": "What colour is this?",
+   "condition": "blur",
+   "level": 3,
+   "setting": 9,
+   "expected": {
+    "colours": [
+     "brown"
+    ],
+    "name": "brown"
+   }
+  }
+ ]
+}
