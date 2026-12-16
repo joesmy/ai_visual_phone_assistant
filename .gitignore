@@ -2,3 +2,5 @@ node_modules/
 tests/browser/cam/
 __pycache__/
 .DS_Store
+harness/testset-user/*.jpg
+harness/testset-user/manifest.json

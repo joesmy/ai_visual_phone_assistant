@@ -25,6 +25,7 @@
         <select id="subset">
           <option value="quick">Quick: clear + medium strength (124 images)</option>
           <option value="full">Full: all strengths (324 images)</option>
+          <option value="user">Your own photos (add them to harness/testset-user/ first)</option>
           <option value="realistic">Realistic phone-style images: small print, clutter (40 images)</option>
         </select>
       </label>
@@ -34,9 +35,16 @@
           <option value="date">Dates only</option>
           <option value="sign">Signs only</option>
           <option value="colour">Colours only</option>
+          <option value="read">Read text only</option>
         </select>
       </label>
-      <label>OCR page mode
+      <label>OCR engine
+        <select id="engine">
+          <option value="paddle">PaddleOCR PP-OCRv5 (app default)</option>
+          <option value="tesseract">Tesseract.js (previous engine)</option>
+        </select>
+      </label>
+      <label>Tesseract page mode
         <select id="psm">
           <option value="auto">App default (sparse text, then single block for zoomed signs)</option>
           <option value="11">11: sparse text</option>
@@ -77,15 +85,16 @@
     </section>
   </main>
 
+  <script src="../vendor/paddle/paddle-ocr.min.js" integrity="sha384-tX9Y4o7l6GGwlbqnwfZtOA0pXpVdLvsj4dyvcCZHbkkwiGeuv3HIKSNGYMchp8VX"></script>
   <script src="../vendor/tesseract/tesseract.min.js" integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"></script>
   <script src="../src/intent.js" integrity="sha384-1hPFvBW4TX3g47ySHlbgfKXGOcvdqXBy2fBCUNiwnEBH976MO1OOUoBIcw3/n0wx"></script>
-  <script src="../src/dates.js" integrity="sha384-moWYv/9Sbp7WAXtA6KSf1vxs6nHKHr4cfwMokKGQflBCE1oBbE4TrMR3aQl+hHRc"></script>
+  <script src="../src/dates.js" integrity="sha384-mkPFibi++k1YoQKazFvD6TWPy72gB2ZhwgrJrcg8UUfp2rxSILdXrwitvThK2DkR"></script>
   <script src="../src/quality.js" integrity="sha384-In83yZvStRMwcV8K2lTtJbLA2ES1q1Rbe6OYjuF09kNRElRQ2Sbb0Xr4fCg2/Ntl"></script>
   <script src="../src/colour.js" integrity="sha384-mO2IgLOrUmUPSC9sthJ9X1Hma3E+VRjJB4DrhDqZnqQYt0AnDVaPy5K0AGZSI5R4"></script>
   <script src="../src/objects.js" integrity="sha384-ueX8JOyrIVbFdDgt5CQo/N6pWAGHHQGVRbkrRfaUPHvIIG1Ee6tG99E5OEZ2oyRm"></script>
   <script src="../src/answer.js" integrity="sha384-TekWft+9ZLtsQ/2oTGk9if/1aVMZeHR8phacZ9BT9Vp3xTDDBve9K9rg88guiUDh"></script>
-  <script src="../src/ocr.js" integrity="sha384-xwsbRmn26RcrBr0iLO06+6GsSUy0ttUPmOWiflHzye4XML8lV35Ox3o+23POuod/"></script>
-  <script src="../src/pipeline.js" integrity="sha384-hMHMxM+GF9BwgpNn5x7qkxHNoC0eLJR9259/hYxvfq57cwtgq6EzSZyN8N6jjUJc"></script>
-  <script src="harness.js" integrity="sha384-sI1vwn+uq5NdcHcYfbbBBruCIvR1FjoEJtZa1v+dLqqULsDqOR0B9+XIaUSOyi0S"></script>
+  <script src="../src/ocr.js" integrity="sha384-n+u6FDLwr88vQMwvFurpw5SklzyWu3kZOkcOQu/s5jA2nXmwhDtKlDfZ5DPzP6p/"></script>
+  <script src="../src/pipeline.js" integrity="sha384-efpZs3W9gGTF9DljdPD2W+05tGpo9NSoPfIf9jilIgjaI1upTljQcEBXZ8aea8v4"></script>
+  <script src="harness.js" integrity="sha384-KEisoK5KsowXXeQA+HsY/e9kAk5m1GZvtZU8kmTsTKa6tpJlaMWsS95g7GatfPUm"></script>
 </body>
 </html>
