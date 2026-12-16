@@ -1,0 +1,75 @@
+{
+ "when": "2026-12-16 19:03",
+ "results": [
+  {
+   "test": "reads a use-by date from the camera",
+   "passed": true,
+   "detail": "1.4s: The use by date appears to read 18 September 2026."
+  },
+  {
+   "test": "answers within 5 seconds",
+   "passed": true,
+   "detail": "1.4s"
+  },
+  {
+   "test": "no network requests while reading the camera",
+   "passed": true,
+   "detail": "hosts: none"
+  },
+  {
+   "test": "reads a sign",
+   "passed": true,
+   "detail": "1.4s: The sign appears to say: TOILETS"
+  },
+  {
+   "test": "names a colour",
+   "passed": true,
+   "detail": "0.2s: Mostly navy blue, with some black."
+  },
+  {
+   "test": "declines a blurred label instead of guessing",
+   "passed": true,
+   "detail": "20.5s: I can't read a date clearly enough to be sure, so I won't guess. Try moving closer or turning the item, then ask again."
+  },
+  {
+   "test": "says honestly what it cannot find",
+   "passed": true,
+   "detail": "I can't look for keys yet. I can find everyday things like cups, bottles, bowls,"
+  },
+  {
+   "test": "security policy blocks uploading to another site",
+   "passed": true,
+   "detail": "blocked: Failed to fetch"
+  },
+  {
+   "test": "the browser reports the policy violation",
+   "passed": true,
+   "detail": "Connecting to 'https://attacker.example/upload' violates the following Content Security Policy directive: \"connect-src '"
+  },
+  {
+   "test": "object detection engine (TensorFlow.js) runs under the strict policy",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "security policy blocks injected inline scripts",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "axe accessibility audit: start screen",
+   "passed": true,
+   "detail": "35 rules passed"
+  },
+  {
+   "test": "axe accessibility audit: assistant screen",
+   "passed": true,
+   "detail": "41 rules passed"
+  },
+  {
+   "test": "axe accessibility audit: settings",
+   "passed": true,
+   "detail": "24 rules passed"
+  }
+ ]
+}
