@@ -57,7 +57,10 @@ not need to change anything.
         │ problem ──► spoken guidance: "Move slightly closer and hold still."
         ▼ OK
  Task-specific AI (src/pipeline.js)
-        ├─ OCR: Tesseract.js (WebAssembly) ──► date parsing (src/dates.js)
+        ├─ OCR: Tesseract.js (WebAssembly), focused on the middle of the view:
+        │    pass 1 reads the view; if no answer, pass 2 zooms into the
+        │    "BEST BEFORE / USE BY" line at full camera resolution (src/ocr.js)
+        │    ──► date parsing (src/dates.js)
         ├─ Object detection: COCO-SSD (TensorFlow.js, WebGL), household classes
         └─ Colour naming: CIELAB colour space (src/colour.js)
         │
@@ -82,12 +85,14 @@ harness measures exactly the code users run.
 | `src/colour.js` | Colour naming in CIELAB, with low-light and warm-light caution |
 | `src/objects.js` | Find and identify, limited to a household object set |
 | `src/answer.js` | Multi-frame agreement, answer wording, honest decline messages |
-| `src/pipeline.js` | One pass of the pipeline on one frame (shared with the harness) |
+| `src/pipeline.js` | One pass of the pipeline on one frame (shared with the harness): centre focus, zoom pass, safety checks |
+| `src/ocr.js` | OCR adapter: crops and enlarges any part of the full-resolution frame, greyscale, light-on-dark inversion |
 | `src/csp-shim.js` | Lets TensorFlow.js run under the strict security policy without `eval` |
 | `harness/` | Feasibility test harness and the synthetic test set |
-| `tools/make_testset.py` | Generates the test set (labels, signs, T-shirts; blur, dark, glare, angle, cropped) |
+| `tools/make_testset.py` | Generates the controlled test set (labels, signs, T-shirts; blur, dark, glare, angle, cropped) |
+| `tools/make_realistic.py` | Generates the realistic set: real-size print, clutter, phone frame and photo sizes |
 | `tools/update_sri.js` | Writes integrity hashes for every script |
-| `tests/*.test.js` | 77 unit tests (Node's built-in test runner) |
+| `tests/*.test.js` | 88 unit tests (Node's built-in test runner) |
 | `tests/browser/e2e.py` | Browser tests: real app, fake camera, privacy, security policy, accessibility |
 | `vendor/` | Self-hosted, pinned third-party libraries |
 | `docs/` | Results, privacy and security evidence, checklists, investigations |
@@ -110,20 +115,22 @@ harness measures exactly the code users run.
 
 | What | How to run | Where results go |
 |---|---|---|
-| 77 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
-| 14 browser tests (answers, no uploads, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
-| Feasibility harness (324 images) | Open `/harness/` (works on a phone) and press **Run tests** | On screen, plus CSV and JSON downloads |
+| 88 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
+| 20 browser tests (answers incl. small print and 12 MP photos, no uploads, Close camera, Settings on a small screen, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
+| Feasibility harness (324 controlled + 40 realistic images) | Open `/harness/` (works on a phone), pick a set, press **Run tests** | On screen, plus CSV and JSON downloads |
 | Screen reader check | `docs/screen-reader-checklist.md` | Your notes and recordings |
 
-**Desktop baseline results** (`docs/harness-results.md`): 87.5% of clear labels
-and 100% of clear signs read correctly. Unreadable images are declined instead
-of guessed: across 224 date and sign images there was **1 wrong answer**. A
-clear label is answered in about 1 to 1.5 seconds in the live app on desktop.
+**Desktop baseline results** (`docs/harness-results.md`):
+- **Realistic phone-style images:** 87.5% of dates read correctly (100% from photos) and
+  **no wrong dates**. Before the phone-testing fixes it was 46.9% with 3.1% wrong.
+- **Controlled set:** 87.5% of clear labels and 100% of clear signs read; no wrong dates;
+  unreadable images are declined, not guessed.
+- A clear label is answered in about 1.4 s in the live app on desktop.
 
 ### Collecting phone results for the report
 
 1. On your phone, open https://joesmy.github.io/ai_visual_phone_assistant/harness/
-2. Choose **Full**, press **Run tests** and keep the screen on (a few minutes).
+2. Choose **Full** and press **Run tests**, then do the same with **Realistic**. Keep the screen on (a few minutes).
 3. Download the CSV and JSON and take screenshots of the summary.
 4. Repeat on an older phone if you can: that is where speed limits show.
 
@@ -135,12 +142,21 @@ clear label is answered in about 1 to 1.5 seconds in the live app on desktop.
 - **Dot-matrix print** (cans, cartons) is not read reliably.
 - **Colour under warm light** is often wrong (white reads as beige). The app warns
   when the light looks warm; proper colour correction is future work.
-- **Extreme angles** (over about 60 degrees) can lose a digit. This produced the one wrong
-  date in the harness.
+- **Partial sign readings:** a tilted or partly cropped sign can be read in part
+  ("STOP" for "BUS STOP"); 3 of 96 degraded signs in the controlled set.
+- **Small print far away:** 3 mm print needs the phone within about 20 cm; the app
+  says "move slightly closer" when text is too small.
 - **Object detection** uses the general COCO model: no keys, wallets, kerbs or
   stairs. Its weights download from Google's model storage on first use.
 - **Not yet tested with blind or partially sighted users.** This is the most
   important next step.
+
+## Phone-testing round
+
+The first phone test found that dates and text were never read in real scenes, that
+guidance contradicted itself, that there was no way to close the camera, and that
+Settings did not fit the screen. The fixes, how the problem was reproduced first, and
+before-and-after measurements are in `docs/harness-results.md` (iteration 5).
 
 ## Next steps (priority order)
 

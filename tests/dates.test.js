@@ -65,3 +65,17 @@ test('implausibly distant dates get low confidence', () => {
 test('spoken form', () => {
   assert.equal(spoken(primary('USE BY 18 SEP 2026')), '18 September 2026');
 });
+
+test('one misread letter in a month is corrected when unambiguous', () => {
+  assert.equal(primary('USE BY 18 SKP 2026').iso, '2026-09-18');
+  assert.equal(primary('18 JUM 2026'), null); // JUN or JUL? left alone
+});
+
+test('month-only date after a slightly misread label', () => {
+  assert.equal(primary('BEST BEFORE ENp JUN 2027').iso, '2027-06');
+});
+
+test('a misread day before the month is not turned into a month-only date', () => {
+  const d = primary('USE BY 0 JAN 2027');
+  assert.ok(!d || d.confidence < 0.65);
+});

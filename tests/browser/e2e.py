@@ -30,14 +30,18 @@ def check(name, ok, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (f'  ({detail})' if detail else ''))
 
 
+def image_path(image):
+    folder = 'testset-real' if image.startswith('real-') else 'testset'
+    return os.path.join(ROOT, 'harness', folder, image + '.jpg')
+
+
 def make_feed(image):
-    """Turn a test-set image into a 4-second fake camera video (.y4m)."""
+    """Turn a test-set image into a 4-second fake camera video (.y4m) at its own size."""
     os.makedirs(CAM, exist_ok=True)
     out = os.path.join(CAM, image + '.y4m')
     if not os.path.exists(out):
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i',
-                        os.path.join(ROOT, 'harness', 'testset', image + '.jpg'), '-t', '4', '-r', '10',
-                        '-vf', 'scale=1280:960', '-pix_fmt', 'yuv420p', out], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', image_path(image), '-t', '4', '-r', '10',
+                        '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-pix_fmt', 'yuv420p', out], check=True)
     return out
 
 
@@ -50,27 +54,38 @@ def launch(p, feed):
     return p.chromium.launch(**kw)
 
 
-def ask_and_wait(feed, question, expect_kind='answer', bypass_csp=False):
-    """Start the app on a fake camera, ask via a quick-question button, return
-    (answer text, seconds, external hosts contacted, console errors)."""
+# Every message shown while working, to catch contradictory guidance.
+WATCH = """(() => { window.__said = []; new MutationObserver(() => {
+  const t = document.getElementById('cardText').textContent; if (t) window.__said.push(t); })
+  .observe(document.getElementById('cardText'), { childList: true, characterData: true, subtree: true }); })()"""
+
+
+def ask_and_wait(feed, question, expect_kind='answer', bypass_csp=False, photo=None):
+    """Start the app on a fake camera (or a photo), ask via a quick-question
+    button, return (answer text, seconds, external hosts contacted, messages shown)."""
     with sync_playwright() as p:
         b = launch(p, feed)
         ctx = b.new_context(viewport={'width': 412, 'height': 915}, permissions=['camera'], bypass_csp=bypass_csp)
         pg = ctx.new_page()
-        hosts, errors = set(), []
+        hosts = set()
         pg.on('request', lambda r: hosts.add(r.url.split('/')[2]) if not r.url.startswith(BASE) else None)
-        pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
         pg.goto(BASE)
         pg.get_by_role('button', name='Start').click()
         pg.wait_for_timeout(1500)
+        if photo:
+            pg.get_by_role('button', name='Settings').click()
+            pg.set_input_files('#photoInput', image_path(photo))
+            pg.wait_for_timeout(800)
+        pg.evaluate(WATCH)
         hosts.clear()  # only count requests made while answering
         t = time.time()
         pg.get_by_role('button', name=question).click()
-        pg.locator(f'#card[data-kind="{expect_kind}"]').wait_for(timeout=45000)
+        pg.locator(f'#card[data-kind="{expect_kind}"]').wait_for(timeout=60000)
         text = pg.inner_text('#cardText')
         secs = round(time.time() - t, 1)
+        said = pg.evaluate('window.__said')
         b.close()
-        return text, secs, sorted(hosts), errors
+        return text, secs, sorted(hosts), said
 
 
 def main():
@@ -82,6 +97,18 @@ def main():
     # 2. Privacy: nothing leaves the device while answering
     check('no network requests while reading the camera', not hosts, f'hosts: {hosts or "none"}')
 
+    # Phone testing found these failed: small print in a cluttered scene, from
+    # the live camera (1080x1920) and from an uploaded 12-megapixel photo.
+    text, secs, _, said = ask_and_wait('real-date-01-camera-mid', 'Best-before date')
+    check('reads small print among other packs (live camera)',
+          text == 'The best before date appears to read 21 December 2026.', f'{secs}s: {text}')
+    contradiction = [m for m in said if 'closer' in m and 'back' in m]
+    check('never says "move closer" and "move back" at once', not contradiction, str(contradiction[:1]))
+
+    text, secs, _, _ = ask_and_wait('date-00-clear-0', 'Best-before date', photo='real-date-06-photo-mid')
+    check('reads the date from an uploaded 12 MP photo', text == 'The use by date appears to read 10 January 2027.',
+          f'{secs}s: {text}')
+
     text, secs, _, _ = ask_and_wait('sign-03-clear-0', 'Read a sign')
     check('reads a sign', text == 'The sign appears to say: TOILETS', f'{secs}s: {text}')
 
@@ -90,6 +117,34 @@ def main():
 
     text, secs, _, _ = ask_and_wait('date-00-blur-2', 'Best-before date')
     check('declines a blurred label instead of guessing', "won't guess" in text, f'{secs}s: {text}')
+
+    # Close camera returns to the start screen and releases the camera.
+    with sync_playwright() as p:
+        b = launch(p, 'date-00-clear-0')
+        pg = b.new_context(viewport={'width': 412, 'height': 915}, permissions=['camera']).new_page()
+        pg.goto(BASE); pg.get_by_role('button', name='Start').click(); pg.wait_for_timeout(1200)
+        live_before = pg.evaluate("!!document.getElementById('video').srcObject")
+        pg.get_by_role('button', name='Close camera').click(); pg.wait_for_timeout(300)
+        home = pg.is_visible('#intro') and not pg.is_visible('#app')
+        released = pg.evaluate("document.getElementById('video').srcObject === null")
+        check('Close camera stops the camera and returns to the start screen', live_before and home and released)
+        pg.get_by_role('button', name='Start').click(); pg.wait_for_timeout(1200)
+        check('the camera can be started again after closing', pg.evaluate("!!document.getElementById('video').srcObject"))
+        b.close()
+
+    # Settings fit a small phone screen: Done is visible and works.
+    with sync_playwright() as p:
+        b = launch(p, 'date-00-clear-0')
+        pg = b.new_context(viewport={'width': 360, 'height': 640}, permissions=['camera']).new_page()
+        pg.goto(BASE); pg.get_by_role('button', name='Start').click(); pg.wait_for_timeout(800)
+        pg.get_by_role('button', name='Settings').click(); pg.wait_for_timeout(300)
+        done = pg.locator('#settings .dialog-head button')
+        box = done.bounding_box()
+        visible = box and box['y'] >= 0 and box['y'] + box['height'] <= 640
+        done.click(); pg.wait_for_timeout(200)
+        closed = not pg.evaluate("document.getElementById('settings').open")
+        check('Settings fits a small phone screen and Done closes it', visible and closed, f'Done at y={box and round(box["y"])}')
+        b.close()
 
     # Honest limits: unsupported requests get a clear answer, not a search.
     with sync_playwright() as p:

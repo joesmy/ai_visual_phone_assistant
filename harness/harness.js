@@ -33,17 +33,17 @@
     el.run.textContent = 'Run tests';
   }
 
-  let currentPsm = null;
+  // Same OCR adapter as the app (crop, zoom, grey, recognise).
   let psmOverride = null;
-  async function ocr(canvas, opts) {
-    const psm = psmOverride || (opts && opts.psm) || '11';
-    if (psm !== currentPsm) { await worker.setParameters({ tessedit_pageseg_mode: psm }); currentPsm = psm; }
-    const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
-    const words = [];
-    for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) for (const w of l.words) {
-      words.push({ text: w.text, confidence: w.confidence, bbox: w.bbox });
-    }
-    return { text: data.text || '', words };
+  let appOcr = null;
+  let callLog = [];
+  async function ocr(frame, opts) {
+    if (!appOcr) appOcr = VA.ocr.createOcr(async () => worker);
+    const res = await appOcr(frame, psmOverride ? Object.assign({}, opts, { psm: psmOverride }) : opts);
+    const r = opts.region || { x: 0, y: 0, w: 1, h: 1 };
+    callLog.push('[' + [r.x, r.y, r.w, r.h].map((v) => v.toFixed(2)).join(',') + ' x' + (opts.scale || 1).toFixed(2) + '] ' +
+      res.lines.map((l) => l.text + '{' + Math.round(l.confidence) + '@' + ((l.bbox.x0 + l.bbox.x1) / 2).toFixed(2) + ',' + ((l.bbox.y0 + l.bbox.y1) / 2).toFixed(2) + '}').join(' | '));
+    return res;
   }
 
   function loadImage(src) {
@@ -56,18 +56,20 @@
   }
 
   function frameFrom(img, maxW) {
+    // Full-resolution copy, as the app keeps from the camera (used for zooming in).
+    const source = document.createElement('canvas');
+    source.width = img.naturalWidth; source.height = img.naturalHeight;
+    source.getContext('2d').drawImage(img, 0, 0);
     const full = document.createElement('canvas');
     const s = Math.min(1, maxW / Math.max(img.naturalWidth, img.naturalHeight));
     full.width = Math.round(img.naturalWidth * s); full.height = Math.round(img.naturalHeight * s);
-    const fctx = full.getContext('2d', { willReadFrequently: true });
-    fctx.drawImage(img, 0, 0, full.width, full.height);
-    fctx.putImageData(VA.quality.greyInPlace(fctx.getImageData(0, 0, full.width, full.height)), 0, 0);
+    full.getContext('2d').drawImage(img, 0, 0, full.width, full.height);
     const small = document.createElement('canvas');
     const ss = 320 / Math.max(img.naturalWidth, img.naturalHeight);
     small.width = Math.round(img.naturalWidth * ss); small.height = Math.round(img.naturalHeight * ss);
     const sctx = small.getContext('2d', { willReadFrequently: true });
     sctx.drawImage(img, 0, 0, small.width, small.height);
-    return { canvas: full, small: sctx.getImageData(0, 0, small.width, small.height), width: full.width, height: full.height };
+    return { canvas: full, source, sourceWidth: source.width, sourceHeight: source.height, small: sctx.getImageData(0, 0, small.width, small.height), width: full.width, height: full.height };
   }
 
   const letters = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -91,7 +93,7 @@
     if (item.task === 'sign') {
       // The expected words must be there; extra stray characters are tolerated.
       const got = letters(r.data.text), want = letters(exp.text);
-      ok = got.includes(want) || similarity(got, want) >= 0.8;
+      ok = got.includes(want) || similarity(got, want) >= 0.9;
     }
     return { outcome: ok ? 'correct' : 'wrong', answered: r.message };
   }
@@ -99,7 +101,8 @@
   async function run() {
     el.run.disabled = true; el.csv.disabled = true; el.json.disabled = true;
     psmOverride = el.psm.value === 'auto' ? null : el.psm.value;
-    const manifest = await (await fetch('testset/manifest.json')).json();
+    const dir = el.subset.value === 'realistic' ? 'testset-real/' : 'testset/';
+    const manifest = await (await fetch(dir + 'manifest.json')).json();
     let items = manifest.items;
     if (el.tasks.value !== 'all') items = items.filter((i) => i.task === el.tasks.value);
     if (el.subset.value === 'quick') items = items.filter((i) => i.level === 0 || i.level === 2);
@@ -111,20 +114,23 @@
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       el.status.textContent = 'Testing ' + (i + 1) + ' of ' + items.length + ': ' + item.file;
-      const img = await loadImage('testset/' + item.file);
+      const img = await loadImage(dir + item.file);
       const frame = frameFrom(img, maxW);
       const q = VA.intent.classify(item.question);
       const t0 = performance.now();
-      const r = await VA.pipeline.analyse(q, frame, { ocr, detect: async () => [] }, { now: NOW });
+      callLog = [];
+      const r = await VA.pipeline.analyse(q, frame, { ocr, detect: async () => [] },
+        { now: NOW, photo: item.capture === 'photo' });
       const totalMs = performance.now() - t0;
       const s = score(item, r);
       rows.push({
         file: item.file, task: item.task, condition: item.condition, level: item.level, setting: item.setting,
         expected: item.expected.iso || item.expected.text || item.expected.name,
         outcome: s.outcome, answered: s.answered, guidance: (r.problems || []).join(' '),
-        quality_ms: r.timings.qualityMs, ocr_ms: r.timings.ocrMs || 0, total_ms: Math.round(totalMs),
+        quality_ms: r.timings.qualityMs, ocr_ms: r.timings.ocrMs || 0, passes: r.timings.passes || 0, total_ms: Math.round(totalMs),
         brightness: r.metrics.brightness, sharpness: r.metrics.sharpness, glare: r.metrics.glare,
-        ocr_text: ((r.data && r.data.text) || '').replace(/\s+/g, ' ').slice(0, 120)
+        ocr_text: ((r.data && r.data.text) || '').replace(/\s+/g, ' ').slice(0, 120),
+        ocr_calls: callLog.join(' || ')
       });
       el.progress.value = i + 1;
       if (i % 10 === 0) await new Promise((res) => setTimeout(res, 0));

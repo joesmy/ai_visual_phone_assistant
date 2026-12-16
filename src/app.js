@@ -17,11 +17,13 @@
     ask: $('ask'), stop: $('stopBtn'), repeat: $('repeatBtn'), typeForm: $('typeForm'), typed: $('typed'),
     timing: $('timing'), liveAnswer: $('liveAnswer'), liveGuide: $('liveGuide'),
     settingsBtn: $('settingsBtn'), settings: $('settings'), srMode: $('srMode'), rate: $('rate'),
-    showBoxes: $('showBoxes'), photoInput: $('photoInput')
+    showBoxes: $('showBoxes'), photoInput: $('photoInput'), close: $('closeBtn')
   };
   const octx = el.overlay.getContext('2d');
 
-  const TIME_LIMIT_MS = { date: 20000, read: 20000, sign: 20000, colour: 6000, find: 15000, identify: 8000 };
+  // Generous limits for text: the user needs time to find the label and
+  // position it (phone testing showed 20 s gave up too early).
+  const TIME_LIMIT_MS = { date: 35000, read: 30000, sign: 30000, colour: 6000, find: 15000, identify: 8000 };
   const OPENERS = {
     date: 'Searching for a date. Point the camera at the label.',
     read: 'Point the camera at the text.',
@@ -29,7 +31,6 @@
     colour: 'Hold the item in front of the camera.',
     identify: 'Looking.'
   };
-  const OCR_MAX_WIDTH = 1280;
 
   const state = {
     stream: null, source: null, torchOn: false, torchSupported: false,
@@ -153,24 +154,8 @@
     return state.detectorReady;
   }
 
-  let currentPsm = null;
-  const ocrCanvas = document.createElement('canvas');
-  const octx2 = ocrCanvas.getContext('2d', { willReadFrequently: true });
-  async function runOcr(canvas, opts) {
-    const w = await loadOcr();
-    const psm = (opts && opts.psm) || '11';
-    if (psm !== currentPsm) { await w.setParameters({ tessedit_pageseg_mode: psm }); currentPsm = psm; }
-    // Grey copy for OCR (more reliable on coloured and light-on-dark text).
-    ocrCanvas.width = canvas.width; ocrCanvas.height = canvas.height;
-    octx2.drawImage(canvas, 0, 0);
-    octx2.putImageData(VA.quality.greyInPlace(octx2.getImageData(0, 0, canvas.width, canvas.height)), 0, 0);
-    const { data } = await w.recognize(ocrCanvas, {}, { text: true, blocks: true });
-    const words = [];
-    for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) for (const wd of l.words) {
-      words.push({ text: wd.text, confidence: wd.confidence, bbox: wd.bbox });
-    }
-    return { text: data.text || '', words };
-  }
+  // OCR reads crops of the full-resolution frame (see src/ocr.js).
+  const runOcr = VA.ocr.createOcr(loadOcr);
 
   async function runDetect(canvas) {
     const m = await loadDetector();
@@ -186,7 +171,8 @@
     }
     try {
       state.stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } },
+        // Full HD where available: small print needs the extra detail.
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
         audio: false
       });
     } catch (e) {
@@ -227,7 +213,8 @@
     if (document.hidden) { cancelJob(); stopCamera(); }
   });
 
-  // Capture the current frame at OCR resolution plus a small copy for quality checks.
+  // Capture the current frame at full resolution (OCR zooms into it) plus a
+  // small copy for the fast quality checks.
   const full = document.createElement('canvas');
   const small = document.createElement('canvas');
   const fctx = full.getContext('2d', { willReadFrequently: true });
@@ -239,13 +226,13 @@
     const sw = src === el.video ? src.videoWidth : src.naturalWidth;
     const sh = src === el.video ? src.videoHeight : src.naturalHeight;
     if (!sw || !sh) return null;
-    const scale = Math.min(1, OCR_MAX_WIDTH / Math.max(sw, sh));
-    full.width = Math.round(sw * scale); full.height = Math.round(sh * scale);
-    fctx.drawImage(src, 0, 0, full.width, full.height);
+    if (full.width !== sw || full.height !== sh) { full.width = sw; full.height = sh; }
+    fctx.drawImage(src, 0, 0, sw, sh);
     const ss = 320 / Math.max(sw, sh);
     small.width = Math.round(sw * ss); small.height = Math.round(sh * ss);
     sctx.drawImage(src, 0, 0, small.width, small.height);
-    return { canvas: full, small: sctx.getImageData(0, 0, small.width, small.height), width: full.width, height: full.height };
+    return { canvas: full, source: full, sourceWidth: sw, sourceHeight: sh,
+      small: sctx.getImageData(0, 0, small.width, small.height), width: sw, height: sh };
   }
 
   // ---------------- overlay ----------------
@@ -261,9 +248,10 @@
     if (d && d.detections) d.detections.forEach((x) => box(...x.bbox, 'rgba(255,255,255,.5)'));
     if (d && d.detection) box(...d.detection.bbox, '#4ade80');
     if (d && d.items) d.items.forEach((x) => box(...x.bbox, '#4ade80'));
-    if (state.lastWords) {
-      state.lastWords.forEach((w) => box(w.bbox.x0, w.bbox.y0, w.bbox.x1 - w.bbox.x0, w.bbox.y1 - w.bbox.y0,
-        w.confidence >= 70 ? '#4ade80' : '#f08a4b'));
+    if (state.lastLines) { // text lines, in frame coordinates (0-1)
+      const W = frame.width, H = frame.height;
+      state.lastLines.forEach((l) => box(l.bbox.x0 * W, l.bbox.y0 * H, (l.bbox.x1 - l.bbox.x0) * W, (l.bbox.y1 - l.bbox.y0) * H,
+        l.confidence >= 70 ? '#4ade80' : '#f08a4b'));
     }
   }
 
@@ -291,17 +279,20 @@
       if (!ok) return;
     }
 
-    const policy = VA.answer.POLICY[q.task] || { required: 2, window: 3, maxAttempts: 1e9 };
+    const photo = state.source === el.photo;
+    let policy = VA.answer.POLICY[q.task] || { required: 2, window: 3, maxAttempts: 1e9 };
+    // A still photo gives the same reading every time: one confident reading is enough.
+    if (photo) policy = Object.assign({}, policy, { required: 1, window: 1 });
     const job = {
-      query: q, startedAt: performance.now(), frames: 0, ocrFrames: 0, ocrMs: 0,
+      query: q, startedAt: performance.now(), frames: 0, ocrFrames: 0, ocrMs: 0, photo,
       consensus: new VA.answer.Consensus(policy), cancelled: false, noneCount: 0
     };
     state.job = job;
     state.lastSpoken = { text: '', at: 0 };
     el.stop.hidden = false;
     el.repeat.hidden = true;
-    say(q.task === 'find' ? 'Looking for your ' + VA.objects.spokenName(q.target) + '. Slowly move the phone around.'
-      : OPENERS[q.task], 'info');
+    say(photo ? 'Looking at the photo.' : q.task === 'find'
+      ? 'Looking for your ' + VA.objects.spokenName(q.target) + '. Slowly move the phone around.' : OPENERS[q.task], 'info');
 
     // Make sure the model this task needs is loading.
     if (q.task === 'find' || q.task === 'identify') loadDetector().catch(modelError);
@@ -323,7 +314,7 @@
         // The time limit also applies while a model is still loading.
         const remaining = TIME_LIMIT_MS[job.query.task] - (performance.now() - job.startedAt);
         r = await Promise.race([
-          VA.pipeline.analyse(job.query, frame, { ocr: trackOcr(job), detect: runDetect }),
+          VA.pipeline.analyse(job.query, frame, { ocr: trackOcr(job), detect: runDetect }, { photo: job.photo }),
           sleep(Math.max(0, remaining)).then(() => ({ kind: 'timeout' }))
         ]);
       } catch (e) {
@@ -337,6 +328,7 @@
       if (r.kind === 'timeout') continue; // the loop's time check gives the honest decline
       if (state.job !== job || job.cancelled) return;
       job.frames++;
+      if (r.timings && r.timings.passes) { job.ocrFrames++; job.ocrMs += r.timings.ocrMs; }
       drawOverlay(frame, r);
       handleResult(job, r);
       await sleep(state.source === el.photo ? 300 : 60); // let the screen and speech update
@@ -344,17 +336,19 @@
   }
 
   function trackOcr(job) {
-    return async (canvas, opts) => {
-      const t = performance.now();
-      const res = await runOcr(canvas, opts);
-      job.ocrFrames++; job.ocrMs += performance.now() - t;
-      state.lastWords = res.words;
+    return async (frame, opts) => {
+      const res = await runOcr(frame, opts);
+      if (state.job === job) state.lastLines = res.lines;
       return res;
     };
   }
 
   function handleResult(job, r) {
     const task = job.query.task;
+    // A photo cannot be re-aimed: answer, or say what to change, after one look.
+    if (job.photo && r.kind !== 'reading') {
+      return finish(job, r.kind === 'guidance' ? r.message : VA.answer.DECLINE[task], 'answer', false);
+    }
     if (r.kind === 'guidance') {
       let msg = r.message;
       if (!state.torchSupported) msg = msg.replace(', or try the torch button', '');
@@ -387,7 +381,7 @@
     if (success) { vibrate([60, 60, 60]); beep(1175, 90); }
     const total = (performance.now() - job.startedAt) / 1000;
     let t = (success ? 'Answered' : 'Stopped') + ' in ' + total.toFixed(1) + ' s, ' + job.frames + ' frames';
-    if (job.ocrFrames) t += ', text reading ' + (job.ocrMs / job.ocrFrames / 1000).toFixed(1) + ' s per frame';
+    if (job.ocrFrames) t += ', text reading ' + (job.ocrMs / job.ocrFrames / 1000).toFixed(1) + ' s per frame on average';
     el.timing.textContent = t + '.';
   }
 
@@ -395,7 +389,7 @@
     if (state.job) state.job.cancelled = true;
     state.job = null;
     el.stop.hidden = true;
-    state.lastWords = null;
+    state.lastLines = null;
   }
 
   function modelError(e) {
@@ -491,7 +485,27 @@
   });
 
   // ---------------- start ----------------
-  function showApp() { el.intro.hidden = true; el.app.hidden = false; }
+  function showApp() { el.intro.hidden = true; el.app.hidden = false; el.close.hidden = false; }
+
+  // Close camera: stop everything and go back to the start screen.
+  function closeApp() {
+    cancelJob();
+    if (state.listening) { try { state.listening.abort(); } catch (e) { /* ignore */ } state.listening = null; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    stopCamera();
+    el.video.srcObject = null;
+    if (el.photo.src) { URL.revokeObjectURL(el.photo.src); el.photo.removeAttribute('src'); }
+    el.photo.hidden = true;
+    state.source = null;
+    clearOverlay();
+    el.photoInput.value = '';
+    el.app.hidden = true; el.close.hidden = true; el.intro.hidden = false;
+    el.repeat.hidden = true; el.heard.hidden = true; el.timing.textContent = '';
+    showCard('', 'idle');
+    el.cardText.textContent = 'Tap Ask a question, or choose one below.';
+    el.start.focus();
+  }
+  el.close.addEventListener('click', closeApp);
 
   el.start.addEventListener('click', async () => {
     // This first tap also unlocks speech and audio on iPhone.

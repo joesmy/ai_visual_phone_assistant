@@ -1,0 +1,517 @@
+{
+ "generated_by": "tools/make_realistic.py",
+ "items": [
+  {
+   "file": "real-date-00-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "real-date-00-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "real-date-00-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "real-date-00-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2026-09-18",
+    "printed": "USE BY 18 SEP 2026"
+   }
+  },
+  {
+   "file": "real-date-01-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "real-date-01-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "real-date-01-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "real-date-01-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2026-12-21",
+    "printed": "BEST BEFORE 21/12/26"
+   }
+  },
+  {
+   "file": "real-date-02-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "real-date-02-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "real-date-02-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "real-date-02-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "BB 03.01.2027"
+   }
+  },
+  {
+   "file": "real-date-03-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "real-date-03-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "real-date-03-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "real-date-03-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END JUN 2027"
+   }
+  },
+  {
+   "file": "real-date-04-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "real-date-04-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "real-date-04-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "real-date-04-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2026-12-22",
+    "printed": "USE BY: 22 DEC 2026"
+   }
+  },
+  {
+   "file": "real-date-05-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "real-date-05-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "real-date-05-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "real-date-05-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "18SEP27"
+   }
+  },
+  {
+   "file": "real-date-06-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "real-date-06-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "real-date-06-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "real-date-06-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-01-10",
+    "printed": "DISPLAY UNTIL 08 JAN  USE BY 10 JAN 2027"
+   }
+  },
+  {
+   "file": "real-date-07-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 26,
+   "capture": "camera",
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "real-date-07-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 17,
+   "capture": "camera",
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "real-date-07-camera-far.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 11,
+   "capture": "camera",
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "real-date-07-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 40,
+   "capture": "photo",
+   "expected": {
+    "iso": "2028-03-01",
+    "printed": "EXP 2028-03-01"
+   }
+  },
+  {
+   "file": "real-sign-00-camera-mid.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 60,
+   "capture": "camera",
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "real-sign-00-camera-far.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "text": "HIGH STREET"
+   }
+  },
+  {
+   "file": "real-sign-01-camera-mid.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 60,
+   "capture": "camera",
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "real-sign-01-camera-far.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "text": "PLATFORM 2"
+   }
+  },
+  {
+   "file": "real-sign-02-camera-mid.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 60,
+   "capture": "camera",
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "real-sign-02-camera-far.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "text": "EXIT"
+   }
+  },
+  {
+   "file": "real-sign-03-camera-mid.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 60,
+   "capture": "camera",
+   "expected": {
+    "text": "TOILETS"
+   }
+  },
+  {
+   "file": "real-sign-03-camera-far.jpg",
+   "task": "sign",
+   "question": "What does this sign say?",
+   "condition": "camera far",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "text": "TOILETS"
+   }
+  }
+ ]
+}
