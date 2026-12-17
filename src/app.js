@@ -12,7 +12,7 @@
   const $ = (id) => document.getElementById(id);
   const el = {
     intro: $('intro'), app: $('app'), start: $('startBtn'), video: $('video'), photo: $('photo'),
-    overlay: $('overlay'), stage: $('stage'), pill: $('pill'), torch: $('torchBtn'),
+    overlay: $('overlay'), stage: $('stage'), pill: $('pill'), torch: $('torchBtn'), readOut: $('readOut'),
     card: $('card'), cardLabel: $('cardLabel'), cardText: $('cardText'), heard: $('heard'),
     ask: $('ask'), stop: $('stopBtn'), repeat: $('repeatBtn'), typeForm: $('typeForm'), typed: $('typed'),
     timing: $('timing'), liveAnswer: $('liveAnswer'), liveGuide: $('liveGuide'),
@@ -61,7 +61,7 @@
   el.rate.addEventListener('change', () => { state.rate = parseFloat(el.rate.value); save('va.rate', el.rate.value); });
   el.showBoxes.addEventListener('change', () => {
     state.showBoxes = el.showBoxes.checked; save('va.showBoxes', state.showBoxes ? '1' : '0');
-    if (!state.showBoxes) clearOverlay();
+    if (!state.showBoxes) { clearOverlay(); el.readOut.hidden = true; }
   });
   el.settingsBtn.addEventListener('click', () => el.settings.showModal());
 
@@ -177,6 +177,13 @@
       }
     }
     return tesseractOcr(frame, opts);
+  }
+
+  // Direct single-line reads, used to read dates (PaddleOCR only).
+  const paddleLine = VA.ocr.createPaddleLineReader(loadPaddle);
+  async function runReadLine(frame, opts) {
+    if (engine === 'tesseract') return (opts.joins || [0]).map(() => ({ text: '', confidence: 0 }));
+    return paddleLine(frame, opts);
   }
 
   async function runDetect(canvas) {
@@ -330,7 +337,10 @@
   async function loop(job) {
     while (state.job === job && !job.cancelled) {
       if (performance.now() - job.startedAt > TIME_LIMIT_MS[job.query.task]) {
-        finish(job, VA.answer.DECLINE[job.query.task], 'answer', false);
+        // If all it ever found was a sell-by, display-until or production
+        // date, say that rather than the general "can't read a date".
+        const only = job.last && (job.last.problems || []).find((p) => p.startsWith('only_'));
+        finish(job, only ? job.last.message : VA.answer.DECLINE[job.query.task], 'answer', false);
         return;
       }
       const frame = grabFrame();
@@ -340,7 +350,8 @@
         // The time limit also applies while a model is still loading.
         const remaining = TIME_LIMIT_MS[job.query.task] - (performance.now() - job.startedAt);
         r = await Promise.race([
-          VA.pipeline.analyse(job.query, frame, { ocr: trackOcr(job), detect: runDetect }, { photo: job.photo }),
+          VA.pipeline.analyse(job.query, frame, Object.assign({ ocr: trackOcr(job), detect: runDetect },
+            engine === 'tesseract' ? {} : { readLine: runReadLine }), { photo: job.photo }),
           sleep(Math.max(0, remaining)).then(() => ({ kind: 'timeout' }))
         ]);
       } catch (e) {
@@ -354,11 +365,21 @@
       if (r.kind === 'timeout') continue; // the loop's time check gives the honest decline
       if (state.job !== job || job.cancelled) return;
       job.frames++;
+      job.last = r;
       if (r.timings && r.timings.passes) { job.ocrFrames++; job.ocrMs += r.timings.ocrMs; }
       drawOverlay(frame, r);
+      showRead(job, r);
       handleResult(job, r);
       await sleep(state.source === el.photo ? 300 : 60); // let the screen and speech update
     }
+  }
+
+  // "Read: ..." under the camera: the raw text behind the answer or the
+  // guidance, so a failed read can be seen (and screenshotted) for what it is.
+  function showRead(job, r) {
+    const text = ['date', 'read', 'sign'].includes(job.query.task) && r.data && r.data.text;
+    el.readOut.hidden = !(state.showBoxes && text);
+    if (!el.readOut.hidden) el.readOut.textContent = 'Read: ' + String(text).replace(/\s*\n\s*/g, ' / ').slice(0, 300);
   }
 
   function trackOcr(job) {
@@ -419,6 +440,7 @@
     state.job = null;
     el.stop.hidden = true;
     state.lastLines = null;
+    el.readOut.hidden = true;
   }
 
   function modelError(e) {

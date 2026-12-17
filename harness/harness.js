@@ -55,6 +55,19 @@
     return res;
   }
 
+  // Direct single-line reads (dates), PaddleOCR only, as in the app.
+  let lineReader = null;
+  async function readLine(frame, opts) {
+    if (!lineReader) lineReader = VA.ocr.createPaddleLineReader(() => paddleReady);
+    const res = await lineReader(frame, opts);
+    const r = opts.region;
+    for (const x of [].concat(res)) {
+      callLog.push('<line ' + [r.x, r.y, r.w, r.h].map((v) => v.toFixed(2)).join(',') + ' join' + x.join + ' tilt' + (x.angle || 0) + '> ' +
+        x.text + '{' + x.confidence + '}');
+    }
+    return res;
+  }
+
   function loadImage(src) {
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -94,8 +107,13 @@
   }
 
   function score(item, r) {
-    if (r.kind !== 'reading') return { outcome: 'declined', answered: r.message || '(nothing found)' };
     const exp = item.expected;
+    // No use-by or best-before date on the pack (only a sell-by date): the
+    // right answer is to say so, not to give a date.
+    if (item.task === 'date' && exp.iso === null) {
+      return { outcome: r.kind === 'reading' ? 'wrong' : 'correct', answered: r.message || '(nothing found)' };
+    }
+    if (r.kind !== 'reading') return { outcome: 'declined', answered: r.message || '(nothing found)' };
     let ok = false;
     if (item.task === 'date') ok = r.key === exp.iso;
     if (item.task === 'colour') ok = exp.colours.includes(r.key);
@@ -110,7 +128,7 @@
   async function run() {
     el.run.disabled = true; el.csv.disabled = true; el.json.disabled = true;
     psmOverride = el.psm.value === 'auto' ? null : el.psm.value;
-    const dir = { realistic: 'testset-real/', user: 'testset-user/' }[el.subset.value] || 'testset/';
+    const dir = { realistic: 'testset-real/', user: 'testset-user/', dot: 'testset-dot/' }[el.subset.value] || 'testset/';
     const manifest = await (await fetch(dir + 'manifest.json')).json();
     let items = manifest.items;
     if (el.tasks.value !== 'all') items = items.filter((i) => i.task === el.tasks.value);
@@ -128,13 +146,15 @@
       const q = VA.intent.classify(item.question);
       const t0 = performance.now();
       callLog = [];
-      const r = await VA.pipeline.analyse(q, frame, { ocr, detect: async () => [] },
+      const deps = { ocr, detect: async () => [] };
+      if (el.engine.value === 'paddle') deps.readLine = readLine;
+      const r = await VA.pipeline.analyse(q, frame, deps,
         { now: NOW, photo: item.capture === 'photo' });
       const totalMs = performance.now() - t0;
       const s = score(item, r);
       rows.push({
         file: item.file, task: item.task, condition: item.condition, level: item.level, setting: item.setting,
-        expected: item.expected.iso || item.expected.text || item.expected.name,
+        expected: item.expected.iso === null ? '(none: no use-by or best-before)' : (item.expected.iso || item.expected.text || item.expected.name),
         outcome: s.outcome, answered: s.answered, guidance: (r.problems || []).join(' '),
         quality_ms: r.timings.qualityMs, ocr_ms: r.timings.ocrMs || 0, passes: r.timings.passes || 0, total_ms: Math.round(totalMs),
         brightness: r.metrics.brightness, sharpness: r.metrics.sharpness, glare: r.metrics.glare,
