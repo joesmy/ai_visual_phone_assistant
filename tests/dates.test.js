@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { extractDates, pickPrimary, spoken } = require('../src/dates.js');
+const D = require('../src/dates.js');
 const NOW = '2026-12-16';
 const primary = (t) => pickPrimary(extractDates(t, { now: NOW }));
 
@@ -84,4 +85,35 @@ test('a year cut off after the month is not read as "no year printed"', () => {
   const d = primary('USE BY 2 DEC 2');
   assert.ok(!d || d.confidence < 0.65);
   assert.ok(primary('22 MAY L8045410').confidence >= 0.65); // milk: genuinely no year
+});
+
+test('sell-by, display-until and production dates are recognised but never chosen', () => {
+  const now = '2026-12-16';
+  for (const t of ['SELL BY 10 JAN 2027', 'DISPLAY UNTIL 05 FEB 2027', 'PROD 01/12/26', 'MFG 01/12/26']) {
+    const all = D.extractDates(t, { now });
+    assert.equal(D.pickPrimary(all), null, t);
+    assert.equal(D.excluded(all).length, 1, t);
+  }
+  assert.equal(D.pickPrimary(D.extractDates('PROD 01/12/26\nEXP 01/12/27', { now })).iso, '2027-12-01');
+  assert.equal(D.pickPrimary(D.extractDates('SELL BY 10 JAN\nUSE BY 12 JAN 2027', { now })).iso, '2027-01-12');
+});
+
+test('separators misread on dot-matrix print are accepted', () => {
+  const now = '2026-12-16';
+  assert.equal(D.pickPrimary(D.extractDates('27/12-24', { now })).iso, '2024-12-27');
+  assert.equal(D.pickPrimary(D.extractDates('EXP 2027,08.30', { now })).iso, '2027-08-30');
+  assert.equal(D.pickPrimary(D.extractDates('BEST BEFORE 09--10-2027', { now })).iso, '2027-10-09');
+});
+
+test('a date with a lost digit is never trusted on its own', () => {
+  const d = D.pickPrimary(D.extractDates('BEST BEFORE 09-1 -2027', { now: '2026-12-16' }));
+  assert.ok(d.confidence < 0.6);
+});
+
+test('repair: an impossible date one dot-matrix misread away from exactly one real date', () => {
+  const d = D.pickPrimary(D.extractDates('2027.09.38', { now: '2026-12-16', repair: true }));
+  assert.equal(d.iso, '2027-09-30');
+  assert.ok(d.repaired && d.confidence < 0.6, 'a repair is only a low-confidence candidate');
+  assert.equal(D.pickPrimary(D.extractDates('2027.09.38', { now: '2026-12-16' })), null, 'no repair unless asked');
+  assert.equal(D.pickPrimary(D.extractDates('30/13/27', { now: '2026-12-16', repair: true })), null, 'no single-digit repair exists: none');
 });
