@@ -339,8 +339,7 @@
       if (performance.now() - job.startedAt > TIME_LIMIT_MS[job.query.task]) {
         // If all it ever found was a sell-by, display-until or production
         // date, say that rather than the general "can't read a date".
-        const only = job.last && (job.last.problems || []).find((p) => p.startsWith('only_'));
-        finish(job, only ? job.last.message : VA.answer.DECLINE[job.query.task], 'answer', false);
+        finish(job, job.onlyShopDate || VA.answer.DECLINE[job.query.task], 'answer', false);
         return;
       }
       const frame = grabFrame();
@@ -365,7 +364,7 @@
       if (r.kind === 'timeout') continue; // the loop's time check gives the honest decline
       if (state.job !== job || job.cancelled) return;
       job.frames++;
-      job.last = r;
+      if ((r.problems || []).some((p) => p.startsWith('only_'))) job.onlyShopDate = r.message;
       if (r.timings && r.timings.passes) { job.ocrFrames++; job.ocrMs += r.timings.ocrMs; }
       drawOverlay(frame, r);
       showRead(job, r);
