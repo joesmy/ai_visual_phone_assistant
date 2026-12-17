@@ -126,9 +126,10 @@ def main():
           last_read.get('text', '')[:80])
     # Only a display-until date: never given as the date; the user is told why.
     text, secs, _, said = ask_and_wait('dot-date-09-camera-close', 'Best-before date')
-    check('a display-until date is never given as the best-before date',
-          'February' not in text and 'display-until date, but no use-by or best-before' in text,
-          f'{secs}s: {text[:90]}')
+    check('a display-until date is never given as the best-before date', 'February' not in text, f'{secs}s: {text[:90]}')
+    told = [m for m in said + [text] if 'display-until date, but no use-by or best-before' in m]
+    check('says it can only see a display-until date', bool(told),
+          'said: ' + ' / '.join(dict.fromkeys(m[:60] for m in said))[:300])
 
     text, secs, _, _ = ask_and_wait('sign-03-clear-0', 'Read a sign')
     check('reads a sign', text == 'The sign appears to say: TOILETS', f'{secs}s: {text}')
