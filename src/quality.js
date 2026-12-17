@@ -176,7 +176,11 @@
     cut_bottom: { text: 'Move the phone slightly down', joinable: true },
     no_text: { text: "I can't see any text in the middle of the view yet. Point the camera at the label.", joinable: false },
     no_date: { text: 'I can see text, but no date yet. Slowly turn the item to find the date.', joinable: false },
-    unclear_text: { text: "I can see text but can't read it clearly yet. Hold still", joinable: true }
+    unclear_text: { text: "I can see text but can't read it clearly yet. Hold still", joinable: true },
+    date_unclear: { text: "I can see where the date is, but I can't read it clearly yet. Hold still, or move slightly closer.", joinable: false },
+    only_sell_by: { text: 'I can see a sell-by date, but no use-by or best-before date. Slowly turn the item to look for one.', joinable: false },
+    only_display_until: { text: 'I can see a display-until date, but no use-by or best-before date. Slowly turn the item to look for one.', joinable: false },
+    only_production: { text: 'I can see a production date, but no use-by or best-before date. Slowly turn the item to look for one.', joinable: false }
   };
 
   // For a still photo, "move the phone" makes no sense: say what to retake.
@@ -194,7 +198,11 @@
     cut_bottom: 'The text is cut off at the edge of this photo. Try another photo with the whole label in view.',
     no_text: "I can't find any text in the middle of this photo. Try a closer photo of the label.",
     no_date: "I can read text in this photo, but I can't find a date. Try a photo of the side with the date.",
-    unclear_text: "I can see text in this photo but can't read it clearly. Try a closer, sharper photo."
+    unclear_text: "I can see text in this photo but can't read it clearly. Try a closer, sharper photo.",
+    date_unclear: "I can see where the date is in this photo, but it isn't clear enough to read. Try a closer, sharper photo of the date.",
+    only_sell_by: 'I can see a sell-by date in this photo, but no use-by or best-before date. Try a photo of another side of the item.',
+    only_display_until: 'I can see a display-until date in this photo, but no use-by or best-before date. Try a photo of another side of the item.',
+    only_production: 'I can see a production date in this photo, but no use-by or best-before date. Try a photo of another side of the item.'
   };
 
   function guidance(problems, opts) {
