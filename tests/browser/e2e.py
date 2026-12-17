@@ -31,7 +31,7 @@ def check(name, ok, detail=''):
 
 
 def image_path(image):
-    folder = 'testset-real' if image.startswith('real-') else 'testset'
+    folder = 'testset-real' if image.startswith('real-') else 'testset-dot' if image.startswith('dot-') else 'testset'
     return os.path.join(ROOT, 'harness', folder, image + '.jpg')
 
 
@@ -84,8 +84,16 @@ def ask_and_wait(feed, question, expect_kind='answer', bypass_csp=False, photo=N
         text = pg.inner_text('#cardText')
         secs = round(time.time() - t, 1)
         said = pg.evaluate('window.__said')
+        last_read.clear()
+        last_read.update(pg.evaluate(READ_OUT))
         b.close()
         return text, secs, sorted(hosts), said
+
+
+# The "Read: ..." line under the camera view.
+READ_OUT = '''(() => { const e = document.getElementById('readOut');
+  return { shown: !e.hidden, text: e.textContent, hidden_from_sr: e.getAttribute('aria-hidden') === 'true' }; })()'''
+last_read = {}
 
 
 def main():
@@ -108,6 +116,20 @@ def main():
     text, secs, _, _ = ask_and_wait('date-00-clear-0', 'Best-before date', photo='real-date-06-photo-mid')
     check('reads the date from an uploaded 12 MP photo', text == 'The use by date appears to read 10 January 2027.',
           f'{secs}s: {text}')
+
+    # Dot-matrix (inkjet) date with its label printed separately: read under the label.
+    text, secs, _, _ = ask_and_wait('dot-date-00-camera-close', 'Best-before date')
+    check('reads a dot-matrix best-before date', text == 'The best before date appears to read 12 June 2027.',
+          f'{secs}s: {text}')
+    check('shows what it read under the camera (not read out to screen readers)',
+          last_read.get('shown') and last_read.get('text', '').startswith('Read: ') and last_read.get('hidden_from_sr'),
+          last_read.get('text', '')[:80])
+    # Only a display-until date: never given as the date; the user is told why.
+    text, secs, _, said = ask_and_wait('dot-date-09-camera-close', 'Best-before date')
+    check('a display-until date is never given as the best-before date', 'February' not in text, f'{secs}s: {text[:90]}')
+    told = [m for m in said + [text] if 'display-until date, but no use-by or best-before' in m]
+    check('says it can only see a display-until date', bool(told),
+          'said: ' + ' / '.join(dict.fromkeys(m[:60] for m in said))[:300])
 
     text, secs, _, _ = ask_and_wait('sign-03-clear-0', 'Read a sign')
     check('reads a sign', text == 'The sign appears to say: TOILETS', f'{secs}s: {text}')

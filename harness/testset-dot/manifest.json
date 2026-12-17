@@ -1,0 +1,395 @@
+{
+ "generated_by": "tools/make_dotmatrix.py",
+ "items": [
+  {
+   "file": "dot-date-00-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-06-12",
+    "printed": "BEST BEFORE / 12/06/27  L2"
+   }
+  },
+  {
+   "file": "dot-date-00-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-06-12",
+    "printed": "BEST BEFORE / 12/06/27  L2"
+   }
+  },
+  {
+   "file": "dot-date-00-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-06-12",
+    "printed": "BEST BEFORE / 12/06/27  L2"
+   }
+  },
+  {
+   "file": "dot-date-01-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "BB 18SEP27"
+   }
+  },
+  {
+   "file": "dot-date-01-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "BB 18SEP27"
+   }
+  },
+  {
+   "file": "dot-date-01-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-09-18",
+    "printed": "BB 18SEP27"
+   }
+  },
+  {
+   "file": "dot-date-02-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "USE BY / 03 JAN 2027"
+   }
+  },
+  {
+   "file": "dot-date-02-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "USE BY / 03 JAN 2027"
+   }
+  },
+  {
+   "file": "dot-date-02-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-01-03",
+    "printed": "USE BY / 03 JAN 2027"
+   }
+  },
+  {
+   "file": "dot-date-03-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END / JUN 2027"
+   }
+  },
+  {
+   "file": "dot-date-03-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END / JUN 2027"
+   }
+  },
+  {
+   "file": "dot-date-03-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-06",
+    "printed": "BEST BEFORE END / JUN 2027"
+   }
+  },
+  {
+   "file": "dot-date-04-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-08-30",
+    "printed": "EXP 2027.08.30"
+   }
+  },
+  {
+   "file": "dot-date-04-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-08-30",
+    "printed": "EXP 2027.08.30"
+   }
+  },
+  {
+   "file": "dot-date-04-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-08-30",
+    "printed": "EXP 2027.08.30"
+   }
+  },
+  {
+   "file": "dot-date-05-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-11-27",
+    "printed": "BEST BEFORE / 27.11.26  14:05"
+   }
+  },
+  {
+   "file": "dot-date-05-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2026-11-27",
+    "printed": "BEST BEFORE / 27.11.26  14:05"
+   }
+  },
+  {
+   "file": "dot-date-05-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2026-11-27",
+    "printed": "BEST BEFORE / 27.11.26  14:05"
+   }
+  },
+  {
+   "file": "dot-date-06-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-12",
+    "printed": "SELL BY 10 JAN / USE BY 12 JAN 2027"
+   }
+  },
+  {
+   "file": "dot-date-06-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-01-12",
+    "printed": "SELL BY 10 JAN / USE BY 12 JAN 2027"
+   }
+  },
+  {
+   "file": "dot-date-06-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-01-12",
+    "printed": "SELL BY 10 JAN / USE BY 12 JAN 2027"
+   }
+  },
+  {
+   "file": "dot-date-07-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-12-01",
+    "printed": "PROD 01/12/26 / EXP 01/12/27"
+   }
+  },
+  {
+   "file": "dot-date-07-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-12-01",
+    "printed": "PROD 01/12/26 / EXP 01/12/27"
+   }
+  },
+  {
+   "file": "dot-date-07-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-12-01",
+    "printed": "PROD 01/12/26 / EXP 01/12/27"
+   }
+  },
+  {
+   "file": "dot-date-08-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-10-09",
+    "printed": "BEST BEFORE / 09-10-2027"
+   }
+  },
+  {
+   "file": "dot-date-08-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": "2027-10-09",
+    "printed": "BEST BEFORE / 09-10-2027"
+   }
+  },
+  {
+   "file": "dot-date-08-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": "2027-10-09",
+    "printed": "BEST BEFORE / 09-10-2027"
+   }
+  },
+  {
+   "file": "dot-date-09-camera-close.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera close",
+   "level": 0,
+   "setting": 30,
+   "capture": "camera",
+   "expected": {
+    "iso": null,
+    "printed": "DISPLAY UNTIL 05 FEB 2027"
+   }
+  },
+  {
+   "file": "dot-date-09-camera-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "camera mid",
+   "level": 0,
+   "setting": 20,
+   "capture": "camera",
+   "expected": {
+    "iso": null,
+    "printed": "DISPLAY UNTIL 05 FEB 2027"
+   }
+  },
+  {
+   "file": "dot-date-09-photo-mid.jpg",
+   "task": "date",
+   "question": "What is the best-before date?",
+   "condition": "photo mid",
+   "level": 0,
+   "setting": 46,
+   "capture": "photo",
+   "expected": {
+    "iso": null,
+    "printed": "DISPLAY UNTIL 05 FEB 2027"
+   }
+  }
+ ]
+}

@@ -64,6 +64,8 @@ button:disabled { opacity: .55; cursor: default; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pill[data-kind="guidance"] { background: var(--orange); }
 .pill[data-kind="answer"] { background: var(--green); }
+.read-out { margin: .4rem 0 0; padding: .3rem .6rem; border-radius: 6px; background: #0b1a24; color: #cfe3ef;
+  font: .85rem/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 .torch { position: absolute; top: .6rem; right: .6rem; background: rgba(15, 36, 51, .85); color: #fff;
   border: 2px solid #fff; min-height: 44px; }
 .torch[aria-pressed="true"] { background: var(--focus); color: #000; }

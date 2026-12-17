@@ -59,9 +59,11 @@ not need to change anything.
  Task-specific AI (src/pipeline.js)
         ├─ OCR: PaddleOCR PP-OCRv5 (ONNX Runtime, WebAssembly; Tesseract.js as
         │    fallback), focused on the middle of the view:
-        │    pass 1 reads the view; if no answer, pass 2 zooms into the
-        │    "BEST BEFORE / USE BY" line at full camera resolution (src/ocr.js)
-        │    ──► date parsing (src/dates.js)
+        │    pass 1 reads the view; signs and text zoom in if needed.
+        │    Dates: find the label (USE BY, BEST BEFORE, EXP) or date-shaped
+        │    text, read it several ways (enlarged at two sizes; the line read
+        │    directly, straightened, with dots joined), and vote (src/ocr.js)
+        │    ──► date parsing (src/dates.js): sell-by / production dates excluded
         ├─ Object detection: COCO-SSD (TensorFlow.js, WebGL), household classes
         └─ Colour naming: CIELAB colour space (src/colour.js)
         │
@@ -82,19 +84,20 @@ harness measures exactly the code users run.
 | `src/app.js` | Camera, speech in and out, the question loop, screen-reader mode |
 | `src/intent.js` | Question to task classifier (rules-based, offline, explainable) |
 | `src/quality.js` | Brightness, blur, glare and text-position checks, plus guidance phrases |
-| `src/dates.js` | Finds dates in OCR text, UK formats, fixes OCR misreads, picks use-by over display-until |
+| `src/dates.js` | Finds dates in OCR text, UK formats, fixes OCR misreads; recognises sell-by, display-until and production dates only to exclude them |
 | `src/colour.js` | Colour naming in CIELAB, with low-light and warm-light caution |
 | `src/objects.js` | Find and identify, limited to a household object set |
 | `src/answer.js` | Multi-frame agreement, answer wording, honest decline messages |
-| `src/pipeline.js` | One pass of the pipeline on one frame (shared with the harness): centre focus, zoom pass, safety checks |
-| `src/ocr.js` | OCR adapters (PaddleOCR default, Tesseract fallback): crop and enlarge any part of the full-resolution frame |
+| `src/pipeline.js` | One pass of the pipeline on one frame (shared with the harness): centre focus, zoom pass, date voting, safety checks |
+| `src/ocr.js` | OCR adapters (PaddleOCR default, Tesseract fallback): crop and enlarge any part of the full-resolution frame; direct single-line reader with straightening and dot joining |
 | `tools/paddle-bundle/` | Reproducible build of the self-hosted PaddleOCR bundle |
 | `src/csp-shim.js` | Lets TensorFlow.js run under the strict security policy without `eval` |
 | `harness/` | Feasibility test harness and the synthetic test set |
 | `tools/make_testset.py` | Generates the controlled test set (labels, signs, T-shirts; blur, dark, glare, angle, cropped) |
 | `tools/make_realistic.py` | Generates the realistic set: real-size print, clutter, phone frame and photo sizes |
+| `tools/make_dotmatrix.py` | Generates the dot-matrix set: inkjet-style dotted dates, sell-by and production dates as distractors |
 | `tools/update_sri.js` | Writes integrity hashes for every script |
-| `tests/*.test.js` | 91 unit tests (Node's built-in test runner) |
+| `tests/*.test.js` | 103 unit tests (Node's built-in test runner) |
 | `tests/browser/e2e.py` | Browser tests: real app, fake camera, privacy, security policy, accessibility |
 | `vendor/` | Self-hosted, pinned third-party libraries |
 | `docs/` | Results, privacy and security evidence, checklists, investigations |
@@ -106,6 +109,8 @@ harness measures exactly the code users run.
 | Web app (HTML/JS) running in the phone browser | Native Android/iOS app; Python server | One codebase for Android and iPhone, nothing to install, and on-device processing. A server would mean uploading camera frames. |
 | Pipeline of small specialised models plus rules | One vision language model (VLM) | A VLM large enough to be reliable runs in the cloud (privacy), costs money per question, and can invent plausible answers. The pipeline runs on the phone and can refuse to answer when unsure. A VLM is future work, as an opt-in feature with a clear warning. |
 | PaddleOCR PP-OCRv5 for OCR, self-hosted (Tesseract.js fallback) | Tesseract alone; dot-joining image processing; a dot-matrix Tesseract model; cloud OCR APIs; ML Kit (native only) | On the author's real photos, only PaddleOCR read the dot-matrix dates (2/2 vs 0/2) and whole lines of text. The dot-matrix Tesseract model is "all rights reserved". Runs in the browser via WebAssembly; Apache 2.0 / MIT. Costs: about 28 MB on first use and slower reading (`docs/harness-results.md`, iteration 6). |
+| Dates found from their label, read several ways, and voted on | Trust one read; correct digits freely; a cloud vision model | One read of dot-matrix print can be a digit out. Several independent reads that must agree turned 16.7% wrong into 6.7% on the dot-matrix set and 0% elsewhere, on the device. Repairs are only candidates, never answers on their own (`docs/harness-results.md`, iteration 7). |
+| Sell-by, display-until and production dates recognised only to be excluded | Ignore them; report them as the date | Ignoring them would make them look like unlabelled dates and be read out; they are for the shop or factory, not the shopper. |
 | Greyscale image and page mode per task | One setting for everything | Measured with the harness: signs went from 33% to 100% correct in clear conditions (`docs/harness-results.md`) |
 | Cheap quality checks before OCR | Run OCR on every frame | Dark or blurred frames are rejected in about 2 ms instead of spending about 0.2 s (desktop) on OCR that will fail |
 | 2-of-3 frame agreement for dates | Answer from the first reading | A wrong date is a food-safety risk; agreement filters out one-off misreads. Signs and text answer on one confident read. |
@@ -117,16 +122,18 @@ harness measures exactly the code users run.
 
 | What | How to run | Where results go |
 |---|---|---|
-| 91 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
-| 21 browser tests (answers incl. small print and 12 MP photos, no uploads, Close camera, Settings on a small screen, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
-| Feasibility harness (324 controlled + 40 realistic images) | Open `/harness/` (works on a phone), pick a set, press **Run tests** | On screen, plus CSV and JSON downloads |
+| 103 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
+| 25 browser tests (answers incl. small print, 12 MP photos and dot-matrix dates, display-until never given as the date and explained, the "Read:" line, no uploads, Close camera, Settings on a small screen, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
+| Feasibility harness (324 controlled + 40 realistic + 30 dot-matrix images) | Open `/harness/` (works on a phone), pick a set, press **Run tests** | On screen, plus CSV and JSON downloads |
 | Screen reader check | `docs/screen-reader-checklist.md` | Your notes and recordings |
 
 **Desktop baseline results** (`docs/harness-results.md`):
 - **The author's real dot-matrix photos:** both dates and all main text read correctly
   (Tesseract: neither).
-- **Realistic phone-style images:** 90.6% of dates and 100% of signs read correctly,
+- **Realistic phone-style images:** 96.9% of dates and 100% of signs read correctly,
   **no wrong dates**.
+- **Dot-matrix dates:** 70% read correctly, 23% declined, **6.7% wrong** (2 of 30: the
+  model consistently reads a dotted 6 as 5 and 08 as 09). The weakest area.
 - **Controlled set:** no wrong dates; unreadable images are declined, not guessed.
 - **Speed:** a real photo takes about 0.6 to 0.8 s; a cluttered live frame about 4 s on a
   2-core desktop machine. The first use downloads the text reader (about 28 MB).
@@ -134,7 +141,7 @@ harness measures exactly the code users run.
 ### Collecting phone results for the report
 
 1. On your phone, open https://joesmy.github.io/ai_visual_phone_assistant/harness/
-2. Choose **Full** and press **Run tests**, then do the same with **Realistic**. Keep the screen on (a few minutes).
+2. Choose **Full** and press **Run tests**, then do the same with **Realistic** and **Dot-matrix**. Keep the screen on (a few minutes).
 3. Download the CSV and JSON and take screenshots of the summary.
 4. Repeat on an older phone if you can: that is where speed limits show.
 
@@ -147,6 +154,11 @@ harness measures exactly the code users run.
   when the light looks warm; proper colour correction is future work.
 - **Partial sign readings:** a tilted or partly cropped sign can be read in part
   ("STOP" for "BUS STOP"); 3 of 96 degraded signs in the controlled set.
+- **Dot-matrix dates** are the weakest area: 2 of 30 test images get a wrong date
+  because the recognition network repeats the same digit mistake, which voting
+  cannot catch. A dot-matrix-trained recognition model is the fix.
+- **UK date formats only:** numeric dates are read day first. Month-first or
+  year-first formats on imported products may be misread or declined.
 - **Small print far away:** 3 mm print needs the phone within about 20 cm; the app
   says "move slightly closer" when text is too small.
 - **Speed:** PaddleOCR runs on the main thread in WebAssembly. Cluttered scenes take
@@ -164,7 +176,9 @@ guidance contradicted itself, that there was no way to close the camera, and tha
 Settings did not fit the screen. The fixes, how the problem was reproduced first, and
 before-and-after measurements are in `docs/harness-results.md` (iteration 5). A second
 phone test with real dot-matrix photos led to switching the text engine to PaddleOCR
-(iteration 6).
+(iteration 6). A third found dot-matrix dates still failing and a wrong "Move back";
+dates are now found from their label and read several ways with a vote, and
+sell-by and production dates are never given (iteration 7).
 
 ## Next steps (priority order)
 
@@ -172,7 +186,8 @@ phone test with real dot-matrix photos led to switching the text engine to Paddl
    Guide Dogs networks), using the screen-reader checklist as a starting point.
 2. On-device speech recognition, so no audio leaves the phone.
 3. Self-host the object-detection weights and add offline caching (service worker).
-4. Real-photo test set, plus a dot-matrix OCR model.
+4. A dot-matrix recognition model (for example trained on the Roboflow DateOCR
+   dataset), and a real-photo test set of 20 to 30 dated packs.
 5. Colour constancy (white-balance correction) for warm and coloured light.
 6. Opt-in vision language model for open questions, with a clear privacy warning.
 

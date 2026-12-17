@@ -113,3 +113,66 @@ test('read text: every clear line, top to bottom; unclear lines skipped (bug fro
   assert.equal(r.kind, 'reading');
   assert.equal(r.message, 'It says: WHOLE. BRITISH MILK. 22 MAY L8045410. Some text continues off the edge of the view.');
 });
+
+// ---- Dates read from the label and voted on (PaddleOCR path) ----
+// Fake direct line reader: returns the given texts, one per dot-joining strength.
+function fakeLines(texts) {
+  const calls = [];
+  return { calls, readLine: async (f, o) => { calls.push(o); return (o.joins || [0]).map((j, i) => ({ text: texts(calls.length, i), confidence: 90 })); } };
+}
+
+test('dot-matrix date missed by detection is read under its label', async () => {
+  const f = fakeOcr([L('YOGURT', 0.35, 0.40, 0.6), L('BEST BEFORE', 0.35, 0.48, 0.6)], [L('BEST BEFORE', 0.35, 0.48, 0.6)]);
+  // The strip under the label: read as it is and with the dots joined.
+  const lr = fakeLines((n, i) => (n === 1 ? 'BEST BEFORE' : ['12/O6/27', '12/06/27', '12/06/27'][i]));
+  const r = await P.analyse(date, frame(goodSmall), { ocr: f.ocr, readLine: lr.readLine }, { now: '2026-12-16' });
+  assert.equal(r.kind, 'reading');
+  assert.equal(r.message, 'The best before date appears to read 12 June 2027.');
+  assert.ok(r.data.votes >= 2);
+  assert.ok(lr.calls.some((c) => c.region.y >= 0.49), 'read the strip below the label');
+});
+
+test('reads that disagree about a date give no answer, but say where the date is', async () => {
+  const f = fakeOcr([L('BEST BEFORE', 0.35, 0.48, 0.6)], [L('BEST BEFORE', 0.35, 0.48, 0.6)]);
+  const lr = fakeLines((n, i) => (n === 1 ? 'BEST BEFORE' : ['12/06/27', '18/06/27', '12/05/27'][i]));
+  const r = await P.analyse(date, frame(goodSmall), { ocr: f.ocr, readLine: lr.readLine }, { now: '2026-12-16' });
+  assert.equal(r.kind, 'guidance');
+  assert.ok(r.problems.includes('date_unclear'));
+  assert.match(r.message, /where the date is/);
+});
+
+test('only a display-until date: says so, and gives no date', async () => {
+  const line = L('DISPLAY UNTIL 05 FEB 2027', 0.3, 0.5, 0.7);
+  const f = fakeOcr([line], [line]);
+  const lr = fakeLines(() => 'DISPLAY UNTIL 05 FEB 2027');
+  const r = await P.analyse(date, frame(goodSmall), { ocr: f.ocr, readLine: lr.readLine }, { now: '2026-12-16' });
+  assert.equal(r.kind, 'guidance');
+  assert.deepEqual(r.problems, ['only_display_until']);
+  assert.match(r.message, /display-until date, but no use-by or best-before date/);
+});
+
+test('a production date whose label is misread is still never the answer', async () => {
+  // "PROD" read once as "FROD": that read sees an unlabelled 01/12/26.
+  const prod = L('PROD 01/12/26', 0.3, 0.45, 0.7);
+  const f = fakeOcr([prod], [prod]);
+  const lr = fakeLines(() => 'FROD 01/12/26');
+  const r = await P.analyse(date, frame(goodSmall), { ocr: f.ocr, readLine: lr.readLine }, { now: '2026-12-16' });
+  assert.notEqual(r.kind, 'reading');
+});
+
+test('a date with no use-by label beside a sell-by date: the use-by date wins', async () => {
+  const f = fakeOcr([L('SELL BY 10 JAN', 0.3, 0.45, 0.7), L('USE BY 12 JAN 2027', 0.3, 0.5, 0.7)],
+    [L('SELL BY 10 JAN', 0.3, 0.45, 0.7), L('USE BY 12 JAN 2027', 0.3, 0.5, 0.7)]);
+  const lr = fakeLines(() => 'USE BY 12 JAN 2027');
+  const r = await P.analyse(date, frame(goodSmall), { ocr: f.ocr, readLine: lr.readLine }, { now: '2026-12-16' });
+  assert.equal(r.key, '2027-01-12');
+});
+
+test('small text touching both sides of a zoomed region does not say "move back" (phone-testing bug)', async () => {
+  const sign = classify('what does this sign say?');
+  // Pass 1: tiny unreadable text in the middle. Zoom: a line spanning the whole zoom region.
+  const f = fakeOcr([L('ab', 0.45, 0.5, 0.55, 0.505, 30)], [L('PLATF0RM', 0.2, 0.5, 0.8, 0.52, 40)]);
+  const r = await P.analyse(sign, frame(goodSmall), { ocr: f.ocr }, { now: '2026-12-16' });
+  assert.ok(!(r.problems || []).includes('too_close'));
+  assert.doesNotMatch(r.message, /Move back/);
+});

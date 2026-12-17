@@ -98,6 +98,7 @@
 
     // ---- Text tasks: date | read | sign ----
     if (verdict.blocking.length) return guidanceResult(verdict.problems, m, timings, o);
+    if (task === 'date' && deps.readLine) return readDate(frame, deps, o, m, verdict, timings);
 
     const sourceH = frame.sourceHeight || frame.height;
     const sourceW = frame.sourceWidth || frame.width;
@@ -181,9 +182,15 @@
     // At a frame edge the user should move; at an inner crop edge (zoom) the
     // reading is incomplete and must not be trusted.
     const readLines = task === 'date' ? lines : task === 'read' ? (reading.lines || lines) : nearestBlock(lines, task);
-    const edge = Q.textGuidance(readLines, sourceH, o.thresholds, readBounds).problems
+    let edge = Q.textGuidance(readLines, sourceH, o.thresholds, readBounds).problems
       .filter((p) => p.startsWith('cut_') || p === 'too_close');
-    const innerCut = edge.some((p) => (p === 'cut_left' && readBounds.x > 0.06) ||
+    // Text touching both sides of a zoomed-in region does not mean the user is
+    // too close (the bug behind "Move back a little" with small print): it
+    // only means that reading is incomplete.
+    const fullWidth = readBounds.x <= 0.06 && readBounds.x + readBounds.w >= 0.94;
+    const zoomSpan = edge.includes('too_close') && !fullWidth;
+    if (zoomSpan) edge = edge.filter((p) => p !== 'too_close');
+    const innerCut = zoomSpan || edge.some((p) => (p === 'cut_left' && readBounds.x > 0.06) ||
       (p === 'cut_right' && readBounds.x + readBounds.w < 0.94) ||
       (p === 'cut_top' && readBounds.y > 0.06) || (p === 'cut_bottom' && readBounds.y + readBounds.h < 0.94));
     if (reading.ok && innerCut && task === 'sign') reading = Object.assign({}, reading, { ok: false });
@@ -228,9 +235,248 @@
       tgProblems = tgProblems.filter((p) => p !== 'no_text').concat(edge);
     }
     let problems = verdict.soft.concat(tgProblems.filter((p) => !(verdict.soft.length && p === 'no_text')));
+    const only = task === 'date' && onlyExcluded(reading.all || []);
+    if (only) problems = verdict.soft.concat([only]);
     if (!problems.length) problems = [task === 'date' ? 'no_date' : 'unclear_text'];
     if (!o.photo && problems.length && m.sharpness < Q.THRESHOLDS.softBlur && !problems.includes('blurry')) problems.push('blurry');
     return guidanceResult(problems, m, timings, o, Object.assign(data, { all: reading.all }));
+  }
+
+  // ---- Dates: find the label, read the date beside or under it, and vote ----
+  //
+  // Dot-matrix dates (the inkjet print on most food packs) are often missed by
+  // text detection, or read with one digit wrong. So the detection passes are
+  // only used to find WHERE a date is: a date label (USE BY, BEST BEFORE, BB,
+  // EXP) or something that looks like a date. That spot is then read directly
+  // from the full-resolution frame, as a single line, several times: as it is,
+  // and with the dots joined at two strengths. Each read votes for the date it
+  // sees. A date is given only if at least two reads agree and no other date
+  // gets as many votes; otherwise the app says it cannot read it clearly.
+  const DATE_LABEL = /BEST|BEFORE|\bUSE\b|\bUSE ?BY|\bB\.?B\.?E?\b|\bEXP/i;
+  const DATE_VOTES_NEEDED = 2;
+  const JOIN = [0, 3, 5];        // dot joining strengths (pixels, at the line height below)
+  const LINE_PX = 48;            // height each line is scaled to before reading
+  const MAX_LINE_READS = 9;      // time limit: at most this many direct reads per frame
+
+  async function readDate(frame, deps, o, m, verdict, timings) {
+    const Q = VA.quality;
+    const task = 'date';
+    const sourceH = frame.sourceHeight || frame.height;
+    const sourceW = frame.sourceWidth || frame.width;
+    const region1 = PASS1_REGION.date;
+    const scale1 = Math.min(1, PASS1_MAX_SIDE / Math.max(region1.w * sourceW, region1.h * sourceH));
+
+    let t = now();
+    const pass1 = await deps.ocr(frame, { psm: PSM.pass1, region: region1, scale: scale1 });
+    timings.passes = 1;
+    const lines1 = central(pass1.lines, FOCUS.date);
+    let cands = dateCandidates(lines1);
+    let lines = lines1;
+    if (!cands.length) {
+      // Nothing that looks like a date or a label yet: the print may be too
+      // small to have been found. Enlarge the middle of the view and look again.
+      const plan = zoomPlan(task, lines1, sourceW, sourceH);
+      const pass2 = await deps.ocr(frame, { psm: PSM.zoom.date, region: plan.region, scale: plan.scale, autoInvert: true });
+      timings.passes = 2;
+      lines = central(pass2.lines, FOCUS.date);
+      cands = dateCandidates(lines);
+    }
+    timings.ocrMs = round(now() - t);
+
+    // Read each candidate several ways and vote.
+    t = now();
+    const tally = new Map(); // date key -> { votes, date, best confidence, plain (not repaired) }
+    const shopDates = new Set(); // dates any read saw labelled sell-by / display-until / production
+    const seen = [];         // what was read, for the "Read:" line on screen
+    const excludedSeen = [];
+    let reads = 0;
+    const vote = (text, prefix, box, shop) => {
+      if (!text) return;
+      const all = VA.dates.extractDates((prefix ? prefix + '\n' : '') + text, { now: o.now, repair: true });
+      const ex = VA.dates.excluded(all);
+      excludedSeen.push(...ex);
+      ex.forEach((d) => shopDates.add(VA.answer.dateKey(d)));
+      // A line that only carries a shop or factory label ("DISPLAY UNTIL 05 FEB"):
+      // a read that lost the label must not turn its date into "the date".
+      if (shop && !all.some((d) => d.rank >= 3)) { all.forEach((d) => { shopDates.add(VA.answer.dateKey(d)); excludedSeen.push(Object.assign({}, d, { label: shop, rank: 0 })); }); return; }
+      const d = VA.dates.pickPrimary(all);
+      if (!d || d.confidence < 0.5) return;
+      const k = VA.answer.dateKey(d);
+      const e = tally.get(k) || { votes: 0, rivalOnly: 0, date: d, conf: 0, plain: false, box: box };
+      // A weak read (e.g. "09-1-2027", a digit lost) is not a vote for its
+      // date, but it still counts against any other date.
+      // So is a day and month read the wrong way round (US order, or a misread).
+      if ((d.confidence < 0.6 && !d.repaired) || d.ambiguous) { e.rivalOnly++; tally.set(k, e); return; }
+      e.votes++;
+      if (d.confidence > e.conf) { e.conf = d.confidence; if (!d.repaired) e.date = d; }
+      if (!d.repaired && d.confidence >= VA.answer.POLICY.date.minConfidence) e.plain = true;
+      tally.set(k, e);
+    };
+    const agreed = () => winner(tally, shopDates);
+    const zoomRead = async (c, second) => {
+      const plan = zoomPlan(task, [c.line], sourceW, sourceH);
+      // The second look uses a clearly different size, so it is a genuinely
+      // independent read (misreads depend on the size of the print).
+      const scale = second ? (plan.scale >= 1.5 ? plan.scale * 0.7 : Math.min(3, plan.scale * 1.4)) : plan.scale;
+      const res = await deps.ocr(frame, { psm: PSM.zoom.date, region: plan.region, scale: scale, autoInvert: true });
+      timings.passes++;
+      const zl = res.lines.filter((l) => l.text);
+      zl.forEach((l) => seen.push(l.text));
+      vote(zl.map((l) => l.text).join('\n'), c.prefix, c.line.bbox, c.shop);
+    };
+    for (const c of cands.slice(0, 2)) {
+      seen.push(c.line.text);
+      vote(c.line.text, c.prefix, c.line.bbox, c.shop);
+      // Read 1: the area around it, enlarged (finds and straightens the line itself).
+      await zoomRead(c, false);
+      if (strongWin(agreed())) break;
+      // Reads 2-4: the line (or the strip under a label) read directly, as
+      // it is and with the dots joined: for dot-matrix print detection misses.
+      for (const strip of strips(c, cands)) {
+        if (reads >= MAX_LINE_READS) break;
+        const rs = await deps.readLine(frame, { region: strip.region, height: LINE_PX, joins: JOIN });
+        reads += rs.length;
+        for (const r of rs) {
+          if (r.text) seen.push(r.text);
+          vote(r.text, strip.prefix, c.line.bbox, c.shop);
+        }
+      }
+      if (strongWin(agreed())) break;
+      // Read 5: the area again at a different size (misreads depend on size).
+      await zoomRead(c, true);
+      if (agreed()) break;
+    }
+    timings.readMs = round(now() - t);
+    timings.lineReads = reads;
+    timings.ocrMs = round(timings.ocrMs + timings.readMs);
+
+    const shown = Array.from(new Set(seen.map((x) => x.trim()).filter(Boolean))).slice(0, 6);
+    const data = { text: shown.join(' | '), zoomed: timings.passes > 1, candidates: cands.length };
+    let win = winner(tally, shopDates);
+    // Live camera: one clear, confident read that nothing contradicts is
+    // passed on, but not as "strong": the app then answers only if the next
+    // camera frames agree (two frames out of three). A still photo has no
+    // next frame, so there it must be two agreeing reads within the photo.
+    if (!win && !o.photo) {
+      const list = Array.from(tally.entries()).filter(([k]) => !shopDates.has(k)).map(([, e]) => e);
+      if (list.length === 1 && list[0].votes === 1 && list[0].rivalOnly === 0 && list[0].plain && list[0].conf >= 0.8) {
+        win = Object.assign({}, list[0], { rival: 0, single: true });
+      }
+    }
+    if (win) {
+      const d = win.date;
+      // A date with no year printed, at the very edge of the view: the year
+      // may be cut off ("22 MAY 2" read as "22 MAY"). Not trusted.
+      const lb = win.box;
+      const atSide = lb && (lb.x0 <= 0.06 || lb.x1 >= 0.94);
+      if (!(d.yearInferred && atSide)) {
+        return { kind: 'reading', key: VA.answer.dateKey(d), message: VA.answer.dateAnswer(d, VA.dates.spoken(d)),
+          strong: !win.single && strongWin(win),
+          data: Object.assign(data, { date: d, votes: win.votes, all: Array.from(tally.values()).map((e) => e.date) }),
+          problems: [], metrics: m, timings };
+      }
+    }
+
+    // No agreed date. Say what was seen and what to do.
+    let problems;
+    const labelSeen = cands.some((c) => c.label);
+    // Every date seen was a shop or factory date (some reads may have lost the label).
+    const others = Array.from(tally.keys()).filter((k) => !shopDates.has(k));
+    const only = !others.length && onlyExcluded(excludedSeen);
+    if (only) problems = verdict.soft.concat([only]);
+    else if (labelSeen || others.length) {
+      problems = verdict.soft.concat(['date_unclear']);
+    } else {
+      // Nothing date-like at all. Position advice only from the block in the
+      // middle of the view: other packs around it say nothing about distance.
+      const block = nearestBlock(lines1.length ? lines1 : lines, 'read');
+      const tg = Q.textGuidance(block, sourceH, o.thresholds, region1);
+      problems = verdict.soft.concat(tg.problems.filter((p) => p === 'too_small' || p === 'no_text'));
+      if (!problems.length) problems = [block.length || lines.length ? 'no_date' : 'no_text'];
+    }
+    if (!o.photo && m.sharpness < Q.THRESHOLDS.softBlur && !problems.includes('blurry')) problems.push('blurry');
+    return guidanceResult(problems, m, timings, o, data);
+  }
+
+  // Lines that are, or are next to, a date: a label (USE BY, BEST BEFORE...)
+  // or text shaped like a date. Nearest the centre first.
+  function dateCandidates(lines) {
+    const out = [];
+    for (const l of lines) {
+      const prep = VA.dates.prepare(l.text).text;
+      const label = DATE_LABEL.test(prep);
+      const datey = DATE_LIKE.test(prep);
+      if (!label && !datey) continue;
+      // A line with a shop or factory date (SELL BY, PROD) is still read: it
+      // may hold the use-by date too, and the date rules never pick the shop date.
+      // Shop-only line: a sell-by / display-until / production label and no
+      // use-by, best-before or expiry label.
+      const labels = VA.dates.LABELS.filter((x) => x.re.test(prep));
+      const shopOnly = labels.length && labels.every((x) => x.rank <= 1) ? labels[0].label : null;
+      out.push({ line: l, label: label && !shopOnly, shop: shopOnly, prefix: '' });
+    }
+    // A date printed on the line under its label ("USE BY" / "03 JAN 2027") is
+    // read with that label in front, so the date rules know what kind it is.
+    for (const c of out) {
+      const b = c.line.bbox, h = b.y1 - b.y0;
+      const above = out.find((o) => o !== c && o.label && o.line.bbox.y1 <= b.y0 + h * 0.5 &&
+        o.line.bbox.y1 > b.y0 - h * 1.6 && o.line.bbox.x0 < b.x1 && o.line.bbox.x1 > b.x0);
+      if (above) c.prefix = above.line.text;
+    }
+    const dist = (c) => Math.hypot((c.line.bbox.x0 + c.line.bbox.x1) / 2 - 0.5, (c.line.bbox.y0 + c.line.bbox.y1) / 2 - 0.5);
+    return out.sort((a, b) => dist(a) - dist(b));
+  }
+
+  // The regions to read for one candidate line:
+  //   - the line itself, a little wider (dates are often cut short by detection);
+  //   - for a label with no date on its line, the strip just below it, where
+  //     packs usually print the date (read with the label in front, so that
+  //     "BEST BEFORE" + "12/06/27" is understood as a best-before date).
+  function strips(c, all) {
+    const b = c.line.bbox, h = b.y1 - b.y0, w = b.x1 - b.x0;
+    const box = (x0, y0, x1, y1) => {
+      x0 = clamp(x0, 0, 1); x1 = clamp(x1, 0, 1); y0 = clamp(y0, 0, 1); y1 = clamp(y1, 0, 1);
+      return { x: x0, y: y0, w: Math.max(0.001, x1 - x0), h: Math.max(0.001, y1 - y0) };
+    };
+    const out = [{ region: box(b.x0 - h * 1.2, b.y0 - h * 0.3, b.x1 + h * 4, b.y1 + h * 0.3), prefix: c.prefix }];
+    const hasDate = VA.dates.extractDates(VA.dates.prepare(c.line.text).text, {}).length > 0;
+    // Another candidate directly below already holds the date line: read that instead.
+    const below = all.some((o) => o !== c && o.line.bbox.y0 > b.y0 + h * 0.5 && o.line.bbox.y0 < b.y1 + h * 1.5 &&
+      o.line.bbox.x0 < b.x1 && o.line.bbox.x1 > b.x0);
+    if (c.label && !hasDate && !below) {
+      const lab = c.line.text;
+      out.push({ region: box(b.x0 - h, b.y1 - h * 0.05, b.x1 + Math.max(h * 4, w * 0.3), b.y1 + h * 1.6), prefix: lab });
+      out.push({ region: box(b.x0 - h, b.y1 - h * 0.05, b.x1 + Math.max(h * 4, w * 0.3), b.y1 + h * 2.6), prefix: lab });
+    }
+    return out;
+  }
+
+  // The date the reads agree on, if any.
+  // The winner needs at least two votes, at least one ordinary (unrepaired)
+  // confident read, and a clear majority: more than twice the votes of all
+  // other dates put together (2 to 1 is not enough; 3 to 1 is).
+  // A date that any read saw as a sell-by or production date ("PROD 01/12/26"
+  // misread as "FROD 01/12/26") can never win.
+  function winner(tally, shopDates) {
+    const list = Array.from(tally.entries()).filter(([k]) => !(shopDates && shopDates.has(k)))
+      .map(([, e]) => e).sort((a, b) => b.votes - a.votes || b.conf - a.conf);
+    if (!list.length) return null;
+    const top = list[0];
+    const rival = list.slice(1).reduce((n, e) => n + e.votes + e.rivalOnly, 0);
+    if (top.votes < DATE_VOTES_NEEDED || top.votes <= 2 * rival || !top.plain) return null;
+    return Object.assign({}, top, { rival });
+  }
+
+  // Agreed by at least two reads with no read disagreeing: safe to answer
+  // straight away, without waiting for another camera frame.
+  function strongWin(w) { return !!w && w.rival === 0; }
+
+  // Only shop or factory dates were seen: name the kind for the guidance.
+  function onlyExcluded(all) {
+    const ex = VA.dates.excluded(all);
+    if (!ex.length || VA.dates.pickPrimary(all)) return null;
+    const l = ex[0].label;
+    return l === 'sell by' ? 'only_sell_by' : l === 'display until' ? 'only_display_until' : 'only_production';
   }
 
   // Lines whose centre lies inside the focus box, in reading order.
@@ -368,7 +614,7 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function round(n) { return Math.round(n * 10) / 10; }
 
-  const api = { analyse, PSM, FOCUS, central, zoomPlan, blocks, nearestBlock };
+  const api = { analyse, PSM, FOCUS, central, zoomPlan, blocks, nearestBlock, dateCandidates, strips, winner };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else (root.VA = root.VA || {}).pipeline = api;
 })(typeof window !== 'undefined' ? window : globalThis);

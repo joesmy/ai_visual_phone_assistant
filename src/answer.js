@@ -53,9 +53,9 @@
   function dateAnswer(d, spokenDate) {
     let s;
     if (d.label === 'best before end') s = 'The label appears to say best before the end of ' + spokenDate.replace(/^the end of /, '') + '.';
-    else if (d.label && d.rank <= 1) {
-      s = 'I can only see a ' + d.label + ' date. It appears to read ' + spokenDate + '. I can\'t see a use-by or best-before date.';
-    } else if (d.label) s = 'The ' + d.label + ' date appears to read ' + spokenDate + '.';
+    // Sell-by, display-until and production dates never reach here: they are
+    // not the date a shopper needs, so they are never given as the answer.
+    else if (d.label) s = 'The ' + d.label + ' date appears to read ' + spokenDate + '.';
     else s = 'The printed date appears to read ' + spokenDate + '.';
     if (d.yearInferred) s += ' No year is printed.';
     if (d.ambiguous) s += ' The format is unusual, so please double-check it.';

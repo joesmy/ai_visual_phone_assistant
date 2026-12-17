@@ -4,19 +4,19 @@
  "psm": "auto",
  "ocrWidth": "1280",
  "subset": "realistic",
- "when": "2026-12-16T18:10:27.101Z",
+ "when": "2026-12-17T09:43:11.651Z",
  "tasks": {
   "date": {
    "overall": {
     "n": 32,
-    "correct": 29,
-    "declined": 3,
+    "correct": 31,
+    "declined": 1,
     "wrong": 0,
-    "correctPct": 90.6,
-    "declinedPct": 9.4,
+    "correctPct": 96.9,
+    "declinedPct": 3.1,
     "wrongPct": 0,
-    "meanMs": 3872,
-    "p95Ms": 9822
+    "meanMs": 4409,
+    "p95Ms": 7286
    },
    "byCondition": {
     "camera close": {
@@ -27,8 +27,8 @@
      "correctPct": 100,
      "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 2487,
-     "p95Ms": 4210
+     "meanMs": 3888,
+     "p95Ms": 5342
     },
     "camera mid": {
      "n": 8,
@@ -38,19 +38,19 @@
      "correctPct": 87.5,
      "declinedPct": 12.5,
      "wrongPct": 0,
-     "meanMs": 3104,
-     "p95Ms": 6486
+     "meanMs": 3513,
+     "p95Ms": 5488
     },
     "camera far": {
      "n": 8,
-     "correct": 6,
-     "declined": 2,
+     "correct": 8,
+     "declined": 0,
      "wrong": 0,
-     "correctPct": 75,
-     "declinedPct": 25,
+     "correctPct": 100,
+     "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 3736,
-     "p95Ms": 7407
+     "meanMs": 4763,
+     "p95Ms": 9547
     },
     "photo mid": {
      "n": 8,
@@ -60,10 +60,24 @@
      "correctPct": 100,
      "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 6160,
-     "p95Ms": 10718
+     "meanMs": 5471,
+     "p95Ms": 7022
     }
    }
+  },
+  "all": {
+   "overall": {
+    "n": 32,
+    "correct": 31,
+    "declined": 1,
+    "wrong": 0,
+    "correctPct": 96.9,
+    "declinedPct": 3.1,
+    "wrongPct": 0,
+    "meanMs": 4409,
+    "p95Ms": 7286
+   },
+   "byCondition": {}
   },
   "sign": {
    "overall": {
@@ -74,8 +88,8 @@
     "correctPct": 100,
     "declinedPct": 0,
     "wrongPct": 0,
-    "meanMs": 1461,
-    "p95Ms": 2339
+    "meanMs": 1396,
+    "p95Ms": 1895
    },
    "byCondition": {
     "camera mid": {
@@ -86,8 +100,8 @@
      "correctPct": 100,
      "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 1506,
-     "p95Ms": 2339
+     "meanMs": 1489,
+     "p95Ms": 1895
     },
     "camera far": {
      "n": 4,
@@ -97,24 +111,10 @@
      "correctPct": 100,
      "declinedPct": 0,
      "wrongPct": 0,
-     "meanMs": 1415,
-     "p95Ms": 1815
+     "meanMs": 1303,
+     "p95Ms": 1650
     }
    }
-  },
-  "all": {
-   "overall": {
-    "n": 40,
-    "correct": 37,
-    "declined": 3,
-    "wrong": 0,
-    "correctPct": 92.5,
-    "declinedPct": 7.5,
-    "wrongPct": 0,
-    "meanMs": 3389,
-    "p95Ms": 9822
-   },
-   "byCondition": {}
   }
  }
 }
