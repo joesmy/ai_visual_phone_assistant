@@ -125,6 +125,7 @@ incorrectly, which is the failure that matters most.
 | 3 | Greyscale for OCR; page mode chosen per task | Clear signs 33% → 100% |
 | 4 | Safety rules (nearest label wins, month-only dates need a label, un-padded dates need more confidence, colour needs more light) | Date wrong answers 2.3% → 0.8% |
 | 6 | **After the second phone test** (real dot-matrix photos): switched the text engine from Tesseract.js to **PaddleOCR PP-OCRv5** (ONNX Runtime, self-hosted); reading text returns every clear line instead of one block; a date is followed by a second zoom when the first finds only its label; dates with a cut-off year are refused | Real photos 0/2 → 2/2 dates; realistic signs 50% → 100%; realistic dates 87.5% → 90.6%; no wrong dates |
+| 7 | **After the third phone test** (dot-matrix date on a real pack, "move back" with close-up print): dates are found from their label and read several ways, with a vote; sell-by, display-until and production dates are never the answer; a "Read:" line shows the raw text; new dot-matrix test set | Dot-matrix dates 46.7% → 70% correct, wrong 16.7% → 6.7%; realistic dates 90.6% → 96.9%; controlled dates 43.8% → 46.1%; still no wrong dates outside the dot-matrix set |
 | 5 | **After phone testing** (see below): read only the text in the middle of the view; zoom into the date line at full camera resolution; accept a zoomed date only if two zoom sizes agree; sharpness measured on the strongest edges; invert light-on-dark signs; Close camera button; Settings fits phones | Realistic dates 46.9% → 87.5% correct, wrong 3.1% → 0%; realistic signs 0% → 50% correct, 0% wrong |
 
 ## Phone testing round (iteration 5)
@@ -185,3 +186,86 @@ real photos (a milk bottle, "22 MAY", and a drink bottle, "27/12/24").
 slower reading on cluttered scenes. **Not changed:** privacy (all files served
 from this site; the security policy still blocks any other connection) and the
 safety rules (no wrong dates on any set).
+
+
+## Third phone test: dot-matrix dates (iteration 7)
+
+**What the author found:** text, signs and shop fronts now read well, but dates
+still failed. Close up to a dot-matrix "BEST BEFORE 12/06/2024 A", the app drew
+boxes round both lines but gave no date, and said "Move back a little". Reading
+emails was hard too, but that is outside the app's purpose.
+
+**Reproduced first.** A new **dot-matrix test set** (`tools/make_dotmatrix.py`,
+30 images) prints dates the way inkjet coders do: each character a 5 × 7 grid of
+separate dots, with missed dots, ink spread and small position errors, in the
+same cluttered phone scenes as the realistic set. It includes packs with a sell-by
+or production date next to the use-by date, and one with only a display-until
+date (the right answer is to say there is no use-by or best-before date).
+The previous version: **46.7% correct, 16.7% wrong**, including a display-until
+date given as the answer and "9 January" read from "09-1(0)-2027" (a lost digit).
+
+**Causes found** (per-image logs, `ocr_calls` column):
+1. **Detection misses the dots or joins them to other text.** PaddleOCR found the
+   "BEST BEFORE" label but often not the dotted date under it, or merged it with
+   text from a neighbouring pack on the same row ("12/ 06 27 TRAY FRESH FIBRE").
+2. **One read is not enough.** The same date read twice could differ by a digit.
+3. **"Move back" came from the zoomed region**, not the camera view: text filling
+   the zoomed area was treated as text filling the screen.
+
+**Fixes:**
+- **Find the date from its label.** The first pass looks only for *where* the date
+  is: a label (USE BY, BEST BEFORE, BB, BBE, EXP, EXPIRY) or date-shaped text.
+- **Read that spot several ways and vote.** The area is read again enlarged at two
+  different sizes (detection plus recognition), and the line, or the strip under a
+  label, is read **directly** by the recognition network: straightened, scaled to a
+  fixed height, and read as it is and with the **dots joined** (a small minimum
+  filter that grows each dark dot until it touches its neighbours). A date is
+  given only with at least **two agreeing reads** and **more than twice the votes of
+  all other dates together**. With the live camera, a single clear read that
+  nothing contradicts must instead be confirmed by the next camera frames.
+- **Safety rules:** a date with a lost digit ("09-1-2027") or day and month the
+  wrong way round never counts as a vote, only against other dates. A date that
+  any read saw labelled sell-by, display-until or production can never win, even
+  if another read lost the label ("FROD 01/12/26").
+- **Repairs only as candidates:** an impossible date that is exactly one
+  dot-matrix misread away from one real date ("2027.09.38" → 30th) is added as a
+  low-confidence candidate that cannot win without agreeing reads.
+- **Sell-by, display-until and production dates are recognised in order to be
+  excluded.** If they are the only dates, the app says so: "I can see a
+  display-until date, but no use-by or best-before date. Slowly turn the item to
+  look for one."
+- **Misread separators accepted:** "27/12-24", "2027,08.30", "09--10-2027".
+- **"Move back"** is now given only when text runs across the whole camera view.
+- **"Read: …" line** under the camera shows the raw text behind each answer or
+  piece of guidance (visible when "Show what the assistant detects and reads" is
+  on; hidden from screen readers), so a failure can be screenshotted.
+- **PaddleOCR rows are split at wide gaps**, so text from two items side by side is
+  no longer joined into one line.
+
+**Results** (same machine as before; `docs/evidence/harness-*-summary.json`):
+
+| Test set | Before: correct / declined / wrong | After: correct / declined / wrong | Mean (p95) time after |
+|---|---|---|---|
+| Dot-matrix dates (30) | 46.7% / 36.7% / **16.7%** | **70% / 23.3% / 6.7%** | 5.3 s (12.4 s) |
+| Realistic dates (32) | 90.6% / 9.4% / 0% | **96.9% / 3.1% / 0%** | 4.4 s (7.3 s) |
+| Controlled dates (128) | 43.8% / 56.3% / 0% | **46.1% / 53.9% / 0%** | 2.0 s (3.9 s) |
+| Author's 2 real photos | 2 of 2 dates, 2 of 2 texts | 2 of 2, 2 of 2 | 1.3 s |
+| Signs, colours (controlled, realistic) | unchanged | unchanged | unchanged |
+
+**What is still wrong, and why.** Two dot-matrix images still get a wrong date,
+because the recognition network makes the **same** mistake every time: a dotted
+"6" read as "5" (27.11.**25** for 27.11.26) and a dotted "08" read as "09". Reading
+more times cannot catch a mistake that is repeated. The fix is a recognition model
+trained on dot-matrix print (for example on the public Roboflow DateOCR dataset of
+1,866 expiry-date photos); this is the top technical next step. Until then the app
+always says a date "appears to read", and the report should say plainly that
+dot-matrix dates are the weakest area.
+
+**The author's screenshot of a laptop screen** (dot-matrix "12/06/2024") is still not
+read: the digits are too degraded by the screen and camera (read as "18563024"), so
+no two reads agree. It is now declined with "I can see where the date is, but I can't
+read it clearly yet" instead of "Move back a little".
+
+**Costs:** dates take longer (a few more reads per frame): about 4 to 5 s per frame on
+this 2-core machine, slower on dot-matrix print. Phones with faster processors will
+be quicker; a Web Worker and WebGPU remain the next steps for speed.

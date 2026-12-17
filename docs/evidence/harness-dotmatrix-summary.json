@@ -1,0 +1,72 @@
+{
+ "device": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+ "engine": "paddle",
+ "psm": "auto",
+ "ocrWidth": "1280",
+ "subset": "dot",
+ "when": "2026-12-17T09:45:53.375Z",
+ "tasks": {
+  "date": {
+   "overall": {
+    "n": 30,
+    "correct": 21,
+    "declined": 7,
+    "wrong": 2,
+    "correctPct": 70,
+    "declinedPct": 23.3,
+    "wrongPct": 6.7,
+    "meanMs": 5301,
+    "p95Ms": 12445
+   },
+   "byCondition": {
+    "camera close": {
+     "n": 10,
+     "correct": 8,
+     "declined": 2,
+     "wrong": 0,
+     "correctPct": 80,
+     "declinedPct": 20,
+     "wrongPct": 0,
+     "meanMs": 4370,
+     "p95Ms": 6859
+    },
+    "camera mid": {
+     "n": 10,
+     "correct": 7,
+     "declined": 2,
+     "wrong": 1,
+     "correctPct": 70,
+     "declinedPct": 20,
+     "wrongPct": 10,
+     "meanMs": 4262,
+     "p95Ms": 7277
+    },
+    "photo mid": {
+     "n": 10,
+     "correct": 6,
+     "declined": 3,
+     "wrong": 1,
+     "correctPct": 60,
+     "declinedPct": 30,
+     "wrongPct": 10,
+     "meanMs": 7272,
+     "p95Ms": 12508
+    }
+   }
+  },
+  "all": {
+   "overall": {
+    "n": 30,
+    "correct": 21,
+    "declined": 7,
+    "wrong": 2,
+    "correctPct": 70,
+    "declinedPct": 23.3,
+    "wrongPct": 6.7,
+    "meanMs": 5301,
+    "p95Ms": 12445
+   },
+   "byCondition": {}
+  }
+ }
+}

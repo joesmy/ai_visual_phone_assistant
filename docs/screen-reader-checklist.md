@@ -24,3 +24,10 @@ side button if set up). Swipe right to move to the next item; double-tap to pres
 
 Record: phone model, OS version, browser, pass/fail per step, and anything
 confusing. A short screen recording is good evidence for the report.
+
+## Visual-only aids (should NOT be read out)
+
+- [ ] With TalkBack or VoiceOver on, the boxes drawn on the camera view and the
+      "Read: ..." line under it are not announced (they are marked `aria-hidden`):
+      the spoken answer already says what was read.
+- [ ] Turning off "Show what the assistant detects and reads" in Settings hides both.
