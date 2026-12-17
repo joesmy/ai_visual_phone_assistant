@@ -22,8 +22,10 @@
     { label: 'best before end', rank: 4, re: /BEST[\s.\-]*BEFORE[\s.\-]*END|\bBBE\b/ },
     { label: 'best before', rank: 4, re: /BEST[\s.\-]*BEFORE|BEST[\s.\-]*BY|\bB\.?\s?B\b|\bB\/B\b/ },
     { label: 'expiry', rank: 3, re: /\bEXP(IRY|IRES|IRATION|\.)?\b/ },
-    { label: 'sell by', rank: 1, re: /SELL[\s.\-]*BY/ },
-    { label: 'display until', rank: 1, re: /DISPLAY[\s.\-]*UNTIL/ },
+    // Shop labels tolerate common misreads ("DISFLAY UNTIL", "5ELL BY"), so a
+    // misread label never turns a shop date into an unlabelled one.
+    { label: 'sell by', rank: 1, re: /[S5]ELL[\s.\-]*[B8]Y/ },
+    { label: 'display until', rank: 1, re: /DI[S5]?[PF]?LAY[\s.\-]*UN?T[I1L]?L|D[I1]SPLAY/ },
     { label: 'production', rank: 0, re: /PACKED\s*(ON|:)|\bPKD\b|PRODUCED\s*(ON|:)|\bMFG\b|\bMFD\b|\bPR[O0]D(UCTION)?\b|\bMANUF/ }
   ];
   // Sell-by, display-until and production dates are for the shop or the

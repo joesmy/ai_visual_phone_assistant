@@ -117,3 +117,10 @@ test('repair: an impossible date one dot-matrix misread away from exactly one re
   assert.equal(D.pickPrimary(D.extractDates('2027.09.38', { now: '2026-12-16' })), null, 'no repair unless asked');
   assert.equal(D.pickPrimary(D.extractDates('30/13/27', { now: '2026-12-16', repair: true })), null, 'no single-digit repair exists: none');
 });
+
+test('misread shop labels are still recognised (so their dates are never the answer)', () => {
+  const now = '2026-12-16';
+  for (const t of ['DISFLAY UNTIL 05 FEB 2027', 'DISPLAY UNTL 05 FEB 2027', '5ELL BY 10 JAN 2027']) {
+    assert.equal(D.pickPrimary(D.extractDates(t, { now })), null, t);
+  }
+});

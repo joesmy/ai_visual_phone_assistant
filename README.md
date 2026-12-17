@@ -97,7 +97,7 @@ harness measures exactly the code users run.
 | `tools/make_realistic.py` | Generates the realistic set: real-size print, clutter, phone frame and photo sizes |
 | `tools/make_dotmatrix.py` | Generates the dot-matrix set: inkjet-style dotted dates, sell-by and production dates as distractors |
 | `tools/update_sri.js` | Writes integrity hashes for every script |
-| `tests/*.test.js` | 102 unit tests (Node's built-in test runner) |
+| `tests/*.test.js` | 103 unit tests (Node's built-in test runner) |
 | `tests/browser/e2e.py` | Browser tests: real app, fake camera, privacy, security policy, accessibility |
 | `vendor/` | Self-hosted, pinned third-party libraries |
 | `docs/` | Results, privacy and security evidence, checklists, investigations |
@@ -122,8 +122,8 @@ harness measures exactly the code users run.
 
 | What | How to run | Where results go |
 |---|---|---|
-| 102 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
-| 24 browser tests (answers incl. small print, 12 MP photos and dot-matrix dates, display-until never given as the date, the "Read:" line, no uploads, Close camera, Settings on a small screen, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
+| 103 unit tests | `npm test` (Node 18+) | Console, and CI on every push |
+| 25 browser tests (answers incl. small print, 12 MP photos and dot-matrix dates, display-until never given as the date and explained, the "Read:" line, no uploads, Close camera, Settings on a small screen, security policy, axe-core WCAG audit) | `python -m http.server 8765 &` then `python tests/browser/e2e.py` | `docs/evidence/e2e-results.json`, and CI |
 | Feasibility harness (324 controlled + 40 realistic + 30 dot-matrix images) | Open `/harness/` (works on a phone), pick a set, press **Run tests** | On screen, plus CSV and JSON downloads |
 | Screen reader check | `docs/screen-reader-checklist.md` | Your notes and recordings |
 
