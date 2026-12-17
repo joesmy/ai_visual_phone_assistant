@@ -1,15 +1,15 @@
 {
- "when": "2026-12-17 13:51",
+ "when": "2026-12-17 14:00",
  "results": [
   {
    "test": "reads a use-by date from the camera",
    "passed": true,
-   "detail": "2.0s: The use by date appears to read 18 September 2026."
+   "detail": "1.9s: The use by date appears to read 18 September 2026."
   },
   {
    "test": "answers within 5 seconds",
    "passed": true,
-   "detail": "2.0s"
+   "detail": "1.9s"
   },
   {
    "test": "no network requests while reading the camera",
@@ -19,7 +19,7 @@
   {
    "test": "reads small print among other packs (live camera)",
    "passed": true,
-   "detail": "9.9s: The best before date appears to read 3 January 2027."
+   "detail": "9.8s: The best before date appears to read 3 January 2027."
   },
   {
    "test": "never says \"move closer\" and \"move back\" at once",
@@ -34,7 +34,7 @@
   {
    "test": "reads a dot-matrix best-before date",
    "passed": true,
-   "detail": "4.5s: The best before date appears to read 12 June 2027."
+   "detail": "4.3s: The best before date appears to read 12 June 2027."
   },
   {
    "test": "shows what it read under the camera (not read out to screen readers)",
@@ -44,7 +44,7 @@
   {
    "test": "a display-until date is never given as the best-before date",
    "passed": true,
-   "detail": "43.5s: I can see a display-until date, but no use-by or best-before date. Slowly turn the item to"
+   "detail": "43.7s: I can see a display-until date, but no use-by or best-before date. Slowly turn the item to"
   },
   {
    "test": "reads a sign",
@@ -59,12 +59,12 @@
   {
    "test": "a blurred label is read correctly or declined, never misread",
    "passed": true,
-   "detail": "2.0s: The use by date appears to read 18 September 2026."
+   "detail": "2.2s: The use by date appears to read 18 September 2026."
   },
   {
    "test": "declines an unreadable (very dark) label instead of guessing",
    "passed": true,
-   "detail": "35.6s: I can't read a date clearly enough to be sure, so I won't guess. Try moving closer or turning the item, then ask again."
+   "detail": "35.1s: I can't read a date clearly enough to be sure, so I won't guess. Try moving closer or turning the item, then ask again."
   },
   {
    "test": "Close camera stops the camera and returns to the start screen",
